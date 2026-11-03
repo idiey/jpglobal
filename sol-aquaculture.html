@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aquaculture &amp; Fish Farm Monitoring | JP Global Engineering</title>
+<meta name="description" content="Aquaculture monitoring for ponds and fish cages: water quality, weather, aerators, pumps, feeding, a laser bird deterrent and a cloud dashboard in one connected system.">
+<meta name="theme-color" content="#071A15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JP Global Engineering">
+<meta property="og:title" content="Aquaculture &amp; Fish Farm Monitoring | JP Global Engineering">
+<meta property="og:description" content="A clearer view below the surface: water quality, connected equipment and a cloud dashboard for ponds and fish cages.">
+<!-- og tags carry the live absolute URL, required for link previews -->
+<meta property="og:image" content="https://jpglobal.com.my/assets/og-cover.jpg">
+<meta property="og:url" content="https://jpglobal.com.my/sol-aquaculture.html">
+<link rel="canonical" href="https://jpglobal.com.my/sol-aquaculture.html">
+<link rel="icon" href="assets/icon-32-v2.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/aq-hero-v1.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/aq-hero-m-v1.webp" type="image/webp" media="(max-width: 900px)" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<!-- one glyph: the capital J, from a face whose J sits on the baseline (see site.css --display) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..600&amp;text=J&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css?v=m7">
+<link rel="stylesheet" href="assets/farm-pulse.css?v=2">
+<link rel="stylesheet" href="assets/systems-nav.css?v=1">
+<link rel="stylesheet" href="assets/aq.css?v=3">
+</head>
+<body class="aq">
+<!-- Icon sprite for sol-aquaculture.html. Kept out of display:none on purpose:
+     symbols inside a hidden SVG can fail to paint where they are used. -->
+<svg class="aq-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <!-- water readings -->
+    <symbol id="i-thermo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.6V5.2a2 2 0 0 1 4 0v9.4a3.6 3.6 0 1 1-4 0Z"/><path d="M12 9.5v6.8"/></symbol>
+    <symbol id="i-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.8v6.4L4.8 18a2.6 2.6 0 0 0 2.3 3.9h9.8a2.6 2.6 0 0 0 2.3-3.9l-4.7-8.8V2.8Z"/><path d="M8.2 2.8h7.6"/><path d="M7 14.5h10"/></symbol>
+    <symbol id="i-do" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.6" cy="14.4" r="4.6"/><circle cx="16.4" cy="8.4" r="3.2"/><circle cx="16.8" cy="17" r="1.8"/></symbol>
+    <symbol id="i-turb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c3.4 4 5.6 6.9 5.6 9.5a5.6 5.6 0 1 1-11.2 0c0-2.6 2.2-5.5 5.6-9.5Z"/><path d="M8 13.4h8M9.4 16.6h5.4"/></symbol>
+    <symbol id="i-nh3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 2.8v6L5 19.4A1.8 1.8 0 0 0 6.6 22h10.8a1.8 1.8 0 0 0 1.6-2.6l-4.6-10.6v-6"/><path d="M8.2 2.8h7.6"/><circle cx="10.6" cy="16.4" r="1.1"/><circle cx="14" cy="18.6" r="1.1"/></symbol>
+    <symbol id="i-level" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 8.4c1.6-1.5 3.2-1.5 4.7 0s3.1 1.5 4.7 0 3.1-1.5 4.7 0 3.1 1.5 4.7 0"/><path d="M2.6 14c1.6-1.5 3.2-1.5 4.7 0s3.1 1.5 4.7 0 3.1-1.5 4.7 0 3.1 1.5 4.7 0"/><path d="M2.6 19.6c1.6-1.5 3.2-1.5 4.7 0s3.1 1.5 4.7 0 3.1-1.5 4.7 0 3.1 1.5 4.7 0"/></symbol>
+
+    <!-- environment -->
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c3.4 4 5.6 6.9 5.6 9.5a5.6 5.6 0 1 1-11.2 0c0-2.6 2.2-5.5 5.6-9.5Z"/><path d="M9.4 13.8a2.7 2.7 0 0 0 2.6 3"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5h10.5a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M3 17.5h7"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 15.4a4.4 4.4 0 0 1 .5-8.8 5.6 5.6 0 0 1 10.6 1.6 3.6 3.6 0 0 1-.7 7.2Z"/><path d="M9 18.6l-1 2.4M13 18.6l-1 2.4M17 18.6l-1 2.4"/></symbol>
+
+    <!-- equipment -->
+    <symbol id="i-aerator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 10c0-3.4-.8-5.4-3-6-1.7-.5-2.6 1.4-1.3 2.8C8.8 8 10.3 9 12 10Z"/><path d="M14 12c3.4 0 5.4-.8 6-3 .5-1.7-1.4-2.6-2.8-1.3C16 8.8 15 10.3 14 12Z"/><path d="M11.4 14c-2.4 2.4-3.4 4.2-2.6 6.2.7 1.6 2.6 1.1 3-.8.3-1.5.1-3.3-.4-5.4Z"/></symbol>
+    <symbol id="i-pump" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="6.2"/><path d="M10.2 9.4 15 12.5l-4.8 3.1Z"/><path d="M2.5 12.5h3.3M18.2 12.5h3.3"/></symbol>
+    <symbol id="i-feeder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 3.6h15.2l-4.4 8.8H8.8Z"/><path d="M10 12.4v2.2h4v-2.2"/><circle cx="10.4" cy="19.2" r="1.2"/><circle cx="14" cy="21" r="1.2"/><circle cx="13.6" cy="17.4" r="1.2"/></symbol>
+    <symbol id="i-laser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.6" width="9" height="6" rx="1.8"/><path d="M7.5 11.6V21M4.5 21h6"/><path d="M13.6 8.6h7.8" stroke-dasharray="3 2.6"/></symbol>
+    <symbol id="i-bird" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 13.4q4.4-6 8.8 0 4.4-6 8.8 0"/><path d="M6 7.4q3-4 6 0"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="14.4" width="18.8" height="6.4" rx="2"/><path d="M6.4 14.4V11a2 2 0 0 1 2-2h7.2a2 2 0 0 1 2 2v3.4"/><path d="M9 17.6h6"/></symbol>
+    <symbol id="i-solar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5 5.2 5h13.6L21 13.5Z"/><path d="M4.2 9.8h15.6M9.5 5l-1 8.5M14.5 5l1 8.5"/><path d="M12 13.5V20M8.5 20h7"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 12c3-4.2 6.4-6.3 10.2-6.3 3.4 0 6.1 2.1 8.2 6.3-2.1 4.2-4.8 6.3-8.2 6.3C9.2 18.3 5.8 16.2 2.8 12Z"/><circle cx="16.6" cy="10.6" r="1"/><path d="M8.6 7.6 9.4 12l-.8 4.4"/></symbol>
+
+    <!-- platform -->
+    <symbol id="i-gateway" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="12.4" width="18.8" height="7.2" rx="2"/><path d="M6.4 16h.01M9.6 16h.01M12.8 16h.01"/><path d="M8 12.4V8M16 12.4V6.4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 18.8a4.4 4.4 0 0 1 .5-8.8 5.6 5.6 0 0 1 10.6 1.6 3.6 3.6 0 0 1-.7 7.2Z"/></symbol>
+    <symbol id="i-remote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="10" height="18" rx="2"/><path d="M8.5 18h3"/><path d="M18 8a4 4 0 0 1 0 5M20.5 5.8a7.2 7.2 0 0 1 0 9.4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5v-5.2a6 6 0 0 1 12 0v5.2l1.6 2.2H4.4Z"/><path d="M10 21a2.1 2.1 0 0 0 4 0"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19.4V4.6"/><path d="M3 19.4h17.4"/><path d="M6.4 15.6l4-4.6 3.2 2.8 4.6-6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4l1.9 4.9 4.9 1.9-4.9 1.9L12 17l-1.9-4.9L5.2 10.2l4.9-1.9Z"/><path d="M18.6 16.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></symbol>
+    <symbol id="i-probe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="3" width="9" height="7" rx="1.6"/><path d="M9.5 10v10.5M12 10v11.5M14.5 10v10.5"/><path d="M2.5 14h4M17.5 14h4" stroke-dasharray="1.6 1.8"/></symbol>
+
+    <!-- interface -->
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L18.6 12Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.2H10.2L5.6 19.8v-4.1H4Z"/><path d="M8 9.8h8M8 12.6h5"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.28-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.18.2-.35.23-.65.08-.3-.15-1.25-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.6.14-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51H7.9c-.2 0-.52.07-.8.37-.27.3-1.03 1.02-1.03 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.09.54 4.14 1.58 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.44c6.55 0 11.89-5.33 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></symbol>
+  </defs>
+</svg>
+<div class="env" aria-hidden="true"></div>
+<a class="skip" href="#main" data-ms="Terus ke kandungan">Skip to content</a>
+<nav class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="JP Global Engineering, home">
+    <img src="assets/jpglobal-logo-v2.webp" alt="JP Global Engineering" width="400" height="193">
+  </a>
+  <div class="pages">
+    <a class="pg" href="index.html" data-ms="Utama">Home</a>
+    <a class="pg" href="jpiot.html" aria-current="page" data-mega="jpiot" aria-expanded="false" aria-controls="mega-jpiot" data-ms="JPIoT">JPIoT<span class="car" aria-hidden="true"></span></a>
+    <a class="pg" href="services.html" data-mega="services" aria-expanded="false" aria-controls="mega-services" data-ms="Perkhidmatan">Services<span class="car" aria-hidden="true"></span></a>
+    <a class="pg" href="about.html" data-ms="Tentang">About</a>
+    <a class="pg" href="contact.html" data-ms="Hubungi">Contact</a>
+  </div>
+  <div class="acts">
+    <button class="langbtn" id="lang" type="button" aria-label="Switch language">
+      <b id="langnow">EN</b><span>/</span><span id="langnext">BM</span>
+    </button>
+    <a class="navcta" href="contact.html" data-ms="Hubungi kami">Talk to us</a>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</nav>
+<div class="mega" id="mega-jpiot">
+  <div class="megawrap">
+    <div class="megacards">
+      <a class="mcard" href="product-agriculture.html">
+        <span class="art"><img src="assets/card-jpiot.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Sistem Pertanian Pintar">Smart Agriculture System</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="product-soil.html">
+        <span class="art"><img src="assets/card-soil.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Penguji Tanah Pintar 7 dalam 1">Smart 7-in-1 Soil Tester</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="product-pest.html">
+        <span class="art"><img src="assets/card-pest.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Pengesanan Perosak AI">AI Pest Detection</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+    </div>
+    <div class="megaside">
+      <div class="hd" data-ms="Sistem itu">The system</div>
+      <a href="product-agriculture.html#how" data-ms="Cara ia berfungsi">How it works</a>
+      <a href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+      <a href="jpiot.html" data-ms="Peta liputan">Coverage maps</a>
+      <a href="contact.html" data-ms="Tempah lawatan tapak">Book a site visit</a>
+    </div>
+  </div>
+</div>
+<div class="mega" id="mega-services">
+  <div class="megawrap">
+    <div class="megacards">
+      <a class="mcard" href="service-solar.html">
+        <span class="art"><img src="assets/sv-tile-solar.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Tenaga Solar dan Boleh Baharu">Solar and Renewable Energy</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-electrical.html">
+        <span class="art"><img src="assets/sv-tile-electrical.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Elektrik dan Kejuruteraan">Electrical and Engineering</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-greenhouse.html">
+        <span class="art"><img src="assets/sv-tile-greenhouse.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Pemasangan Rumah Hijau">Greenhouse Installation</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-training.html">
+        <span class="art"><img src="assets/sv-tile-training.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Latihan dan Ceramah">Training and Talks</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+    </div>
+    <div class="megaside">
+      <div class="hd" data-ms="Juga daripada kami">Also from us</div>
+      <a href="services.html" data-ms="Semua perkhidmatan">All services</a>
+      <a href="about.html#recognition" data-ms="Pengiktirafan dan rakan">Recognition and partners</a>
+      <a href="contact.html" data-ms="Minta sebut harga">Ask for a quotation</a>
+    </div>
+  </div>
+</div>
+<div class="megaveil" id="megaveil"></div>
+<div class="sheet" id="sheet">
+  <div class="grp"><a class="top" href="index.html"><span>01</span><em style="font-style:normal" data-ms="Utama">Home</em></a>
+  </div>
+  <div class="grp"><a class="top" href="jpiot.html"><span>02</span><em style="font-style:normal" data-ms="JPIoT">JPIoT</em></a>
+    <div class="subs">
+      <a href="product-agriculture.html" data-ms="Sistem Pertanian Pintar">Smart Agriculture System</a>
+      <a href="product-soil.html" data-ms="Penguji Tanah Pintar 7 dalam 1">Smart 7-in-1 Soil Tester</a>
+      <a href="product-pest.html" data-ms="Pengesanan Perosak AI">AI Pest Detection</a>
+      <a class="deep" href="product-agriculture.html#how" data-ms="Cara ia berfungsi">How it works</a>
+      <a class="deep" href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+      <a class="deep" href="jpiot.html" data-ms="Peta liputan">Coverage maps</a>
+      <a class="deep" href="contact.html" data-ms="Tempah lawatan tapak">Book a site visit</a>
+    </div>
+  </div>
+  <div class="grp"><a class="top" href="services.html"><span>03</span><em style="font-style:normal" data-ms="Perkhidmatan">Services</em></a>
+    <div class="subs">
+      <a href="service-solar.html" data-ms="Tenaga Solar dan Boleh Baharu">Solar and Renewable Energy</a>
+      <a href="service-electrical.html" data-ms="Elektrik dan Kejuruteraan">Electrical and Engineering</a>
+      <a href="service-greenhouse.html" data-ms="Pemasangan Rumah Hijau">Greenhouse Installation</a>
+      <a href="service-training.html" data-ms="Latihan dan Ceramah">Training and Talks</a>
+      <a class="deep" href="services.html" data-ms="Semua perkhidmatan">All services</a>
+      <a class="deep" href="about.html#recognition" data-ms="Pengiktirafan dan rakan">Recognition and partners</a>
+      <a class="deep" href="contact.html" data-ms="Minta sebut harga">Ask for a quotation</a>
+
+
+
+
+
+    </div>
+  </div>
+  <div class="grp"><a class="top" href="about.html"><span>04</span><em style="font-style:normal" data-ms="Tentang">About</em></a>
+  </div>
+  <div class="grp"><a class="top" href="contact.html"><span>05</span><em style="font-style:normal" data-ms="Hubungi">Contact</em></a>
+  </div>
+</div>
+<main id="main" tabindex="-1">
+
+<!-- ==========================================================================
+     01 / HERO
+     The picture is the client's own aquaculture visual, already used on the site.
+     It is a rendered product scene, not a photograph of an installation - the
+     controller's own screen carries generated spellings - and the caption says so.
+     An optional clip can be added by setting data-video on the figure (aq.js).
+     ========================================================================== -->
+<section class="aq-hero" id="hero" aria-labelledby="aq-title">
+  <div class="aq-hero-copy">
+    <p class="aq-eyebrow" data-ms="JPiOT / Akuakultur &amp; Ladang Ikan">JPiOT / Aquaculture &amp; Fish Farm</p>
+    <h1 class="aq-h1" id="aq-title" data-ms="Pandangan yang lebih jelas.&lt;span&gt;Di bawah permukaan.&lt;/span&gt;">A clearer view.<span>Below the surface.</span></h1>
+    <p class="aq-hero-lede" data-ms="Kenali air anda. Sambungkan peralatan anda. Kumpulkan keadaan kolam, pemberian makan dan operasi ladang dalam satu sistem akuakultur pintar.">Know your water. Connect your equipment. Bring pond conditions, feeding and farm operations together in one smart aquaculture system.</p>
+    <div class="aq-cta">
+      <a class="btn btn-1" href="#enquire" data-ms="Rancang ladang ikan anda">Plan your fish farm</a>
+      <a class="btn aq-btn-ghost" href="#dashboard" data-ms="Lihat dashboard">See the dashboard</a>
+    </div>
+  </div>
+  <figure class="aq-hero-media" data-video="" data-video-sm="">
+    <picture>
+      <source media="(max-width: 900px)" srcset="assets/aq-hero-m-v1.webp" type="image/webp">
+      <img src="assets/aq-hero-v1.webp" width="1600" height="1000" fetchpriority="high" decoding="async"
+           alt="A JPiOT controller on a post above the water beside floating fish cages, with a solar panel over it and sensor cables running down into the water"
+           data-ms-alt="Pengawal JPiOT pada tiang di atas air bersebelahan sangkar ikan terapung, dengan panel solar di atasnya dan kabel sensor menjalar turun ke dalam air">
+    </picture>
+    <figcaption><span class="aq-tag" data-ms="Visual produk">Product visual</span><span data-ms="Adegan produk yang dibekalkan oleh JP Global, bukan gambar pemasangan. Skrin pengawal menunjukkan bacaan contoh poster.">A product scene supplied by JP Global, not a photograph of an installation. The controller&rsquo;s screen shows the poster&rsquo;s example readings.</span></figcaption>
+  </figure>
+</section>
+
+<div class="aq-strip">
+  <ul aria-label="At a glance" data-ms-label="Sepintas lalu">
+    <li><svg aria-hidden="true"><use href="#i-do"/></svg><span data-ms="Kualiti air dipantau">Water quality monitored</span></li>
+    <li><svg aria-hidden="true"><use href="#i-aerator"/></svg><span data-ms="Peralatan pada satu panel">Equipment on one panel</span></li>
+    <li><svg aria-hidden="true"><use href="#i-laser"/></svg><span data-ms="Lampu laser penghalau burung">Laser bird deterrent</span></li>
+    <li><svg aria-hidden="true"><use href="#i-cloud"/></svg><span data-ms="Dashboard awan dan aplikasi">Cloud dashboard and app</span></li>
+    <li><svg aria-hidden="true"><use href="#i-remote"/></svg><span data-ms="Semakan dari Telegram">Checks from Telegram</span></li>
+  </ul>
+</div>
+
+<!-- ==========================================================================
+     02 / OVERVIEW: the water readings
+     The figures are the ones printed on the supplied posters, labelled as such.
+     ========================================================================== -->
+<section class="aq-sec aq-ov" id="overview" aria-labelledby="ov-title">
+  <div class="aq-wrap">
+    <header class="aq-head split rise">
+      <div>
+        <p class="aq-k" data-ms="Isyarat di bawah permukaan">The signals beneath the surface</p>
+        <h2 class="aq-h2" id="ov-title" data-ms="Fahami air. Tentukan langkah seterusnya.">Understand the water. Inform the next move.</h2>
+      </div>
+      <p class="aq-lede" data-ms="Kumpulkan bacaan kualiti air yang penting dalam satu paparan. Pantau perubahan, semak keadaan, dan beri pasukan anda maklumat untuk menguruskan ladang.">Bring the key water-quality readings into one view. Track changes, review conditions and give your team the information to manage the farm.</p>
+    </header>
+    <div class="aq-ov-grid">
+      <ul class="aq-reads stag">
+        <li>
+          <p class="aq-rk"><svg aria-hidden="true"><use href="#i-thermo"/></svg><span>01 / &deg;C</span></p>
+          <h3 data-ms="Suhu">Temperature</h3>
+          <p data-ms="Pantau suhu air sebagai sebahagian daripada gambaran kolam.">Track water temperature as part of the pond overview.</p>
+          <p class="aq-val">28.6 <small>&deg;C</small></p>
+        </li>
+        <li>
+          <p class="aq-rk"><svg aria-hidden="true"><use href="#i-ph"/></svg><span>02 / pH</span></p>
+          <h3>pH</h3>
+          <p data-ms="Kekalkan maklumat keasidan dan kealkalian dalam paparan.">Keep acidity and alkalinity information in view.</p>
+          <p class="aq-val">7.32 <small>pH</small></p>
+        </li>
+        <li>
+          <p class="aq-rk"><svg aria-hidden="true"><use href="#i-do"/></svg><span>03 / DO</span></p>
+          <h3 data-ms="Oksigen terlarut">Dissolved oxygen</h3>
+          <p data-ms="Pantau ketersediaan oksigen di dalam air.">Monitor oxygen availability in the water.</p>
+          <p class="aq-val">5.62 <small>mg/L</small></p>
+        </li>
+        <li>
+          <p class="aq-rk"><svg aria-hidden="true"><use href="#i-turb"/></svg><span>04 / NTU</span></p>
+          <h3 data-ms="Kekeruhan">Turbidity</h3>
+          <p data-ms="Ikuti kejernihan air dan zarah terampai.">Follow water clarity and suspended particles.</p>
+          <p class="aq-val">12.6 <small>NTU</small></p>
+        </li>
+        <li>
+          <p class="aq-rk"><svg aria-hidden="true"><use href="#i-nh3"/></svg><span>05 / NH&#8323;</span></p>
+          <h3 data-ms="Ammonia">Ammonia</h3>
+          <p data-ms="Masukkan ammonia ke dalam gambaran kualiti air.">Include ammonia in the water-quality picture.</p>
+          <p class="aq-val">0.18 <small>mg/L</small></p>
+        </li>
+        <li>
+          <p class="aq-rk"><svg aria-hidden="true"><use href="#i-level"/></svg><span data-ms="06 / ARAS">06 / LEVEL</span></p>
+          <h3 data-ms="Aras air">Water level</h3>
+          <p data-ms="Sensor aras air disenaraikan untuk mengelakkan limpahan atau kekurangan.">A water-level sensor is listed to help avoid overflow or shortage.</p>
+          <p class="aq-val" data-ms="Normal">Normal</p>
+        </li>
+      </ul>
+      <figure class="aq-ov-ph rise">
+        <img src="assets/aq-cages-v1.webp" width="960" height="640" loading="lazy" decoding="async"
+             alt="A line of circular floating fish cages on calm water, with hills behind"
+             data-ms-alt="Barisan sangkar ikan terapung bulat di atas air yang tenang, dengan bukit di belakangnya">
+        <figcaption data-ms="Sangkar terapung seperti yang ditunjukkan dalam visual produk yang sama.">The floating cages as shown in the same product visual.</figcaption>
+      </figure>
+    </div>
+    <p class="aq-fine rise" data-ms="Bacaan seperti yang dicetak pada poster produk yang dibekalkan. Aras air &lsquo;Normal&rsquo; datang daripada gambaran ladang ikan. Nilai ini contoh, bukan data langsung dan bukan julat sasaran untuk mana-mana spesies.">Readings as printed on the supplied product posters; the &ldquo;Normal&rdquo; water level comes from the fish-farm overview. These are examples, not live data and not target ranges for any species.</p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     03 / THE POND: the schematic with five steps
+     An explanatory drawing, not an installation drawing and not a control
+     interface. Play only steps through the explanation.
+     ========================================================================== -->
+<section class="aq-sec aq-pond-sec" id="pond" data-cine data-cine-flat aria-labelledby="pond-title">
+  <div class="aq-wrap">
+    <header class="aq-head split rise">
+      <div>
+        <p class="aq-k" data-ms="Dari kolam ke platform">From the pond to the platform</p>
+        <h2 class="aq-h2" id="pond-title" data-ms="Di kolam. Bersama anda, di mana sahaja.">At the pond. With you, anywhere.</h2>
+      </div>
+      <p class="aq-lede" data-ms="Sensor, peralatan dan platform bekerja sebagai satu rantaian. Pilih satu langkah: skema menyerlahkan bahagian yang terlibat dan menerangkan apa yang berlaku di situ.">Sensors, equipment and the platform work as one chain. Choose a step: the schematic highlights the parts involved and says what happens there.</p>
+    </header>
+    <div class="aq-pond-body rise">
+      <div class="aq-pond-bar">
+        <p class="aq-pond-label" data-ms="Kolam ilustrasi &middot; satu tapak">Illustrative pond &middot; one site</p>
+        <button type="button" class="aq-play" id="pond-play" aria-pressed="false"><svg class="i-pl" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pa" aria-hidden="true"><use href="#i-pause"/></svg><span class="aq-play-on" data-ms="Mainkan urutan">Play the sequence</span><span class="aq-play-off" data-ms="Jeda urutan">Pause the sequence</span></button>
+      </div>
+      <div class="aq-panel-pond" id="pond-panel">
+        <div class="aq-steps-box">
+          <ol class="aq-steps" aria-label="Steps" data-ms-label="Langkah">
+            <li><button type="button" data-step="sense"><b>1</b><span data-ms="Baca">Sense</span></button></li>
+            <li><button type="button" data-step="control"><b>2</b><span data-ms="Kawal">Control</span></button></li>
+            <li><button type="button" data-step="deter"><b>3</b><span data-ms="Halau">Deter</span></button></li>
+            <li><button type="button" data-step="connect"><b>4</b><span data-ms="Sambung">Connect</span></button></li>
+            <li><button type="button" data-step="see"><b>5</b><span data-ms="Lihat">See</span></button></li>
+          </ol>
+          <div class="aq-say" aria-live="polite">
+            <p data-step="sense"><b><span>1</span> <span data-ms="Baca &middot; Air dan cuaca">Sense &middot; Water and weather</span></b><span data-ms="Sensor kualiti air digantung di dalam kolam: suhu, pH, oksigen terlarut, kekeruhan dan ammonia. Tiang cuaca di tebing menambah suhu udara, kelembapan, hujan dan angin.">Water-quality sensors hang in the pond: temperature, pH, dissolved oxygen, turbidity and ammonia. A weather mast on the bank adds air temperature, humidity, rainfall and wind.</span></p>
+            <p data-step="control"><b><span>2</span> <span data-ms="Kawal &middot; Peralatan ladang">Control &middot; Farm equipment</span></b><span data-ms="Pengudara, pam air dan penyuap automatik disambungkan kepada pengawal, supaya peralatan berjalan mengikut tetapan dan jadual yang dipersetujui untuk ladang anda.">Aerators, a water pump and an automatic feeder connect to the controller, so the equipment runs to the settings and schedule agreed for your farm.</span></p>
+            <p data-step="deter"><b><span>3</span> <span data-ms="Halau &middot; Lampu laser">Deter &middot; The laser light</span></b><span data-ms="Lampu laser yang diaktifkan gerakan diarahkan ke atas air. Gambaran produk menyatakan ia mensasarkan burung sahaja dan tidak memudaratkan burung atau alam sekitar.">A motion-activated laser light is aimed over the water. The product overview states that it targets birds only, with no harm to birds or the environment.</span></p>
+            <p data-step="connect"><b><span>4</span> <span data-ms="Sambung &middot; Panel, get laluan, awan">Connect &middot; Panel, gateway, cloud</span></b><span data-ms="Panel kawalan, dengan kuasa solar sebagai pilihan, menghubungi get laluan tepi JPiOT, yang bersambung melalui 4G, Wi-Fi atau LAN ke platform awan.">The control panel, with solar power as an option, reaches the JPiOT edge gateway, which connects over 4G, Wi-Fi or LAN to the cloud platform.</span></p>
+            <p data-step="see"><b><span>5</span> <span data-ms="Lihat &middot; Dashboard dan aplikasi">See &middot; Dashboard and app</span></b><span data-ms="Platform menyampaikan dashboard web dan aplikasi mudah alih, dengan amaran, trend dan laporan mengikut konfigurasi yang dipersetujui.">The platform serves a web dashboard and a mobile app, with the alerts, trends and reports the agreed configuration provides.</span></p>
+          </div>
+        </div>
+        <figure class="aq-pond">
+          <div class="aq-pond-art">
+<svg class="fl fl-h" viewBox="0 0 1000 620" role="img" aria-labelledby="aq-ph-t aq-ph-d" focusable="false"><title id="aq-ph-t" data-ms="Kolam dan perantinya: skema ilustrasi">The pond and its devices: illustrative schematic</title><desc id="aq-ph-d" data-ms="Susunan ilustrasi ladang ikan yang dipantau, mengikut poster produk yang dibekalkan. Sensor kualiti air digantung pada pelampung di dalam kolam dan tiang cuaca berdiri di tebing. Dua pengudara permukaan, pam air dan penyuap automatik ialah peralatan yang dikawal, dan lampu laser yang diaktifkan gerakan pada tiang ditunjukkan mengarah ke atas air untuk menjauhkan burung. Panel kawalan dengan kuasa solar pilihan bersambung ke get laluan tepi, yang menghubungi platform awan melalui 4G, Wi-Fi atau LAN, dan seterusnya ke dashboard web dan aplikasi mudah alih.">An illustrative arrangement of a monitored fish farm, following the supplied product posters. Water-quality sensors hang from a float in the pond and a weather mast stands on the bank. Two surface aerators, a water pump and an automatic feeder are the controlled equipment, and a motion-activated laser light on a pole is shown directed over the water to keep birds away. A control panel with optional solar power connects to an edge gateway, which reaches the cloud platform over 4G, Wi-Fi or LAN, and from there to a web dashboard and a mobile app.</desc><rect class="gr" x="40" y="470" width="660" height="10" rx="5"/><g class="wt"><path class="wt-b" d="M56 300q 17 -7 68 0q 17 7 68 0q 17 -7 68 0q 17 7 68 0q 17 -7 68 0q 17 7 68 0q 17 -7 68 0q 17 7 68 0V452 H56 Z"/><path class="wt-s" d="M56 300q 17 -7 68 0q 17 7 68 0q 17 -7 68 0q 17 7 68 0q 17 -7 68 0q 17 7 68 0q 17 -7 68 0q 17 7 68 0"/></g><g class="rf" data-s="sense"><rect class="rf-b" x="150" y="290" width="150" height="12" rx="5"/><rect class="rf-t" x="158" y="285" width="134" height="5" rx="2.5"/></g><g data-s="sense"><path class="sn-r" d="M166 302 V398"/><rect class="sn-tp" x="162.5" y="394" width="7" height="15" rx="3"/></g><g data-s="sense"><path class="sn-r" d="M196 302 V422"/><rect class="sn-tp" x="192.5" y="418" width="7" height="15" rx="3"/></g><g data-s="sense"><path class="sn-r" d="M226 302 V378"/><rect class="sn-tp" x="222.5" y="374" width="7" height="15" rx="3"/></g><g data-s="sense"><path class="sn-r" d="M256 302 V434"/><rect class="sn-tp" x="252.5" y="430" width="7" height="15" rx="3"/></g><g data-s="sense"><path class="sn-r" d="M286 302 V406"/><rect class="sn-tp" x="282.5" y="402" width="7" height="15" rx="3"/></g><g data-s="sense"><rect class="sn-t" x="160" y="236" width="130" height="21" rx="10.5"/><text class="sn-l" x="225" y="251.1" data-ms="Sensor air">Water sensors</text></g><g data-s="sense"><path class="sg" d="M225 257 L225 278" data-f="sense"/></g><g class="wm" data-s="sense"><path class="wm-p" d="M640 470 V250"/><path class="wm-a" d="M626 252 H654 M640 252 V238"/><circle class="wm-c" cx="626" cy="252" r="4.2"/><circle class="wm-c" cx="654" cy="252" r="4.2"/><circle class="wm-c" cx="640" cy="238" r="4.2"/><rect class="wm-g" x="658" y="276" width="16" height="22" rx="4"/></g><g data-s="sense"><text class="lb sm" x="640" y="208"><tspan x="640" data-ms="Sensor">Weather</tspan><tspan x="640" dy="14" data-ms="cuaca">sensors</tspan></text></g><g data-s="sense"><path class="sg" d="M225 424 L225 442 L716 442 L716 214 L740 214" data-f="sense"/></g><g class="ae" data-s="control"><path class="ae-s" d="M370 286 q -6 -32 -26 -12" data-f="control"/><path class="ae-s" d="M370 286 q 0 -27 -13 -9" data-f="control"/><path class="ae-s" d="M370 286 q 6 -22 0 -6" data-f="control"/><path class="ae-s" d="M370 286 q 12 -27 13 -9" data-f="control"/><path class="ae-s" d="M370 286 q 18 -32 26 -12" data-f="control"/><rect class="ae-f" x="347" y="292" width="46" height="13" rx="6"/><rect class="ae-m" x="360" y="280" width="20" height="14" rx="4"/></g><g class="ae" data-s="control"><path class="ae-s" d="M452 286 q -6 -32 -26 -12" data-f="control"/><path class="ae-s" d="M452 286 q 0 -27 -13 -9" data-f="control"/><path class="ae-s" d="M452 286 q 6 -22 0 -6" data-f="control"/><path class="ae-s" d="M452 286 q 12 -27 13 -9" data-f="control"/><path class="ae-s" d="M452 286 q 18 -32 26 -12" data-f="control"/><rect class="ae-f" x="429" y="292" width="46" height="13" rx="6"/><rect class="ae-m" x="442" y="280" width="20" height="14" rx="4"/></g><g data-s="control"><text class="lb sm" x="411" y="336" data-ms="Pengudara">Aerators</text></g><g class="fd" data-s="control"><path class="fd-p" d="M545 222 V298"/><path class="fd-h" d="M520 176 H570 l-13 34 h-24 Z"/><rect class="fd-m" x="532" y="210" width="26" height="14" rx="4"/><circle class="fd-d" cx="535" cy="250" r="2.6" data-f="control"/><circle class="fd-d" cx="545" cy="272" r="2.6" data-f="control"/><circle class="fd-d" cx="555" cy="250" r="2.6" data-f="control"/></g><g data-s="control"><text class="lb sm" x="545" y="168" data-ms="Penyuap automatik">Auto feeder</text></g><g class="pu" data-s="control"><rect class="pu-h" x="650" y="387" width="52" height="34" rx="8"/><circle class="pu-b" cx="676" cy="404" r="12"/><path class="pu-a" d="M672 398 L682.5 404 L672 410 Z"/></g><g class="pp" data-s="control"><path class="pp-o" d="M586 404 L646 404"/><path class="pp-i" d="M586 404 L646 404" style="--c:#4F9EC4"/><path class="pp-f" d="M586 404 L646 404" data-f="control"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(632 404) rotate(0) scale(1)" style="--c:#4F9EC4"/></g><g data-s="control"><text class="lb sm" x="676" y="448" data-ms="Pam air">Water pump</text></g><g class="ls" data-s="deter"><path class="ls-p" d="M92 470 V164"/><rect class="ls-h" x="86" y="146" width="34" height="22" rx="5"/><circle class="ls-e" cx="114" cy="157" r="4"/><path class="ls-r" d="M118 157 L430 178" data-f="deter"/></g><g data-s="deter"><path class="bd" transform="translate(470 152) scale(1.7)" d="M-13 0 q6.5 -9 13 0 q6.5 -9 13 0"/><path class="bd" transform="translate(520 112) scale(1.3)" d="M-13 0 q6.5 -9 13 0 q6.5 -9 13 0"/><path class="bd" transform="translate(428 104) scale(1.1)" d="M-13 0 q6.5 -9 13 0 q6.5 -9 13 0"/></g><g data-s="deter"><text class="lb sm" x="120" y="122"><tspan x="120" data-ms="Lampu laser">Laser light</tspan><tspan x="120" dy="14" data-ms="(menjauhkan burung sahaja)">(birds away only)</tspan></text></g><g class="sp" data-s="connect"><g transform="rotate(-8 810 84)"><rect class="sp-b" x="748" y="70" width="124" height="28" rx="4"/><path class="sp-c" d="M789 73V95M830 73V95"/></g><text class="lb sm" x="810" y="58" data-ms="Solar (pilihan)">Solar (optional)</text></g><g class="bx" data-s="connect"><rect class="bx-b" x="740" y="118" width="140" height="96" rx="9"/><rect class="bx-sc" x="752" y="129" width="116" height="42.24" rx="5"/><path class="bx-ln" d="M759 140 H861"/><path class="bx-ln" d="M759 149 H851"/><path class="bx-ln" d="M759 158 H841"/><text class="bx-t" x="810" y="202" data-ms="Panel kawalan">Control panel</text></g><g data-s="connect"><path class="sg" d="M810 214 L810 238" data-f="connect"/></g><g class="bx" data-s="connect"><path class="gw-a" d="M782.72 256 v-18"/><path class="gw-a" d="M837.28 256 v-18"/><rect class="bx-b" x="748" y="256" width="124" height="62" rx="8"/><circle class="gw-l" cx="764" cy="272" r="2.6"/><circle class="gw-l" cx="773" cy="272" r="2.6"/><circle class="gw-l" cx="782" cy="272" r="2.6"/><text class="bx-t" x="810" y="307" data-ms="Get laluan tepi">Edge gateway</text></g><g data-s="connect"><text class="lb sm" x="810" y="336">4G / Wi-Fi / LAN</text></g><g data-s="connect"><path class="sg" d="M810 344 L810 364" data-f="connect"/></g><g class="cd" data-s="connect"><path class="cd-b" d="M751 398 a24.78 24.78 0 0 1 35.4 -12.98 a31.86 31.86 0 0 1 47.2 0 a23.6 23.6 0 0 1 35.4 12.98 Z"/><text class="bx-t" x="810" y="433.4" data-ms="Platform awan">Cloud platform</text></g><g data-s="see"><path class="sg" d="M810 452 L810 474" data-f="see"/></g><g class="sc" data-s="see"><rect class="sc-m" x="742" y="480" width="108" height="72" rx="7"/><rect class="sc-i" x="749" y="488" width="94" height="52" rx="4"/><path class="sc-st" d="M779 558 h34" /><rect class="sc-m" x="864" y="484" width="40" height="70" rx="8"/><rect class="sc-i" x="869" y="493" width="30" height="50" rx="3"/><path class="bx-ln" d="M758 500 H820"/><path class="bx-ln" d="M758 511 H806"/><path class="bx-ln" d="M758 522 H792"/><text class="bx-t" x="828" y="580" data-ms="Dashboard &amp; apl">Dashboard &amp; app</text></g></svg>
+<svg class="fl fl-v" viewBox="0 0 420 960" role="img" aria-labelledby="aq-pv-t aq-pv-d" focusable="false"><title id="aq-pv-t" data-ms="Kolam dan perantinya: skema ilustrasi">The pond and its devices: illustrative schematic</title><desc id="aq-pv-d" data-ms="Susunan ilustrasi ladang ikan yang dipantau, mengikut poster produk yang dibekalkan. Sensor kualiti air digantung pada pelampung di dalam kolam dan tiang cuaca berdiri di tebing. Dua pengudara permukaan, pam air dan penyuap automatik ialah peralatan yang dikawal, dan lampu laser yang diaktifkan gerakan pada tiang ditunjukkan mengarah ke atas air untuk menjauhkan burung. Panel kawalan dengan kuasa solar pilihan bersambung ke get laluan tepi, yang menghubungi platform awan melalui 4G, Wi-Fi atau LAN, dan seterusnya ke dashboard web dan aplikasi mudah alih.">An illustrative arrangement of a monitored fish farm, following the supplied product posters. Water-quality sensors hang from a float in the pond and a weather mast stands on the bank. Two surface aerators, a water pump and an automatic feeder are the controlled equipment, and a motion-activated laser light on a pole is shown directed over the water to keep birds away. A control panel with optional solar power connects to an edge gateway, which reaches the cloud platform over 4G, Wi-Fi or LAN, and from there to a web dashboard and a mobile app.</desc><rect class="gr" x="16" y="470" width="388" height="9" rx="4"/><g class="wt"><path class="wt-b" d="M24 300q 9.875 -7 39.5 0q 9.875 7 39.5 0q 9.875 -7 39.5 0q 9.875 7 39.5 0q 9.875 -7 39.5 0q 9.875 7 39.5 0q 9.875 -7 39.5 0q 9.875 7 39.5 0V452 H24 Z"/><path class="wt-s" d="M24 300q 9.875 -7 39.5 0q 9.875 7 39.5 0q 9.875 -7 39.5 0q 9.875 7 39.5 0q 9.875 -7 39.5 0q 9.875 7 39.5 0q 9.875 -7 39.5 0q 9.875 7 39.5 0"/></g><g class="rf" data-s="sense"><rect class="rf-b" x="96" y="290" width="114" height="12" rx="5"/><rect class="rf-t" x="104" y="285" width="98" height="5" rx="2.5"/></g><g data-s="sense"><path class="sn-r" d="M112 302 V386"/><rect class="sn-tp" x="108.5" y="382" width="7" height="15" rx="3"/></g><g data-s="sense"><path class="sn-r" d="M140 302 V412"/><rect class="sn-tp" x="136.5" y="408" width="7" height="15" rx="3"/></g><g data-s="sense"><path class="sn-r" d="M168 302 V372"/><rect class="sn-tp" x="164.5" y="368" width="7" height="15" rx="3"/></g><g data-s="sense"><path class="sn-r" d="M196 302 V420"/><rect class="sn-tp" x="192.5" y="416" width="7" height="15" rx="3"/></g><g data-s="sense"><rect class="sn-t" x="87" y="240" width="132" height="21" rx="10.5"/><text class="sn-l" x="153" y="255.1" data-ms="Sensor air">Water sensors</text></g><g data-s="sense"><path class="sg" d="M153 261 L153 278" data-f="sense"/></g><g class="wm" data-s="sense"><path class="wm-p" d="M370 470 V268"/><path class="wm-a" d="M356 270 H384 M370 270 V256"/><circle class="wm-c" cx="356" cy="270" r="4.2"/><circle class="wm-c" cx="384" cy="270" r="4.2"/><circle class="wm-c" cx="370" cy="256" r="4.2"/><rect class="wm-g" x="388" y="294" width="16" height="22" rx="4"/></g><g data-s="sense"><text class="lb sm" x="370" y="236"><tspan x="370" data-ms="Sensor">Weather</tspan><tspan x="370" dy="14" data-ms="cuaca">sensors</tspan></text></g><g data-s="sense"><path class="sg" d="M153 412 L153 440 L300 440 L300 520" data-f="sense"/></g><g class="ae" data-s="control"><path class="ae-s" d="M250 286 q -6 -32 -26 -12" data-f="control"/><path class="ae-s" d="M250 286 q 0 -27 -13 -9" data-f="control"/><path class="ae-s" d="M250 286 q 6 -22 0 -6" data-f="control"/><path class="ae-s" d="M250 286 q 12 -27 13 -9" data-f="control"/><path class="ae-s" d="M250 286 q 18 -32 26 -12" data-f="control"/><rect class="ae-f" x="227" y="292" width="46" height="13" rx="6"/><rect class="ae-m" x="240" y="280" width="20" height="14" rx="4"/></g><g data-s="control"><text class="lb sm" x="250" y="352" data-ms="Pengudara">Aerator</text></g><g class="fd" data-s="control"><path class="fd-p" d="M316 224 V298"/><path class="fd-h" d="M291 178 H341 l-13 34 h-24 Z"/><rect class="fd-m" x="303" y="212" width="26" height="14" rx="4"/><circle class="fd-d" cx="306" cy="252" r="2.6" data-f="control"/><circle class="fd-d" cx="316" cy="274" r="2.6" data-f="control"/><circle class="fd-d" cx="326" cy="252" r="2.6" data-f="control"/></g><g data-s="control"><text class="lb sm" x="316" y="170" data-ms="Penyuap">Auto feeder</text></g><g class="pu" data-s="control"><rect class="pu-h" x="54" y="395" width="52" height="34" rx="8"/><circle class="pu-b" cx="80" cy="412" r="12"/><path class="pu-a" d="M76 406 L86.5 412 L76 418 Z"/></g><g class="pp" data-s="control"><path class="pp-o" d="M130 412 L58 412"/><path class="pp-i" d="M130 412 L58 412" style="--c:#4F9EC4"/><path class="pp-f" d="M130 412 L58 412" data-f="control"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(74 412) rotate(180) scale(1)" style="--c:#4F9EC4"/></g><g data-s="control"><text class="lb sm" x="80" y="448" data-ms="Pam air">Water pump</text></g><g class="ls" data-s="deter"><path class="ls-p" d="M60 470 V164"/><rect class="ls-h" x="54" y="146" width="34" height="22" rx="5"/><circle class="ls-e" cx="82" cy="157" r="4"/><path class="ls-r" d="M86 157 L286 200" data-f="deter"/></g><g data-s="deter"><path class="bd" transform="translate(318 182) scale(1.5)" d="M-13 0 q6.5 -9 13 0 q6.5 -9 13 0"/><path class="bd" transform="translate(360 152) scale(1.1)" d="M-13 0 q6.5 -9 13 0 q6.5 -9 13 0"/></g><g data-s="deter"><text class="lb sm" x="96" y="124"><tspan x="96" data-ms="Lampu laser">Laser light</tspan><tspan x="96" dy="14" data-ms="(menjauhkan burung)">(birds away only)</tspan></text></g><g class="sp" data-s="connect"><g transform="rotate(-8 108 528)"><rect class="sp-b" x="60" y="516" width="96" height="24" rx="4"/><path class="sp-c" d="M92 519V537M124 519V537"/></g><text class="lb sm" x="108" y="506" data-ms="Solar (pilihan)">Solar (optional)</text></g><g class="bx" data-s="connect"><rect class="bx-b" x="46" y="556" width="124" height="84" rx="9"/><rect class="bx-sc" x="58" y="567" width="100" height="36.96" rx="5"/><path class="bx-ln" d="M65 578 H151"/><path class="bx-ln" d="M65 587 H141"/><path class="bx-ln" d="M65 596 H131"/><text class="bx-t" x="108" y="628" data-ms="Panel kawalan">Control panel</text></g><g class="bx" data-s="connect"><path class="gw-a" d="M282.48 566 v-18"/><path class="gw-a" d="M333.52 566 v-18"/><rect class="bx-b" x="250" y="566" width="116" height="58" rx="8"/><circle class="gw-l" cx="266" cy="582" r="2.6"/><circle class="gw-l" cx="275" cy="582" r="2.6"/><circle class="gw-l" cx="284" cy="582" r="2.6"/><text class="bx-t" x="308" y="613" data-ms="Get laluan tepi">Edge gateway</text></g><g data-s="connect"><path class="sg" d="M170 598 L250 598" data-f="connect"/></g><g data-s="connect"><text class="lb sm" x="308" y="646">4G / Wi-Fi / LAN</text></g><g data-s="connect"><path class="sg" d="M308 654 L308 676" data-f="connect"/></g><g class="cd" data-s="connect"><path class="cd-b" d="M252 710 a23.52 23.52 0 0 1 33.6 -12.32 a30.24 30.24 0 0 1 44.8 0 a22.4 22.4 0 0 1 33.6 12.32 Z"/><text class="bx-t" x="308" y="743.6" data-ms="Platform awan">Cloud platform</text></g><g data-s="see"><path class="sg" d="M308 764 L308 792 L170 792 L170 812" data-f="see"/></g><g class="sc" data-s="see"><rect class="sc-m" x="84" y="818" width="108" height="72" rx="7"/><rect class="sc-i" x="91" y="826" width="94" height="52" rx="4"/><path class="sc-st" d="M121 896 h34" /><rect class="sc-m" x="206" y="822" width="40" height="70" rx="8"/><rect class="sc-i" x="211" y="831" width="30" height="50" rx="3"/><path class="bx-ln" d="M100 838 H162"/><path class="bx-ln" d="M100 849 H148"/><path class="bx-ln" d="M100 860 H134"/><text class="bx-t" x="170" y="918" data-ms="Dashboard &amp; apl">Dashboard &amp; app</text></g></svg>
+          </div>
+        </figure>
+      </div>
+      <div class="aq-key">
+        <ul class="aq-legend" aria-label="Key" data-ms-label="Petunjuk">
+          <li><i style="--c:#4F9EC4"></i><span data-ms="Air dan pengudaraan">Water and aeration</span></li>
+          <li><i style="--c:#C0873A"></i><span data-ms="Makanan">Feed</span></li>
+          <li><i class="dash" style="--c:#3E9C63"></i><span data-ms="Lampu laser">Laser light</span></li>
+          <li><i class="dash" style="--c:#86B39A"></i><span data-ms="Bacaan ke panel dan awan">Reading to the panel and cloud</span></li>
+        </ul>
+        <p class="aq-schem" data-ms="Kolam ilustrasi, mengikut susunan yang dilukis pada poster produk. Bukan lukisan pemasangan, dan bukan antara muka kawalan peralatan.">Illustrative pond, following the arrangement drawn on the product posters. Not an installation drawing, and not an equipment-control interface.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     04 / DASHBOARD: the preview
+     Tabs and switches change only what this page draws. The live region says so
+     after every switch, and the panel is labelled a demo in three places.
+     ========================================================================== -->
+<section class="aq-sec aq-board" id="dashboard" aria-labelledby="dash-h">
+  <div class="aq-wrap">
+    <header class="aq-head split rise">
+      <div>
+        <p class="aq-k" data-ms="Ladang anda, dalam fokus">Your farm, in focus</p>
+        <h2 class="aq-h2" id="dash-h" data-ms="Satu dashboard. Pandangan yang lebih luas.">One dashboard. A wider perspective.</h2>
+      </div>
+      <p class="aq-lede" data-ms="Beralih antara kualiti air, keadaan persekitaran dan kawalan peralatan. Platform yang bersambung membawa maklumat ladang ke paparan komputer dan telefon.">Move between water quality, environmental conditions and equipment controls. The connected platform brings farm information into desktop and mobile views.</p>
+    </header>
+    <ol class="aq-dash-points stag">
+      <li><b>01</b><span data-ms="Kualiti air dan status peralatan dalam satu paparan">Water quality and equipment visibility</span></li>
+      <li><b>02</b><span data-ms="Cuaca dan keadaan sekeliling">Weather and surrounding conditions</span></li>
+      <li><b>03</b><span data-ms="Trend, laporan dan amaran mengikut sejarah">Historical trends, reports and alerts</span></li>
+    </ol>
+    <p class="aq-fine aq-dash-note rise" data-ms="Halaman ini ialah demonstrasi produk. Cuba tab dan suis peranti: ini pratonton interaktif dan ia tidak bersambung dengan mana-mana ladang.">This page is a product demonstration. Try the tabs and the device switches: this is an interactive preview and it does not connect to a farm.</p>
+    <div class="aq-dash rise" aria-labelledby="dash-title">
+        <div class="aq-dash-top">
+          <p id="dash-title"><b data-ms="JPiOT / Gambaran kolam">JPiOT / Pond overview</b><span data-ms="Air. Persekitaran. Peralatan.">Water. Environment. Equipment.</span></p>
+          <span class="aq-dash-pill">Demo</span>
+        </div>
+        <div class="aq-tabs" role="tablist" aria-label="Dashboard views" data-ms-label="Paparan dashboard">
+          <button type="button" id="tab-water" role="tab" aria-selected="true" aria-controls="p-water" data-ms="Kualiti air">Water quality</button>
+          <button type="button" id="tab-env" role="tab" aria-selected="false" aria-controls="p-env" tabindex="-1" data-ms="Persekitaran">Environment</button>
+          <button type="button" id="tab-dev" role="tab" aria-selected="false" aria-controls="p-dev" tabindex="-1" data-ms="Peranti">Devices</button>
+        </div>
+        <div class="aq-panels">
+          <div id="p-water" class="on" role="tabpanel" aria-labelledby="tab-water" tabindex="0">
+            <p class="aq-pk" data-ms="Contoh daripada poster / bukan langsung">Poster examples / not live</p>
+            <dl class="aq-rows">
+              <div><dt><svg aria-hidden="true"><use href="#i-thermo"/></svg><span data-ms="Suhu">Temperature</span></dt><dd><b>28.6<small>&deg;C</small></b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-ph"/></svg><span>pH</span></dt><dd><b>7.32</b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-do"/></svg><span data-ms="Oksigen terlarut">Dissolved oxygen</span></dt><dd><b>5.62<small>mg/L</small></b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-turb"/></svg><span data-ms="Kekeruhan">Turbidity</span></dt><dd><b>12.6<small>NTU</small></b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-nh3"/></svg><span data-ms="Ammonia">Ammonia</span></dt><dd><b>0.18<small>mg/L</small></b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-level"/></svg><span data-ms="Aras air">Water level</span></dt><dd><b data-ms="Normal">Normal</b></dd></div>
+            </dl>
+            <p class="aq-say" data-ms="Ambang dan amaran yang dikonfigurasikan bergantung pada spesies, keadaan air dan susunan ladang anda.">Configured thresholds and alerts depend on your species, water conditions and farm setup.</p>
+          </div>
+          <div id="p-env" role="tabpanel" aria-labelledby="tab-env" tabindex="0">
+            <p class="aq-pk" data-ms="Persekitaran / contoh daripada poster">Environment / poster examples</p>
+            <dl class="aq-rows">
+              <div><dt><svg aria-hidden="true"><use href="#i-thermo"/></svg><span data-ms="Suhu udara">Air temperature</span></dt><dd><b>29.4<small>&deg;C</small></b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-drop"/></svg><span data-ms="Kelembapan">Humidity</span></dt><dd><b>78<small>%</small></b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-wind"/></svg><span data-ms="Kelajuan angin">Wind speed</span></dt><dd><b>3.2<small>m/s</small></b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-rain"/></svg><span data-ms="Hujan">Rainfall</span></dt><dd><b>0<small>mm</small></b></dd></div>
+            </dl>
+            <p class="aq-say" data-ms="Pemantauan persekitaran turut menyokong arah angin. Pemilihan sensor akhir bergantung pada projek.">Environmental monitoring also supports wind direction. The final sensor selection is project-specific.</p>
+          </div>
+          <div id="p-dev" role="tabpanel" aria-labelledby="tab-dev" tabindex="0">
+            <p class="aq-pk" data-ms="Kawalan peralatan / cuba satu suis">Equipment control / try a switch</p>
+            <ul class="aq-sw">
+              <li><button type="button" class="aq-toggle" aria-pressed="true" data-dev="aerator1"><span class="aq-toggle-n" data-ms="Pengudara 1">Aerator 1</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" class="aq-toggle" aria-pressed="true" data-dev="aerator2"><span class="aq-toggle-n" data-ms="Pengudara 2">Aerator 2</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" class="aq-toggle" aria-pressed="true" data-dev="pump"><span class="aq-toggle-n" data-ms="Pam air">Water pump</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" class="aq-toggle" aria-pressed="true" data-dev="feeder"><span class="aq-toggle-n" data-ms="Penyuap automatik">Auto feeder</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" class="aq-toggle" aria-pressed="true" data-dev="laser"><span class="aq-toggle-n" data-ms="Lampu laser">Laser light</span><i aria-hidden="true"></i></button></li>
+            </ul>
+            <p class="aq-say" id="sw-say" aria-live="polite">Preview mode. These switches do not operate real equipment.</p>
+            <p class="aq-note-sm" data-ms="Keadaan permulaan adalah seperti yang ditunjukkan dalam gambaran dashboard poster, di mana kelima-lima peranti berada dalam keadaan HIDUP.">The starting states are the ones shown in the poster&rsquo;s dashboard overview, where all five devices read ON.</p>
+          </div>
+        </div>
+      <p class="aq-dash-foot" data-ms="Pratonton produk interaktif &middot; Bacaan contoh &middot; Tiada arahan dihantar">Interactive product preview &middot; Sample readings &middot; No commands sent</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     05 / BEYOND THE WATER: the weight scale and the bird deterrent
+     Both are described in the posters' own words; nothing is added to them.
+     ========================================================================== -->
+<section class="aq-sec aq-two" id="beyond" data-cine data-cine-flat aria-labelledby="two-title">
+  <div class="aq-wrap">
+    <header class="aq-head split rise">
+      <div>
+        <p class="aq-k" data-ms="Di sekeliling kolam">Around the pond</p>
+        <h2 class="aq-h2" id="two-title" data-ms="Di luar air, dua perkara lagi.">Beyond the water, two more things.</h2>
+      </div>
+      <p class="aq-lede" data-ms="Julat produk turut menyenaraikan sensor penimbang berat untuk biojisim dan lampu laser penghalau burung. Kedua-duanya diterangkan di sini menggunakan perkataan poster itu sendiri.">The product range also lists a weight scale sensor for biomass and a laser bird deterrent. Both are described here in the posters&rsquo; own words.</p>
+    </header>
+    <div class="aq-two-grid stag">
+      <article class="aq-card">
+        <p class="aq-mini" data-ms="Sensor penimbang berat">Weight scale sensor</p>
+        <h3 data-ms="Jadikan biojisim sebahagian daripada gambaran.">Make biomass part of the picture.</h3>
+        <div class="aq-scale" aria-hidden="true">
+          <svg viewBox="0 0 240 150" focusable="false">
+            <rect class="sk-d" x="150" y="18" width="74" height="46" rx="8"/>
+            <path class="sk-l" d="M164 40h20M164 50h34"/>
+            <path class="sk-p" d="M150 48H120"/>
+            <rect class="sk-b" x="26" y="92" width="150" height="20" rx="6"/>
+            <rect class="sk-t" x="40" y="80" width="122" height="14" rx="5"/>
+            <path class="sk-f" d="M60 112v16M142 112v16"/>
+            <path class="sk-fs" d="M66 74c10-14 26-20 42-20 14 0 24 6 32 20-8 14-18 20-32 20-16 0-32-6-42-20Z"/>
+            <circle class="sk-e" cx="128" cy="68" r="2.6"/>
+            <path class="sk-fs" d="M66 74 58 62v24Z"/>
+          </svg>
+        </div>
+        <p data-ms="Poster ladang ikan menyenaraikan sensor penimbang berat yang &lsquo;memantau biojisim ikan untuk pengurusan dan kawalan pemberian makan yang lebih baik&rsquo;. Kaedah menimbang, proses persampelan dan konfigurasi sensor dipersetujui untuk operasi anda.">The fish-farm overview lists a weight scale sensor that &ldquo;monitors fish biomass for better management and feeding control&rdquo;. The weighing method, the sampling process and the sensor configuration are agreed for your operation.</p>
+        <ul class="aq-chips" aria-label="Weight sensor topics" data-ms-label="Topik sensor berat">
+          <li data-ms="Biojisim">Biomass</li>
+          <li data-ms="Pemberian makan">Feeding</li>
+          <li data-ms="Persampelan">Sampling</li>
+        </ul>
+        <a class="aq-link" href="#jp-farm-pulse"><span data-ms="Buka demo berat dalam Telegram">Open the weight demo in Telegram</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      </article>
+      <article class="aq-card">
+        <p class="aq-mini" data-ms="Lampu laser penghalau burung">Laser bird deterrent</p>
+        <h3 data-ms="Fikirkan keseluruhan persekitaran ladang.">Consider the whole farm environment.</h3>
+        <ul class="aq-bird-list" aria-label="What the product overview states" data-ms-label="Apa yang dinyatakan gambaran produk">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Mensasarkan burung sahaja, untuk melindungi makanan dan ikan">Targets birds only, to protect feed and fish</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Diaktifkan secara automatik apabila gerakan burung dikesan">Activates automatically when bird movement is detected</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Dinyatakan tidak memudaratkan burung dan alam sekitar">Stated as no harm to birds and the environment</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Kalis cuaca, untuk pemasangan luar">Weatherproof, for outdoor installation</span></li>
+        </ul>
+        <p data-ms="Itulah yang dinyatakan oleh gambaran produk. Liputan, ketinggian tiang, kelas laser dan keperluan pemasangan &mdash; serta sebarang kelulusan tempatan &mdash; dibincangkan semasa reka bentuk tapak anda.">Those are the product overview&rsquo;s own statements. Coverage, pole height, laser class and installation requirements &mdash; along with any local approvals &mdash; are discussed as part of your site design.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     06 / FARM PULSE TELEGRAM SECTION
+     The approved component from the shared kit in farm-pulse/, showing this farm's
+     own bot catalogue (build/fp-data.json: poster examples, put in by
+     farm-pulse/farm_data.py). Markup and styles unchanged. One instance.
+     ========================================================================== -->
+<section id="jp-farm-pulse" aria-labelledby="fp-title">
+ <script type="application/json" data-fp-data>{"text":{"mode":"Poster examples","date":"Not live","welcome":"Explore the Farm Pulse bot for a fish farm. Tap Start to browse the systems and the example readings from the product posters.","mainNote":"This preview uses example readings from the product posters, not live farm data.","sensorsNote":"Example readings · product posters","browse":"Poster examples · Browse the bot flow.","reloaded":"Example data reloaded. Values stay unchanged."},"systems":[{"id":"quality","icon":"🧪","label":"Water Quality","description":"Water-quality sensors in the pond","sensors":[{"id":"temperature","label":"Temperature","name":"WATER TEMP","value":"28.6","unit":"°C","status":"Example value from the product poster","suggestion":"Track water temperature as part of the pond overview. Alert thresholds are configured for your species and farm.","updated":"Not live · poster example","tone":"neutral"},{"id":"ph","label":"pH","name":"PH","value":"7.32","unit":"pH","status":"Example value from the product poster","suggestion":"Keep acidity and alkalinity information in view. Alert thresholds are configured for your species and farm.","updated":"Not live · poster example","tone":"neutral"},{"id":"do","label":"Dissolved Oxygen","name":"DISSOLVED OXYGEN","value":"5.62","unit":"mg/L","status":"Example value from the product poster","suggestion":"Monitor oxygen availability in the water. Alert thresholds are configured for your species and farm.","updated":"Not live · poster example","tone":"neutral"},{"id":"turbidity","label":"Turbidity","name":"TURBIDITY","value":"12.6","unit":"NTU","status":"Example value from the product poster","suggestion":"Follow water clarity and suspended particles. Alert thresholds are configured for your species and farm.","updated":"Not live · poster example","tone":"neutral"},{"id":"ammonia","label":"Ammonia","name":"AMMONIA (NH₃)","value":"0.18","unit":"mg/L","status":"Example value from the product poster","suggestion":"Include ammonia in the water-quality picture. Alert thresholds are configured for your species and farm.","updated":"Not live · poster example","tone":"neutral"}]},{"id":"water","icon":"💧","label":"Water Level","description":"Pond water level monitoring","sensors":[{"id":"level","label":"Water Level","name":"WATER LEVEL","value":"Normal","unit":"","status":"Normal, as shown on the fish-farm overview","suggestion":"The water-level sensor is listed to help avoid overflow or shortage.","updated":"Not live · poster example","tone":"green"}]},{"id":"weather","icon":"🌤","label":"Environment","description":"Air temperature, humidity, wind and rainfall around the pond","sensors":[{"id":"air-temp","label":"Air Temperature","name":"AIR TEMP","value":"29.4","unit":"°C","status":"Example value from the product poster","suggestion":"Read beside water quality to see the conditions around the pond. The final sensor selection is project-specific.","updated":"Not live · poster example","tone":"neutral"},{"id":"humidity","label":"Humidity","name":"HUMIDITY","value":"78","unit":"%","status":"Example value from the product poster","suggestion":"Read beside water quality to see the conditions around the pond. The final sensor selection is project-specific.","updated":"Not live · poster example","tone":"neutral"},{"id":"wind","label":"Wind Speed","name":"WIND SPEED","value":"3.2","unit":"m/s","status":"Example value from the product poster","suggestion":"Read beside water quality to see the conditions around the pond. The final sensor selection is project-specific.","updated":"Not live · poster example","tone":"neutral"},{"id":"rain","label":"Rainfall","name":"RAINFALL","value":"0","unit":"mm","status":"Example value from the product poster","suggestion":"Read beside water quality to see the conditions around the pond. The final sensor selection is project-specific.","updated":"Not live · poster example","tone":"neutral"}]},{"id":"devices","icon":"⚙️","label":"Devices","description":"Aerators, water pump, auto feeder and laser light","sensors":[{"id":"aerator-1","label":"Aerator 1","name":"AERATOR 1","value":"ON","unit":"","status":"ON in the poster's device status","suggestion":"The starting state the poster's dashboard shows. This preview does not operate equipment.","updated":"Not live · poster example","tone":"green"},{"id":"aerator-2","label":"Aerator 2","name":"AERATOR 2","value":"ON","unit":"","status":"ON in the poster's device status","suggestion":"The starting state the poster's dashboard shows. This preview does not operate equipment.","updated":"Not live · poster example","tone":"green"},{"id":"pump","label":"Water Pump","name":"WATER PUMP","value":"ON","unit":"","status":"ON in the poster's device status","suggestion":"The starting state the poster's dashboard shows. This preview does not operate equipment.","updated":"Not live · poster example","tone":"green"},{"id":"feeder","label":"Auto Feeder","name":"AUTO FEEDER","value":"ON","unit":"","status":"ON in the poster's device status","suggestion":"The starting state the poster's dashboard shows. This preview does not operate equipment.","updated":"Not live · poster example","tone":"green"},{"id":"laser","label":"Laser Light","name":"LASER LIGHT","value":"ON","unit":"","status":"ON in the poster's device status","suggestion":"The starting state the poster's dashboard shows. This preview does not operate equipment.","updated":"Not live · poster example","tone":"green"}]},{"id":"weight","icon":"⚖","label":"Weight","description":"Weight scale sensor for fish biomass","sensors":[{"id":"weight","label":"Weight Scale","name":"WEIGHT SCALE","value":"—","unit":"","status":"No example weighing is printed on the product posters","suggestion":"Monitors fish biomass for better management and feeding control, in the product overview's words. The weighing method, the sampling process and the sensor configuration are agreed for your operation.","updated":"Not live · no poster example","tone":"neutral"}]}]}</script>
+ <div class="fp-layout">
+  <div class="fp-editorial">
+   <div class="fp-eyebrow" data-ms="JPiOT · Pemantauan Telegram">JPiOT · Telegram monitoring</div>
+   <h2 id="fp-title" data-ms="Ladang anda.&lt;br&gt;Data anda.&lt;br&gt;&lt;em&gt;Satu perbualan.&lt;/em&gt;">Your farm.<br>Your data.<br><em>One conversation.</em></h2>
+   <p class="fp-lead" data-ms="Semak keadaan yang penting, terus dari Telegram. Pilih satu sistem, buka satu penderia, dan lihat bacaan, status dan langkah seterusnya.">Check the conditions that matter, right from Telegram. Choose a system, open a sensor, and see its reading, status and next step.</p>
+   <button class="fp-primary" data-fp-action="start" data-ms="Terokai bot &lt;span aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;">Explore the bot <span aria-hidden="true">↗</span></button>
+   <p class="fp-caption" data-ms="Cuba demo interaktif. Tiada akaun Telegram diperlukan.">Try the interactive demo. No Telegram account needed.</p>
+   <ol class="fp-steps" aria-label="Bot navigation steps"><li data-ms="&lt;b&gt;01&lt;/b&gt;Pilih sistem"><b>01</b>Choose a system</li><li data-ms="&lt;b&gt;02&lt;/b&gt;Pilih penderia"><b>02</b>Select a sensor</li><li data-ms="&lt;b&gt;03&lt;/b&gt;Baca jawapan"><b>03</b>Read the response</li></ol>
+   <button class="fp-weight" data-fp-action="weight"><span class="fp-weight-icon" aria-hidden="true">⚖</span><span><strong data-ms="Pemantauan berat, disertakan.">Weight monitoring, included.</strong><small data-ms="Buka penimbang berat untuk melihat apa yang dipantaunya bagi biojisim ikan.">Open the weight scale to see what it monitors for fish biomass.</small></span><span class="fp-arrow" aria-hidden="true">↗</span></button>
+  </div>
+  <div class="fp-shell" role="region" aria-label="Interactive Telegram bot demo">
+   <header class="fp-top"><span class="fp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 3 10c-1 .4-1 1 .1 1.4l4.6 1.4 1.8 5.7c.2.7.6.8 1.1.3l2.5-2.4 4.6 3.4c.8.6 1.5.3 1.7-.7L22 4.3c.2-1-.2-1.6-1-1.3ZM9 12l10-6-8.1 7.5-.4 3.5L9 12Z"/></svg></span><div><strong>JP Demo (Aquaculture)</strong><small>Farm Pulse · bot preview</small></div><button class="fp-reset" data-fp-action="reset" aria-label="Reset bot demo">Reset</button></header>
+   <div class="fp-demo"><span id="fp-mode">Poster examples</span><span id="fp-date">Not live</span></div>
+   <div class="fp-chat" id="fp-chat"></div>
+   <div class="fp-foot" id="fp-notice" role="status" aria-live="polite">Interactive preview · No messages are sent to Telegram.</div>
+  </div>
+ </div>
+ <div class="fp-bottom"><span data-ms="&lt;b&gt;5 sistem. 16 bacaan contoh.&lt;/b&gt; Satu tempat untuk menerokainya."><b>5 systems. 16 example readings.</b> One place to explore them.</span><span data-ms="Nilai contoh daripada poster produk akuakultur, dipaparkan seperti cara bot memaparkan bacaan.">Example values from the aquaculture product posters, shown the way the bot presents a reading.</span></div>
+</section>
+<div class="aq-fpnote">
+  <p data-ms="Pratonton bot memaparkan bacaan contoh yang dicetak pada poster produk akuakultur, disusun seperti cara bot Farm Pulse memaparkannya. Ia tidak bersambung dengan mana-mana ladang dan tidak menghantar mesej Telegram.">The bot preview shows the example readings printed on the aquaculture product posters, arranged the way the Farm Pulse bot presents them. It does not connect to a farm and sends no Telegram messages.</p>
+  <p data-ms="Menunya mengikut sensor dan peranti yang disenaraikan dalam poster. Sensor dan integrasi untuk ladang ikan anda disahkan dalam sebut harga anda.">Its menus follow the sensors and devices the posters list. Sensors and integrations for your fish farm are confirmed in your quotation.</p>
+</div>
+
+<!-- ==========================================================================
+     07 / INCLUDED
+     The two posters' own component lists, grouped. Nothing is added to them.
+     ========================================================================== -->
+<section class="aq-sec aq-inc" id="included" aria-labelledby="inc-title">
+  <div class="aq-wrap">
+    <header class="aq-head split rise">
+      <div>
+        <p class="aq-k" data-ms="Konfigurasikan ladang bersambung anda">Configure your connected farm</p>
+        <h2 class="aq-h2" id="inc-title" data-ms="Komponen yang sesuai. Untuk air anda.">The right components. For your water.</h2>
+      </div>
+      <p class="aq-lede" data-ms="Bina susunan mengikut kolam atau sangkar, peralatan dan keutamaan pemantauan anda. Senarai berikut menggabungkan kedua-dua gambaran produk yang dibekalkan; skop akhir disahkan untuk tapak anda.">Build the setup around your ponds or cages, your equipment and your monitoring priorities. The list below combines the two supplied product overviews; the final scope is confirmed for your site.</p>
+    </header>
+    <ul class="aq-inc-grid stag">
+      <li>
+        <span class="aq-inc-ic"><svg aria-hidden="true"><use href="#i-do"/></svg></span>
+        <h3 data-ms="Kualiti air">Water quality</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor suhu dan pH">Temperature and pH sensors</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor oksigen terlarut">Dissolved oxygen sensor</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor kekeruhan">Turbidity sensor</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor ammonia">Ammonia sensor</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor aras air">Water level sensor</span></li>
+        </ul>
+      </li>
+      <li>
+        <span class="aq-inc-ic"><svg aria-hidden="true"><use href="#i-wind"/></svg></span>
+        <h3 data-ms="Persekitaran dan berat">Environment and weight</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Suhu udara dan kelembapan">Air temperature and humidity</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor hujan">Rainfall sensor</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Kelajuan dan arah angin">Wind speed and direction</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor penimbang berat">Weight scale sensor</span></li>
+        </ul>
+      </li>
+      <li>
+        <span class="aq-inc-ic"><svg aria-hidden="true"><use href="#i-aerator"/></svg></span>
+        <h3 data-ms="Peralatan ladang">Farm equipment</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Kawalan pengudara dan pam air">Aerator and water pump controls</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Penyuap automatik">Automatic feeder</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Lampu laser penghalau burung">Laser bird deterrent</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Panel kawalan">Control panel</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Kuasa solar (pilihan)">Solar power (optional)</span></li>
+        </ul>
+      </li>
+      <li>
+        <span class="aq-inc-ic"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span>
+        <h3 data-ms="Platform bersambung">Connected platform</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Get laluan tepi JPiOT">JPiOT edge gateway</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Platform awan">Cloud platform</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Dashboard web dan aplikasi mudah alih">Web dashboard and mobile app</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Amaran, trend dan laporan">Alerts, trends and reports</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Paparan cerapan AI (bergantung platform)">AI insights view (platform dependent)</span></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="aq-inc-foot rise">
+      <p data-ms="Kuantiti, kadar elektrik, jarak, saiz dan skop pemasangan tidak dinyatakan di sini kerana ia bergantung pada tapak anda; semuanya disahkan dalam sebut harga.">Quantities, electrical ratings, ranges, sizing and the installation scope are not stated here because they depend on your site; all of them are confirmed in your quotation.</p>
+      <p class="aq-inc-links">
+        <a class="aq-link" href="assets/aq-poster-farm-v1.webp" target="_blank" rel="noopener"><span data-ms="Poster ladang ikan">Fish farm poster</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="aq-link" href="assets/aq-poster-system-v1.webp" target="_blank" rel="noopener"><span data-ms="Poster sistem akuakultur">Aquaculture system poster</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     OTHER JPiOT SYSTEMS: written by systems-nav/systems.py, shared by all seven
+     product pages. Edit it there and rebuild; never here. The large card is the
+     next system in the series (wrapping round), the list the other five.
+     ========================================================================== -->
+<section class="xs" id="related" aria-labelledby="rel-title">
+  <div class="xs-wrap">
+    <header class="xs-head rise">
+      <p class="xs-k" data-ms="Sistem berkaitan">Related systems</p>
+      <h2 class="xs-h" id="rel-title" data-ms="Sistem JPiOT lain">Other JPiOT systems</h2>
+    </header>
+    <div class="xs-grid">
+      <div class="xs-feat rise">
+        <a class="xs-next" href="sol-poultry.html" data-sys="poultry">
+          <span class="xs-art"><img src="assets/xs-poultry-v1.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></span>
+          <span class="xs-tx">
+            <span class="xs-nk" data-ms="Sistem seterusnya">Next system</span>
+            <b class="xs-nm" data-ms="Sistem Ternakan Ayam">Poultry System</b>
+            <small class="xs-nw" data-ms="Iklim reban dan berat ayam">House climate and bird weight</small>
+          </span>
+          <span class="xs-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+      <ul class="xs-list stag">
+        <li><a href="sol-mushroom.html" data-sys="mushroom"><img src="assets/xs-mushroom-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Penanaman Cendawan">Mushroom Cultivation</b><small data-ms="Bilik iklim terkawal">Climate-controlled room</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-monitoring.html" data-sys="monitoring"><img src="assets/xs-monitoring-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Sistem Pemantauan Pintar">Smart Monitoring System</b><small data-ms="Stesen tanah dan cuaca">Soil and weather station</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-fertigation.html" data-sys="fertigation"><img src="assets/xs-fertigation-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Sistem Fertigasi">Fertigation System</b><small data-ms="Tangki campuran atau injektor">Mixing tank or injector</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-hydroponic.html" data-sys="hydroponic"><img src="assets/xs-hydroponic-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Sistem Hidroponik">Hydroponic System</b><small data-ms="Ladang dalaman">Indoor farm</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-garden.html" data-sys="garden"><img src="assets/xs-garden-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Laman Kebun Agro IoT">Agro-IoT Garden Site</b><small data-ms="Kebun menegak solar">Solar vertical garden</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+    <a class="xs-all" href="product-agriculture.html#systems"><span data-ms="Lihat semua sistem">See every system</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     10 / ENQUIRE
+     No form backend exists: the answers become a WhatsApp message the visitor
+     checks and sends. Nothing is submitted from this page.
+     ========================================================================== -->
+<section class="aq-sec aq-enq" id="enquire" aria-labelledby="enq-title">
+  <div class="aq-wrap">
+    <div class="aq-enq-card rise">
+      <div>
+        <p class="aq-k" data-ms="Pertanyaan">Enquire</p>
+        <h2 class="aq-h2" id="enq-title" data-ms="Air anda. Ladang yang lebih bersambung.">Your water. A more connected farm.</h2>
+        <p class="aq-lede" data-ms="Beritahu kami tentang kolam, sangkar dan operasi harian anda. Jawapan anda dimasukkan ke dalam mesej WhatsApp yang boleh anda semak sebelum menghantar.">Tell us about your ponds, cages and daily operation. Your answers go into a WhatsApp message you can check before sending.</p>
+        <p class="aq-enq-call"><span data-ms="Lebih suka menelefon?">Prefer to call?</span><a href="tel:+60102110447">+60 10-211 0447</a></p>
+      </div>
+      <form class="aq-form" id="enq-form" action="https://wa.me/60102110447" method="get" target="_blank" novalidate>
+        <div class="aq-field"><label for="enq-loc" data-ms="Lokasi">Location</label>
+          <input id="enq-loc" name="location" type="text" autocomplete="address-level2" placeholder="Town or district, state" data-ms-ph="Bandar atau daerah, negeri"></div>
+        <div class="aq-field"><label for="enq-site" data-ms="Kolam atau sangkar">Ponds or cages</label>
+          <input id="enq-site" name="site" type="text" autocomplete="off" placeholder="For example four ponds, or six cages" data-ms-ph="Contohnya empat kolam, atau enam sangkar"></div>
+        <div class="aq-field"><label for="enq-species" data-ms="Spesies">Species</label>
+          <input id="enq-species" name="species" type="text" autocomplete="off" placeholder="For example tilapia, patin" data-ms-ph="Contohnya tilapia, patin"></div>
+        <div class="aq-field"><label for="enq-kit" data-ms="Peralatan sedia ada">Existing equipment</label>
+          <input id="enq-kit" name="equipment" type="text" autocomplete="off" placeholder="For example aerators and a feeder" data-ms-ph="Contohnya pengudara dan penyuap"></div>
+        <div class="aq-field"><label for="enq-power" data-ms="Kuasa dan sambungan di tapak">Power and connectivity</label>
+          <select id="enq-power" name="power">
+            <option value="" data-ms="Pilih satu">Choose one</option>
+            <option value="mains" data-ms="Bekalan elektrik dan liputan mudah alih yang baik">Mains power and good mobile coverage</option>
+            <option value="mains-weak" data-ms="Bekalan elektrik, liputan mudah alih lemah">Mains power, weak mobile coverage</option>
+            <option value="solar" data-ms="Tiada bekalan elektrik &mdash; solar diperlukan">No mains power &mdash; solar needed</option>
+            <option value="unsure" data-ms="Belum pasti">Not sure yet</option>
+          </select></div>
+        <div class="aq-field"><label for="enq-focus" data-ms="Keutamaan utama">Main priority</label>
+          <select id="enq-focus" name="focus">
+            <option value="" data-ms="Pilih satu">Choose one</option>
+            <option value="water" data-ms="Pemantauan kualiti air">Water-quality monitoring</option>
+            <option value="equip" data-ms="Kawalan peralatan dan pemberian makan">Equipment and feeding control</option>
+            <option value="birds" data-ms="Penghalau burung">Bird deterrence</option>
+            <option value="all" data-ms="Sistem lengkap">The complete system</option>
+          </select></div>
+        <div class="aq-form-act">
+          <a class="btn btn-1" id="enq-wa" href="https://wa.me/60102110447?text=Hi%20JP%20Global%2C%20I%20would%20like%20to%20plan%20an%20aquaculture%20monitoring%20system." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-ms="Rancang ladang saya di WhatsApp">Plan my farm on WhatsApp</span></a>
+          <a class="btn aq-btn-line" id="enq-book" href="https://wa.me/60102110447?text=Hi%20JP%20Global%2C%20I%20would%20like%20to%20book%20a%20site%20visit%20for%20an%20aquaculture%20monitoring%20system." target="_blank" rel="noopener"><span data-ms="Tempah lawatan tapak">Book a site visit</span></a>
+        </div>
+        <p class="aq-form-note" data-ms="Membuka WhatsApp dengan jawapan anda diisi. Tiada apa dihantar sehingga anda tekan hantar di WhatsApp.">Opens WhatsApp with your answers filled in. Nothing is sent until you press send in WhatsApp.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<a class="aq-float" id="aq-float" href="#enquire" aria-label="Enquire about the aquaculture monitoring system" data-ms-label="Tanya tentang sistem pemantauan akuakultur"><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-ms="Tanya">Enquire</span></a>
+<footer>
+  <div class="frow">
+    <div>
+      <img class="logo" src="assets/jpglobal-logo-v2.webp" alt="JP Global Engineering" width="400" height="193">
+      <p data-ms="JP Global Engineering (M) Sdn Bhd ialah syarikat kejuruteraan dan teknologi Malaysia. JPIoT ialah sistem pertanian pintar kami, dipasang di seluruh negara sejak 2019.">JP Global Engineering (M) Sdn Bhd is a Malaysian engineering and technology company. JPIoT is our smart agriculture system, installed across the country since 2019.</p>
+      <div class="fmeta">
+        <div data-ms="No. Pendaftaran Syarikat 202201008270 (1472949-P)">Company Registration No. 202201008270 (1472949-P)</div>
+        <div>Unit 81, Jalan Bukit Jelutong 1, Taman Bukit Jelutong, 71700 Mantin, Negeri Sembilan, Malaysia</div>
+        <div data-ms="Waktu pejabat: Isnin hingga Jumaat, 8.30 pagi hingga 5.30 petang">Office hours: Monday to Friday, 8.30am to 5.30pm</div>
+      </div>
+    </div>
+    <div>
+      <div class="fnav">
+        <div class="fhd" data-ms="Halaman">Pages</div>
+        <a href="index.html" data-ms="Utama">Home</a>
+        <a href="jpiot.html" data-ms="JPIoT">JPIoT</a>
+        <a href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+        <a href="services.html" data-ms="Perkhidmatan">Services</a>
+        <a href="about.html" data-ms="Tentang">About</a>
+        <a href="contact.html" data-ms="Hubungi">Contact</a>
+        <div class="fhd" data-ms="Hubungi">Get in touch</div>
+        <div class="fphones">
+          <a href="tel:+60102110447">010-211 0447</a><span>/</span><a href="tel:+60123375117">012-337 5117</a>
+        </div>
+        <a href="https://wa.me/60102110447" rel="noopener" data-ms="WhatsApp, dijawab 24/7">WhatsApp, answered 24/7</a>
+        <a href="mailto:jp_globalengineering@yahoo.com">jp_globalengineering@yahoo.com</a>
+        <div class="fhd" data-ms="Ikuti kami">Follow us</div>
+        <div class="fsocial">
+          <a href="https://www.facebook.com/jpglobalengineering/" target="_blank" rel="noopener noreferrer" title="Facebook: JP Global Engineering"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.4 21v-7.6H16l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.8v3h2.6V21z"/></svg><span class="vh" data-ms="JP Global Engineering di Facebook">JP Global Engineering on Facebook</span></a>
+          <a href="https://www.instagram.com/jpglobalengineering/" target="_blank" rel="noopener noreferrer" title="Instagram: @jpglobalengineering"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.7" y="3.7" width="16.6" height="16.6" rx="4.7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor"/></svg><span class="vh" data-ms="JP Global Engineering di Instagram">JP Global Engineering on Instagram</span></a>
+          <a href="https://www.linkedin.com/in/ts-jegan-perumal-39840b3b/" target="_blank" rel="noopener noreferrer" title="LinkedIn: Ts. Jegan Perumal, founder"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.7 9.3H8V20H4.7zM6.35 4a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10 9.3h3.2v1.5c.5-.9 1.6-1.8 3.3-1.8 3.4 0 4 2.2 4 5.1V20h-3.3v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/></svg><span class="vh" data-ms="Pengasas kami, Ts. Jegan Perumal, di LinkedIn">Our founder, Ts. Jegan Perumal, on LinkedIn</span></a>
+          <a href="https://www.tiktok.com/@jeganperumal511" target="_blank" rel="noopener noreferrer" title="TikTok: @jeganperumal511"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 3h-3.2v12.2a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.4a5.95 5.95 0 1 0 5.1 5.9V9.1a7.6 7.6 0 0 0 4.4 1.4V7.3A4.4 4.4 0 0 1 16.6 3z"/></svg><span class="vh" data-ms="Pengasas kami, Ts. Jegan Perumal, di TikTok (@jeganperumal511)">Our founder, Ts. Jegan Perumal, on TikTok (@jeganperumal511)</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <div>&copy; <span id="yr">2026</span> JP Global Engineering (M) Sdn Bhd</div>
+    <div>Powered by MATTIV</div>
+  </div>
+</footer>
+<script src="assets/site.js?v=m4"></script>
+<script src="assets/farm-pulse.js?v=3"></script>
+<script src="assets/aq.js?v=1"></script>
+</body>
+</html>

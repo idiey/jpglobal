@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Pest Detection | JP Global Engineering</title>
+<meta name="description" content="Image recognition that names aphids, whiteflies, thrips and fungus gnat on the leaf, sends a real-time alert, and cuts how much pesticide gets used.">
+<meta name="theme-color" content="#F5EFE5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JP Global Engineering">
+<meta property="og:title" content="AI Pest Detection | JP Global Engineering">
+<meta property="og:description" content="Image recognition that names aphids, whiteflies, thrips and fungus gnat on the leaf, sends a real-time alert, and cuts how much pesticide gets used.">
+<!-- og tags carry the live absolute URL, required for link previews -->
+<meta property="og:image" content="https://jpglobal.com.my/assets/og-cover.jpg">
+<meta property="og:url" content="https://jpglobal.com.my/product-pest.html">
+<link rel="canonical" href="https://jpglobal.com.my/product-pest.html">
+<link rel="icon" href="assets/icon-32-v2.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<!-- one glyph: the capital J, from a face whose J sits on the baseline (see site.css --display) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..600&amp;text=J&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css?v=m7">
+<link rel="stylesheet" href="assets/pest.css">
+</head>
+<body>
+<div class="env" aria-hidden="true"></div>
+<a class="skip" href="#main" data-ms="Terus ke kandungan">Skip to content</a>
+<nav class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="JP Global Engineering, home">
+    <img src="assets/jpglobal-logo-v2.webp" alt="JP Global Engineering" width="400" height="193">
+  </a>
+  <div class="pages">
+    <a class="pg" href="index.html" data-ms="Utama">Home</a>
+    <a class="pg" href="jpiot.html" aria-current="page" data-mega="jpiot" aria-expanded="false" aria-controls="mega-jpiot" data-ms="JPIoT">JPIoT<span class="car" aria-hidden="true"></span></a>
+    <a class="pg" href="services.html" data-mega="services" aria-expanded="false" aria-controls="mega-services" data-ms="Perkhidmatan">Services<span class="car" aria-hidden="true"></span></a>
+    <a class="pg" href="about.html" data-ms="Tentang">About</a>
+    <a class="pg" href="contact.html" data-ms="Hubungi">Contact</a>
+  </div>
+  <div class="acts">
+    <button class="langbtn" id="lang" type="button" aria-label="Switch language">
+      <b id="langnow">EN</b><span>/</span><span id="langnext">BM</span>
+    </button>
+    <a class="navcta" href="contact.html" data-ms="Hubungi kami">Talk to us</a>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</nav>
+<div class="mega" id="mega-jpiot">
+  <div class="megawrap">
+    <div class="megacards">
+      <a class="mcard" href="product-agriculture.html">
+        <span class="art"><img src="assets/card-jpiot.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Sistem Pertanian Pintar">Smart Agriculture System</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="product-soil.html">
+        <span class="art"><img src="assets/card-soil.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Penguji Tanah Pintar 7 dalam 1">Smart 7-in-1 Soil Tester</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="product-pest.html">
+        <span class="art"><img src="assets/card-pest.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Pengesanan Perosak AI">AI Pest Detection</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+    </div>
+    <div class="megaside">
+      <div class="hd" data-ms="Sistem itu">The system</div>
+      <a href="product-agriculture.html#how" data-ms="Cara ia berfungsi">How it works</a>
+      <a href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+      <a href="jpiot.html" data-ms="Peta liputan">Coverage maps</a>
+      <a href="contact.html" data-ms="Tempah lawatan tapak">Book a site visit</a>
+    </div>
+  </div>
+</div>
+<div class="mega" id="mega-services">
+  <div class="megawrap">
+    <div class="megacards">
+      <a class="mcard" href="service-solar.html">
+        <span class="art"><img src="assets/sv-tile-solar.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Tenaga Solar dan Boleh Baharu">Solar and Renewable Energy</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-electrical.html">
+        <span class="art"><img src="assets/sv-tile-electrical.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Elektrik dan Kejuruteraan">Electrical and Engineering</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-greenhouse.html">
+        <span class="art"><img src="assets/sv-tile-greenhouse.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Pemasangan Rumah Hijau">Greenhouse Installation</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-training.html">
+        <span class="art"><img src="assets/sv-tile-training.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Latihan dan Ceramah">Training and Talks</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+    </div>
+    <div class="megaside">
+      <div class="hd" data-ms="Juga daripada kami">Also from us</div>
+      <a href="services.html" data-ms="Semua perkhidmatan">All services</a>
+      <a href="about.html#recognition" data-ms="Pengiktirafan dan rakan">Recognition and partners</a>
+      <a href="contact.html" data-ms="Minta sebut harga">Ask for a quotation</a>
+    </div>
+  </div>
+</div>
+<div class="megaveil" id="megaveil"></div>
+<div class="sheet" id="sheet">
+  <div class="grp"><a class="top" href="index.html"><span>01</span><em style="font-style:normal" data-ms="Utama">Home</em></a>
+  </div>
+  <div class="grp"><a class="top" href="jpiot.html"><span>02</span><em style="font-style:normal" data-ms="JPIoT">JPIoT</em></a>
+    <div class="subs">
+      <a href="product-agriculture.html" data-ms="Sistem Pertanian Pintar">Smart Agriculture System</a>
+      <a href="product-soil.html" data-ms="Penguji Tanah Pintar 7 dalam 1">Smart 7-in-1 Soil Tester</a>
+      <a href="product-pest.html" data-ms="Pengesanan Perosak AI">AI Pest Detection</a>
+      <a class="deep" href="product-agriculture.html#how" data-ms="Cara ia berfungsi">How it works</a>
+      <a class="deep" href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+      <a class="deep" href="jpiot.html" data-ms="Peta liputan">Coverage maps</a>
+      <a class="deep" href="contact.html" data-ms="Tempah lawatan tapak">Book a site visit</a>
+    </div>
+  </div>
+  <div class="grp"><a class="top" href="services.html"><span>03</span><em style="font-style:normal" data-ms="Perkhidmatan">Services</em></a>
+    <div class="subs">
+      <a href="service-solar.html" data-ms="Tenaga Solar dan Boleh Baharu">Solar and Renewable Energy</a>
+      <a href="service-electrical.html" data-ms="Elektrik dan Kejuruteraan">Electrical and Engineering</a>
+      <a href="service-greenhouse.html" data-ms="Pemasangan Rumah Hijau">Greenhouse Installation</a>
+      <a href="service-training.html" data-ms="Latihan dan Ceramah">Training and Talks</a>
+      <a class="deep" href="services.html" data-ms="Semua perkhidmatan">All services</a>
+      <a class="deep" href="about.html#recognition" data-ms="Pengiktirafan dan rakan">Recognition and partners</a>
+      <a class="deep" href="contact.html" data-ms="Minta sebut harga">Ask for a quotation</a>
+
+
+
+
+
+    </div>
+  </div>
+  <div class="grp"><a class="top" href="about.html"><span>04</span><em style="font-style:normal" data-ms="Tentang">About</em></a>
+  </div>
+  <div class="grp"><a class="top" href="contact.html"><span>05</span><em style="font-style:normal" data-ms="Hubungi">Contact</em></a>
+  </div>
+</div>
+<main id="main" tabindex="-1">
+
+<!-- ==========================================================================
+     01 / THE HERO
+     One continuous move: the house, the insect, the light, the capture, the
+     plate, and then the camera pulls back until the whole machine is standing
+     in the row. The words are all here in the markup rather than burnt into the
+     film, so they stay sharp, they switch language, and a search engine and a
+     screen reader both get the whole page whether or not the film ever loads.
+     ========================================================================== -->
+<section class="pfilm" id="pestHero" style="--pfilm-h:720vh"
+         data-src="assets/pest-hero.mp4"
+         data-src-sm="assets/pest-hero-sm.mp4"
+         data-poster="assets/pest-hero-poster.jpg"
+         data-seg='[[0,0],[0.11,2.0],[0.17,4.2],[0.29,7.0],[0.35,9.0],[0.46,12.0],[0.52,14.5],[0.62,16.5],[0.67,18.0],[0.78,20.0],[0.86,22.4],[0.92,24.0],[0.965,25.03],[1,27.63]]'
+         aria-label="AI Pest Detection">
+  <div class="pstage">
+    <video class="pvid" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+    <div class="ppost" aria-hidden="true"></div>
+    <div class="pring" aria-hidden="true"></div>
+    <div class="pveil" aria-hidden="true"></div>
+    <div class="pfloor" aria-hidden="true" data-var="--floor" data-in="0.12" data-out="1" data-mode="ramp"></div>
+
+    <div class="pbeats">
+      <div class="pbeat" data-in="0" data-out="0.11">
+        <div class="pb">
+          <div class="kicker" data-ms="JPIoT / Produk 03">JPIoT / Product 03</div>
+          <h1 data-ms="Pengesanan Perosak AI">AI Pest Detection</h1>
+          <p class="lede" data-ms="Kamera memerhati daun. Pengecaman imej mengenal pasti perosak dan memberitahu anda semasa ia masih boleh dihentikan, bukan selepas ia merebak.">A camera watches the leaves. Image recognition names the pest and tells you while it can still be stopped, rather than after it has spread.</p>
+          <div class="btnrow">
+            <a class="btn btn-1" href="contact.html" data-ms="Tanya tentang pengesanan">Ask about detection</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.17" data-out="0.29">
+        <div class="pb">
+          <span class="plabel" data-ms="Perosak">The pest</span>
+          <h2 data-ms="Satu lalat putih.">One whitefly.</h2>
+        </div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.35" data-out="0.46">
+        <div class="pb">
+          <span class="plabel" data-ms="Perangkap">The trap</span>
+          <h2 data-ms="Menuju cahaya.">Finds the light.</h2>
+        </div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.52" data-out="0.62">
+        <div class="pb">
+          <span class="plabel" data-ms="Tangkapan">Capture</span>
+          <h2 data-ms="Dan berhenti di situ.">And stops there.</h2>
+        </div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.67" data-out="0.78">
+        <div class="pb">
+          <span class="plabel" data-ms="Pengesanan">Detection</span>
+          <h2 data-ms="Di atas plat, kamera boleh menamakannya.">On the plate, where the camera can name it.</h2>
+        </div>
+      </div>
+
+      <!-- The reveal is the one frame on the page where the picture must not be
+           covered: the device sits right of centre, so the words go left of it
+           rather than over it. -->
+      <div class="pbeat at-left" data-in="0.85" data-out="1">
+        <div class="pb">
+          <span class="plabel" data-ms="Peranti">The device</span>
+          <h2 data-ms="Dibina untuk barisan tempat ia berdiri.">Built for the row it stands in.</h2>
+          <p class="lede" data-ms="Berkuasa solar, dipasang di dalam rumah hijau, memerhati sepanjang siang dan malam.">Solar powered, installed inside the house, watching through the day and the night.</p>
+          <div class="btnrow">
+            <a class="btn btn-1" href="contact.html" data-ms="Tanya tentang pengesanan">Ask about detection</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pstatic">
+    <div class="wrap">
+      <div class="kicker" data-ms="JPIoT / Produk 03">JPIoT / Product 03</div>
+      <h1 class="h1" data-ms="Pengesanan Perosak AI">AI Pest Detection</h1>
+      <p class="lede" data-ms="Kamera memerhati daun. Pengecaman imej mengenal pasti perosak dan memberitahu anda semasa ia masih boleh dihentikan, bukan selepas ia merebak.">A camera watches the leaves. Image recognition names the pest and tells you while it can still be stopped, rather than after it has spread.</p>
+      <div class="btnrow" style="margin-top:36px">
+        <a class="btn btn-1" href="contact.html" data-ms="Tanya tentang pengesanan">Ask about detection</a>
+      </div>
+      <div class="shot"><img src="assets/prod-pest.jpg" alt="The solar powered AI pest detection trap on its stand, with camera, funnel and collection cup" width="1400" height="1050" loading="eager"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     02 / WHAT IT DETECTS
+     Four macro moves through one crop rather than four cards. The pest is the
+     picture; the name is the only word on screen.
+     ========================================================================== -->
+<section class="pfilm" id="pestMacro" style="--pfilm-h:640vh"
+         data-src="assets/pest-macro.mp4"
+         data-src-sm="assets/pest-macro-sm.mp4"
+         data-poster="assets/pest-macro-poster.jpg"
+         data-seg='[[0,0],[0.10,0.4],[0.24,1.6],[0.34,4.2],[0.44,6.2],[0.54,9.2],[0.62,11.2],[0.72,13.9],[0.80,15.0],[1,15.03]]'
+         aria-label="What it detects">
+  <div class="pstage">
+    <video class="pvid" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+    <div class="ppost" aria-hidden="true"></div>
+    <div class="pring" aria-hidden="true"></div>
+    <div class="pveil" aria-hidden="true"></div>
+    <div class="pfloor" aria-hidden="true" data-var="--floor" data-in="0.06" data-out="1" data-mode="ramp"></div>
+
+    <div class="pscan" aria-hidden="true" data-var="--scn" data-in="0.82" data-out="1">
+      <i class="pscanline" data-var="--scanpos" data-in="0.84" data-out="0.98" data-mode="ramp"></i>
+    </div>
+
+    <div class="pbeats">
+      <div class="pbeat at-top" data-in="0" data-out="0.10">
+        <div class="pb">
+          <div class="kicker" data-ms="Apa yang dikesan">What it detects</div>
+          <h2 data-ms="Empat perosak yang paling banyak merosakkan.">Four pests that do the most damage.</h2>
+        </div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.12" data-out="0.23">
+        <div class="pb">
+          <span class="plabel">01</span>
+          <h2 data-ms="Afid">Aphids</h2>
+          <p class="lede" data-ms="Berkoloni pada pucuk muda dan di bawah daun.">Colonies on the new growth and the underside of the leaf.</p>
+        </div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.35" data-out="0.44">
+        <div class="pb">
+          <span class="plabel">02</span>
+          <h2 data-ms="Lalat putih">Whiteflies</h2>
+          <p class="lede" data-ms="Kumpulan dewasa berterbangan apabila daun disentuh.">A cloud of adults lifts when the leaf is touched.</p>
+        </div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.55" data-out="0.62">
+        <div class="pb">
+          <span class="plabel">03</span>
+          <h2 data-ms="Trips">Thrips</h2>
+          <p class="lede" data-ms="Bintik keperakan pada daun di tempat ia menghisap.">Silvered stippling on the leaf where they have fed.</p>
+        </div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.73" data-out="0.80">
+        <div class="pb">
+          <span class="plabel">04</span>
+          <h2 data-ms="Agas kulat">Fungus gnat</h2>
+          <p class="lede" data-ms="Dewasa di atas media lembap, larva pada akar.">Adults over the damp media, larvae down at the roots.</p>
+        </div>
+      </div>
+
+      <div class="pbeat" data-in="0.84" data-out="1">
+        <div class="pb">
+          <span class="plabel" data-ms="Boleh disesuaikan">Customisable</span>
+          <h2 data-ms="Pengesanan disesuaikan dengan tanaman anda.">Detection tailored to your crop.</h2>
+          <p class="lede" data-ms="Sasaran pengesanan boleh disesuaikan mengikut keperluan anda. Empat perosak di atas adalah contoh.">Detection targets can be customised according to your requirements. The four above are examples.</p>
+          <div class="pchips">
+            <span class="pchip key" data-ms="Afid">Aphids</span>
+            <span class="pchip key" data-ms="Lalat putih">Whiteflies</span>
+            <span class="pchip key" data-ms="Trips">Thrips</span>
+            <span class="pchip key" data-ms="Agas kulat">Fungus gnat</span>
+            <span class="pchip" data-ms="Sasaran anda">Your target</span>
+            <span class="pchip" data-ms="Tanaman anda">Your crop</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pstatic alt">
+    <div class="wrap">
+      <div class="kicker" data-ms="Apa yang dikesan">What it detects</div>
+      <h2 class="h2" data-ms="Empat perosak yang paling banyak merosakkan.">Four pests that do the most damage.</h2>
+      <div class="plist">
+        <div><div class="k" data-ms="Afid">Aphids</div><div class="v" data-ms="Berkoloni pada pucuk muda dan di bawah daun.">Colonies on the new growth and the underside of the leaf.</div></div>
+        <div><div class="k" data-ms="Lalat putih">Whiteflies</div><div class="v" data-ms="Kumpulan dewasa berterbangan apabila daun disentuh.">A cloud of adults lifts when the leaf is touched.</div></div>
+        <div><div class="k" data-ms="Trips">Thrips</div><div class="v" data-ms="Bintik keperakan pada daun di tempat ia menghisap.">Silvered stippling on the leaf where they have fed.</div></div>
+        <div><div class="k" data-ms="Agas kulat">Fungus gnat</div><div class="v" data-ms="Dewasa di atas media lembap, larva pada akar.">Adults over the damp media, larvae down at the roots.</div></div>
+        <div><div class="k" data-ms="Boleh disesuaikan">Customisable</div><div class="v" data-ms="Sasaran pengesanan boleh disesuaikan mengikut keperluan anda. Empat perosak di atas adalah contoh."><b>Detection tailored to your crop.</b> Detection targets can be customised according to your requirements. The four above are examples.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     03 / HOW IT WORKS
+     The trap, then what the trap turns into: a name, a number, a trend, an
+     alert, and one block treated instead of a whole farm. The detection boxes,
+     the count, the trend and the alert are all real markup over the film, which
+     is what keeps them legible at any size and in either language.
+     ========================================================================== -->
+<section class="pfilm" id="pestSystem" style="--pfilm-h:1000vh"
+         data-src="assets/pest-system.mp4"
+         data-src-sm="assets/pest-system-sm.mp4"
+         data-poster="assets/pest-system-poster.jpg"
+         data-seg='[[0,0],[0.08,0.8],[0.20,3.2],[0.31,6.5],[0.43,10.1],[0.66,11.6],[0.78,14.8],[0.833,15.8],[0.905,16.5],[0.962,17.4],[1,20.03]]'
+         aria-label="How it works">
+  <div class="pstage">
+    <video class="pvid" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+    <div class="ppost" aria-hidden="true"></div>
+    <div class="pring" aria-hidden="true"></div>
+    <div class="pveil" aria-hidden="true"></div>
+    <div class="pfloor" aria-hidden="true" data-var="--floor" data-in="0.05" data-out="1" data-mode="ramp"></div>
+
+    <!-- DETECT: recognition over the plate -->
+    <div class="pdet" aria-hidden="true" data-var="--det" data-in="0.44" data-out="0.60">
+      <span class="pbox" data-in="0.450" data-vx="0.3145" data-vy="0.3561" data-vs="0.085"><b data-ms="Lalat putih">Whitefly<i>0.97</i></b></span>
+      <span class="pbox" data-in="0.468" data-vx="0.6064" data-vy="0.3488" data-vs="0.088"><b data-ms="Lalat putih">Whitefly<i>0.95</i></b></span>
+      <span class="pbox" data-in="0.486" data-vx="0.7802" data-vy="0.6123" data-vs="0.095"><b data-ms="Lalat putih">Whitefly<i>0.92</i></b></span>
+      <span class="pbox" data-in="0.504" data-vx="0.2212" data-vy="0.4940" data-vs="0.080"><b data-ms="Lalat putih">Whitefly<i>0.94</i></b></span>
+      <span class="pbox" data-in="0.522" data-vx="0.5470" data-vy="0.5420" data-vs="0.068"><b data-ms="Afid">Aphid<i>0.93</i></b></span>
+      <span class="pbox" data-in="0.540" data-vx="0.6250" data-vy="0.7430" data-vs="0.082"><b data-ms="Trips">Thrips<i>0.89</i></b></span>
+    </div>
+
+    <!-- COUNT: one number, moving with the scroll -->
+    <div class="pcount" aria-hidden="true" data-var="--cnt" data-in="0.55" data-out="0.67">
+      <span class="lbl" data-ms="Lalat putih">Whitefly</span>
+      <b class="n" data-num data-from="4" data-to="31" data-in="0.56" data-out="0.65">4</b>
+      <span class="sub" data-ms="Petak A &middot; hari ini">Block A &middot; today</span>
+    </div>
+
+    <!-- AI DATA ANALYSIS: one trend, one threshold, nothing else -->
+    <div class="pdata" aria-hidden="true" data-var="--dat" data-in="0.68" data-out="0.79">
+      <div class="hd" data-ms="Lalat putih &middot; Petak A">Whitefly &middot; Block A</div>
+      <div class="plot">
+        <svg viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true"
+             data-var="--draw" data-in="0.70" data-out="0.77" data-mode="ramp">
+          <path class="fill" d="M0,132 L50,126 L100,116 L150,98 L200,74 L250,44 L300,18 L300,150 L0,150 Z"></path>
+          <line class="thresh" x1="0" y1="66" x2="300" y2="66"></line>
+          <path class="trend" d="M0,132 L50,126 L100,116 L150,98 L200,74 L250,44 L300,18"></path>
+          <circle class="dot" cx="300" cy="18" r="4"></circle>
+        </svg>
+      </div>
+      <div class="axis">
+        <span data-ms="Hari 1">Day 1</span>
+        <span data-ms="Ambang">Threshold</span>
+        <span data-ms="Hari ini">Today</span>
+      </div>
+      <p class="note" data-ms="Kiraan semakin meningkat. <b>Amaran keluar sebelum kerosakan kelihatan.</b>">The count is climbing. <b>The alert goes out before the damage shows.</b></p>
+    </div>
+
+    <!-- APP / WEBSITE: one row of readings, not a dashboard -->
+    <div class="pui" aria-hidden="true" data-var="--ui" data-in="0.785" data-out="0.850">
+      <div class="puiwin">
+        <div class="puibar"><i></i><i></i><i></i><span>JPIoT</span></div>
+        <div class="puibody">
+          <div class="puirow">
+            <div class="puicell"><span class="k" data-ms="Perosak">Pest</span><b class="v" data-ms="Lalat putih">Whitefly</b></div>
+            <div class="puicell"><span class="k" data-ms="Kiraan">Count</span><b class="v">31</b></div>
+            <div class="puicell"><span class="k" data-ms="Petak">Block</span><b class="v" data-ms="A &middot; Cili">A &middot; Chili</b></div>
+          </div>
+          <div class="puistat">
+            <i></i><b data-ms="Meningkat">Rising</b>
+            <em data-ms="Dikemas kini sebentar tadi">Updated just now</em>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SMARTPHONE / PC: the same reading, on both -->
+    <div class="pdevices" aria-hidden="true" data-var="--dev" data-in="0.852" data-out="0.915">
+      <div class="pdev desk">
+        <span class="t" data-ms="Petak A &middot; Cili">Block A &middot; Chili</span>
+        <b class="big">31</b>
+        <span class="m" data-ms="Lalat putih dikesan hari ini">Whitefly detected today</span>
+        <div class="bars"><i style="height:26%"></i><i style="height:32%"></i><i style="height:40%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:100%"></i></div>
+      </div>
+      <div class="pdev phone">
+        <span class="t" data-ms="Petak A">Block A</span>
+        <b class="big">31</b>
+        <span class="m" data-ms="Lalat putih">Whitefly</span>
+        <div class="bars"><i style="height:30%"></i><i style="height:44%"></i><i style="height:62%"></i><i style="height:100%"></i></div>
+      </div>
+    </div>
+
+    <!-- ALERT -->
+    <div class="palert" aria-hidden="true" data-var="--alr" data-in="0.912" data-out="0.965">
+      <div class="pnote">
+        <div class="top">
+          <span class="dot"></span>
+          <span class="who" data-ms="Amaran perosak">Pest alert</span>
+          <span class="when" data-ms="sekarang">now</span>
+        </div>
+        <h3 data-ms="Aktiviti lalat putih meningkat">Whitefly activity increasing</h3>
+        <p data-ms="Petak A &middot; Cili &middot; 31 dikesan hari ini">Block A &middot; Chili &middot; 31 detected today</p>
+      </div>
+    </div>
+
+    <div class="pbeats">
+      <div class="pbeat at-top" data-in="0" data-out="0.08">
+        <div class="pb">
+          <div class="kicker" data-ms="Cara ia berfungsi">How it works</div>
+          <h2 data-ms="Dari perangkap ke petak yang perlu dirawat.">From the trap to the block that needs treating.</h2>
+        </div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.10" data-out="0.20">
+        <div class="pb"><span class="plabel" data-ms="Perangkap">Traps</span>
+          <h2 data-ms="Ia berdiri di dalam tanaman.">It stands in the crop.</h2></div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.22" data-out="0.31">
+        <div class="pb"><span class="plabel" data-ms="Tangkap">Capture</span>
+          <h2 data-ms="Cahaya membawa mereka masuk.">The light brings them in.</h2></div>
+      </div>
+
+      <div class="pbeat at-top" data-in="0.44" data-out="0.535">
+        <div class="pb"><span class="plabel" data-ms="Kesan">Detect</span>
+          <h2 data-ms="Model itu menamakan setiap satu.">The model names each one.</h2></div>
+      </div>
+
+      <div class="pbeat at-top" data-in="0.555" data-out="0.665">
+        <div class="pb"><span class="plabel" data-ms="Kira">Count</span>
+          <h2 data-ms="Dan menjejaki bilangannya.">And keeps the tally.</h2></div>
+      </div>
+
+      <div class="pbeat at-top at-left" data-in="0.685" data-out="0.775">
+        <div class="pb"><span class="plabel" data-ms="Analisis data AI">AI data analysis</span>
+          <h2 data-ms="Bilangan menjadi arah aliran.">A count becomes a trend.</h2></div>
+      </div>
+
+      <div class="pbeat at-top" data-in="0.788" data-out="0.848">
+        <div class="pb"><span class="plabel" data-ms="Apl / laman web">App / website</span>
+          <h2 data-ms="Terbuka di mana sahaja anda berada.">Open from wherever you are.</h2></div>
+      </div>
+
+      <div class="pbeat at-top" data-in="0.856" data-out="0.905">
+        <div class="pb"><span class="plabel" data-ms="Telefon pintar / PC">Smartphone / PC</span>
+          <h2 data-ms="Bacaan yang sama pada kedua-duanya.">The same reading on both.</h2></div>
+      </div>
+
+      <div class="pbeat at-top" data-in="0.915" data-out="0.962">
+        <div class="pb"><span class="plabel" data-ms="Amaran">Alert</span>
+          <h2 data-ms="Anda diberitahu awal.">You are told early.</h2></div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.968" data-out="1">
+        <div class="pb"><span class="plabel" data-ms="Tindakan">Act</span>
+          <h2 data-ms="Rawat petak itu, bukan seluruh ladang.">Treat that block, not the whole farm.</h2></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pstatic">
+    <div class="wrap">
+      <div class="kicker" data-ms="Cara ia berfungsi">How it works</div>
+      <h2 class="h2" data-ms="Perangkap pintar yang tidak pernah berhenti melihat.">A smart trap that never stops looking.</h2>
+      <div class="plist">
+        <div><div class="k">01</div><div class="v" data-ms="<b>Tangkap imej.</b> Perangkap pintar berkuasa solar merakam imej serangga secara berterusan, siang dan malam."><b>Capture.</b> The solar powered trap records insect images continuously, day and night.</div></div>
+        <div><div class="k">02</div><div class="v" data-ms="<b>Kesan dengan AI.</b> Model AI mengesan setiap serangga dan mengenal pasti spesiesnya."><b>Detect.</b> The AI model finds each insect and identifies the species.</div></div>
+        <div><div class="k">03</div><div class="v" data-ms="<b>Kira dan analisis.</b> Sistem mengira bilangan dan mengesan arah aliran populasi dari hari ke hari."><b>Count.</b> The system counts them and tracks how the population is trending day to day.</div></div>
+        <div><div class="k">04</div><div class="v" data-ms="<b>Apl dan laman web.</b> Bacaan itu terbuka pada telefon pintar dan pada komputer."><b>App and website.</b> The reading opens on a smartphone and on a computer.</div></div>
+        <div><div class="k">05</div><div class="v" data-ms="<b>Beri amaran.</b> Amaran dan cerapan sampai awal, semasa masalah masih kecil."><b>Alert.</b> Warnings and insight arrive early, while the problem is still small.</div></div>
+        <div><div class="k">06</div><div class="v" data-ms="<b>Rawat secara bersasar.</b> Anda merawat petak yang terjejas, bukan seluruh ladang."><b>Act.</b> You treat the affected block rather than the whole farm.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     04 / WHAT YOU GET
+     The same house as the opening shot, seen after the system has been in it: a
+     population found early, one block treated, and the rest left alone.
+     ========================================================================== -->
+<section class="pfilm" id="pestValue" style="--pfilm-h:660vh"
+         data-src="assets/pest-value.mp4"
+         data-src-sm="assets/pest-value-sm.mp4"
+         data-poster="assets/pest-value-poster.jpg"
+         data-seg='[[0,0],[0.09,0.8],[0.25,3.5],[0.41,5.6],[0.57,7.6],[0.73,10.2],[1,15.03]]'
+         aria-label="What you get">
+  <div class="pstage">
+    <video class="pvid" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+    <div class="ppost" aria-hidden="true"></div>
+    <div class="pring" aria-hidden="true"></div>
+    <div class="pveil" aria-hidden="true"></div>
+    <div class="pfloor" aria-hidden="true" data-var="--floor" data-in="0.06" data-out="1" data-mode="ramp"></div>
+
+    <div class="pbeats">
+      <div class="pbeat at-top" data-in="0" data-out="0.09">
+        <div class="pb">
+          <div class="kicker" data-ms="Apa yang anda dapat">What you get</div>
+          <h2 data-ms="Semburan lebih sedikit, pada masa yang betul.">Less spraying, at the right moment.</h2>
+        </div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.13" data-out="0.25">
+        <div class="pb">
+          <span class="plabel" data-ms="Pengesanan awal">Early detection</span>
+          <h2 data-ms="Dinamakan pada daun.">Named on the leaf.</h2>
+          <p class="lede" data-ms="Perosak dikenal pasti pada daun sebelum kerosakan kelihatan dari jauh.">The pest is named on the leaf before the damage is visible from a distance.</p>
+        </div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.29" data-out="0.41">
+        <div class="pb">
+          <span class="plabel" data-ms="Amaran masa nyata">Real-time alerts</span>
+          <h2 data-ms="Pada telefon anda, bukan pada laporan mingguan.">On your phone, not in a weekly report.</h2>
+          <p class="lede" data-ms="Amaran sampai ke telefon anda apabila sesuatu dijumpai, bukan pada laporan mingguan.">An alert reaches your phone when something is found, not in a weekly report.</p>
+        </div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.45" data-out="0.57">
+        <div class="pb">
+          <span class="plabel" data-ms="Analisis dan laporan">Analytics and reports</span>
+          <h2 data-ms="Mengikut petak, mengikut musim.">By plot, by season.</h2>
+          <p class="lede" data-ms="Rekod perosak mengikut petak dan mengikut musim, untuk anda dan untuk pegawai anda.">A record of pests by plot and by season, for you and for your officer.</p>
+        </div>
+      </div>
+
+      <div class="pbeat at-low" data-in="0.61" data-out="0.73">
+        <div class="pb">
+          <span class="plabel" data-ms="Kurang racun">Less pesticide</span>
+          <h2 data-ms="Satu petak, bukan setiap barisan.">One block, not every row.</h2>
+          <p class="lede" data-ms="Merawat petak yang terjejas pada masa yang betul menggunakan lebih sedikit racun daripada menyembur semuanya mengikut jadual.">Treating the affected plot at the right time uses less pesticide than spraying everything on a schedule.</p>
+        </div>
+      </div>
+
+      <div class="pbeat" data-in="0.80" data-out="1">
+        <div class="pb">
+          <h2 data-ms="Tanaman yang sihat, dan racun yang lebih sedikit untuk mencapainya.">A healthy crop, and less pesticide to get there.</h2>
+          <div class="btnrow">
+            <a class="btn btn-1" href="contact.html" data-ms="Tanya tentang pengesanan">Ask about detection</a>
+            <a class="btn btn-2" href="https://wa.me/60102110447" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pstatic alt">
+    <div class="wrap">
+      <div class="kicker" data-ms="Apa yang anda dapat">What you get</div>
+      <h2 class="h2" data-ms="Semburan lebih sedikit, pada masa yang betul.">Less spraying, at the right moment.</h2>
+      <div class="plist">
+        <div><div class="k" data-ms="Pengesanan awal">Early detection</div><div class="v" data-ms="Perosak dikenal pasti pada daun sebelum kerosakan kelihatan dari jauh.">The pest is named on the leaf before the damage is visible from a distance.</div></div>
+        <div><div class="k" data-ms="Amaran masa nyata">Real-time alerts</div><div class="v" data-ms="Amaran sampai ke telefon anda apabila sesuatu dijumpai, bukan pada laporan mingguan.">An alert reaches your phone when something is found, not in a weekly report.</div></div>
+        <div><div class="k" data-ms="Analisis dan laporan">Analytics and reports</div><div class="v" data-ms="Rekod perosak mengikut petak dan mengikut musim, untuk anda dan untuk pegawai anda.">A record of pests by plot and by season, for you and for your officer.</div></div>
+        <div><div class="k" data-ms="Kurang racun">Less pesticide</div><div class="v" data-ms="Merawat petak yang terjejas pada masa yang betul menggunakan lebih sedikit racun daripada menyembur semuanya mengikut jadual.">Treating the affected plot at the right time uses less pesticide than spraying everything on a schedule.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="frow">
+    <div>
+      <img class="logo" src="assets/jpglobal-logo-v2.webp" alt="JP Global Engineering" width="400" height="193">
+      <p data-ms="JP Global Engineering (M) Sdn Bhd ialah syarikat kejuruteraan dan teknologi Malaysia. JPIoT ialah sistem pertanian pintar kami, dipasang di seluruh negara sejak 2019.">JP Global Engineering (M) Sdn Bhd is a Malaysian engineering and technology company. JPIoT is our smart agriculture system, installed across the country since 2019.</p>
+      <div class="fmeta">
+        <div data-ms="No. Pendaftaran Syarikat 202201008270 (1472949-P)">Company Registration No. 202201008270 (1472949-P)</div>
+        <div>Unit 81, Jalan Bukit Jelutong 1, Taman Bukit Jelutong, 71700 Mantin, Negeri Sembilan, Malaysia</div>
+        <div data-ms="Waktu pejabat: Isnin hingga Jumaat, 8.30 pagi hingga 5.30 petang">Office hours: Monday to Friday, 8.30am to 5.30pm</div>
+      </div>
+    </div>
+    <div>
+      <div class="fnav">
+        <div class="fhd" data-ms="Halaman">Pages</div>
+        <a href="index.html" data-ms="Utama">Home</a>
+        <a href="jpiot.html" data-ms="JPIoT">JPIoT</a>
+        <a href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+        <a href="services.html" data-ms="Perkhidmatan">Services</a>
+        <a href="about.html" data-ms="Tentang">About</a>
+        <a href="contact.html" data-ms="Hubungi">Contact</a>
+        <div class="fhd" data-ms="Hubungi">Get in touch</div>
+        <div class="fphones">
+          <a href="tel:+60102110447">010-211 0447</a><span>/</span><a href="tel:+60123375117">012-337 5117</a>
+        </div>
+        <a href="https://wa.me/60102110447" rel="noopener" data-ms="WhatsApp, dijawab 24/7">WhatsApp, answered 24/7</a>
+        <a href="mailto:jp_globalengineering@yahoo.com">jp_globalengineering@yahoo.com</a>
+        <div class="fhd" data-ms="Ikuti kami">Follow us</div>
+        <div class="fsocial">
+          <a href="https://www.facebook.com/jpglobalengineering/" target="_blank" rel="noopener noreferrer" title="Facebook: JP Global Engineering"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.4 21v-7.6H16l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.8v3h2.6V21z"/></svg><span class="vh" data-ms="JP Global Engineering di Facebook">JP Global Engineering on Facebook</span></a>
+          <a href="https://www.instagram.com/jpglobalengineering/" target="_blank" rel="noopener noreferrer" title="Instagram: @jpglobalengineering"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.7" y="3.7" width="16.6" height="16.6" rx="4.7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor"/></svg><span class="vh" data-ms="JP Global Engineering di Instagram">JP Global Engineering on Instagram</span></a>
+          <a href="https://www.linkedin.com/in/ts-jegan-perumal-39840b3b/" target="_blank" rel="noopener noreferrer" title="LinkedIn: Ts. Jegan Perumal, founder"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.7 9.3H8V20H4.7zM6.35 4a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10 9.3h3.2v1.5c.5-.9 1.6-1.8 3.3-1.8 3.4 0 4 2.2 4 5.1V20h-3.3v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/></svg><span class="vh" data-ms="Pengasas kami, Ts. Jegan Perumal, di LinkedIn">Our founder, Ts. Jegan Perumal, on LinkedIn</span></a>
+          <a href="https://www.tiktok.com/@jeganperumal511" target="_blank" rel="noopener noreferrer" title="TikTok: @jeganperumal511"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 3h-3.2v12.2a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.4a5.95 5.95 0 1 0 5.1 5.9V9.1a7.6 7.6 0 0 0 4.4 1.4V7.3A4.4 4.4 0 0 1 16.6 3z"/></svg><span class="vh" data-ms="Pengasas kami, Ts. Jegan Perumal, di TikTok (@jeganperumal511)">Our founder, Ts. Jegan Perumal, on TikTok (@jeganperumal511)</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <div>&copy; <span id="yr">2026</span> JP Global Engineering (M) Sdn Bhd</div>
+    <div>Powered by MATTIV</div>
+  </div>
+</footer>
+<script src="assets/site.js?v=m4"></script>
+<script src="assets/pest.js?v=m4"></script>
+</body>
+</html>

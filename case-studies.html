@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case Studies | JP Global Engineering</title>
+<meta name="description" content="Two JPIoT case studies: a plant in a polybag weighed through the day, and AI pest detection that shows which pest is in the crop before anyone sprays.">
+<meta name="theme-color" content="#F5EFE5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JP Global Engineering">
+<meta property="og:title" content="Case Studies | JP Global Engineering">
+<meta property="og:description" content="Two JPIoT case studies: a plant in a polybag weighed through the day, and AI pest detection that shows which pest is in the crop before anyone sprays.">
+<!-- og tags carry the live absolute URL, required for link previews -->
+<meta property="og:image" content="https://jpglobal.com.my/assets/og-cover.jpg">
+<meta property="og:url" content="https://jpglobal.com.my/case-studies.html">
+<link rel="canonical" href="https://jpglobal.com.my/case-studies.html">
+<link rel="icon" href="assets/icon-32-v2.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<!-- one glyph: the capital J, from a face whose J sits on the baseline (see site.css --display) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..600&amp;text=J&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css?v=m7">
+<link rel="stylesheet" href="assets/cases.css?v=2">
+</head>
+<body class="cs">
+<div class="env" aria-hidden="true"></div>
+<a class="skip" href="#main" data-ms="Terus ke kandungan">Skip to content</a>
+<nav class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="JP Global Engineering, home">
+    <img src="assets/jpglobal-logo-v2.webp" alt="JP Global Engineering" width="400" height="193">
+  </a>
+  <div class="pages">
+    <a class="pg" href="index.html" data-ms="Utama">Home</a>
+    <a class="pg" href="jpiot.html" aria-current="page" data-mega="jpiot" aria-expanded="false" aria-controls="mega-jpiot" data-ms="JPIoT">JPIoT<span class="car" aria-hidden="true"></span></a>
+    <a class="pg" href="services.html" data-mega="services" aria-expanded="false" aria-controls="mega-services" data-ms="Perkhidmatan">Services<span class="car" aria-hidden="true"></span></a>
+    <a class="pg" href="about.html" data-ms="Tentang">About</a>
+    <a class="pg" href="contact.html" data-ms="Hubungi">Contact</a>
+  </div>
+  <div class="acts">
+    <button class="langbtn" id="lang" type="button" aria-label="Switch language">
+      <b id="langnow">EN</b><span>/</span><span id="langnext">BM</span>
+    </button>
+    <a class="navcta" href="contact.html" data-ms="Hubungi kami">Talk to us</a>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</nav>
+<div class="mega" id="mega-jpiot">
+  <div class="megawrap">
+    <div class="megacards">
+      <a class="mcard" href="product-agriculture.html">
+        <span class="art"><img src="assets/card-jpiot.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Sistem Pertanian Pintar">Smart Agriculture System</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="product-soil.html">
+        <span class="art"><img src="assets/card-soil.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Penguji Tanah Pintar 7 dalam 1">Smart 7-in-1 Soil Tester</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="product-pest.html">
+        <span class="art"><img src="assets/card-pest.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Pengesanan Perosak AI">AI Pest Detection</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+    </div>
+    <div class="megaside">
+      <div class="hd" data-ms="Sistem itu">The system</div>
+      <a href="product-agriculture.html#how" data-ms="Cara ia berfungsi">How it works</a>
+      <a href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+      <a href="jpiot.html" data-ms="Peta liputan">Coverage maps</a>
+      <a href="contact.html" data-ms="Tempah lawatan tapak">Book a site visit</a>
+    </div>
+  </div>
+</div>
+<div class="mega" id="mega-services">
+  <div class="megawrap">
+    <div class="megacards">
+      <a class="mcard" href="service-solar.html">
+        <span class="art"><img src="assets/sv-tile-solar.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Tenaga Solar dan Boleh Baharu">Solar and Renewable Energy</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-electrical.html">
+        <span class="art"><img src="assets/sv-tile-electrical.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Elektrik dan Kejuruteraan">Electrical and Engineering</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-greenhouse.html">
+        <span class="art"><img src="assets/sv-tile-greenhouse.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Pemasangan Rumah Hijau">Greenhouse Installation</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-training.html">
+        <span class="art"><img src="assets/sv-tile-training.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Latihan dan Ceramah">Training and Talks</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+    </div>
+    <div class="megaside">
+      <div class="hd" data-ms="Juga daripada kami">Also from us</div>
+      <a href="services.html" data-ms="Semua perkhidmatan">All services</a>
+      <a href="about.html#recognition" data-ms="Pengiktirafan dan rakan">Recognition and partners</a>
+      <a href="contact.html" data-ms="Minta sebut harga">Ask for a quotation</a>
+    </div>
+  </div>
+</div>
+<div class="megaveil" id="megaveil"></div>
+<div class="sheet" id="sheet">
+  <div class="grp"><a class="top" href="index.html"><span>01</span><em style="font-style:normal" data-ms="Utama">Home</em></a>
+  </div>
+  <div class="grp"><a class="top" href="jpiot.html"><span>02</span><em style="font-style:normal" data-ms="JPIoT">JPIoT</em></a>
+    <div class="subs">
+      <a href="product-agriculture.html" data-ms="Sistem Pertanian Pintar">Smart Agriculture System</a>
+      <a href="product-soil.html" data-ms="Penguji Tanah Pintar 7 dalam 1">Smart 7-in-1 Soil Tester</a>
+      <a href="product-pest.html" data-ms="Pengesanan Perosak AI">AI Pest Detection</a>
+      <a class="deep" href="product-agriculture.html#how" data-ms="Cara ia berfungsi">How it works</a>
+      <a class="deep" href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+      <a class="deep" href="jpiot.html" data-ms="Peta liputan">Coverage maps</a>
+      <a class="deep" href="contact.html" data-ms="Tempah lawatan tapak">Book a site visit</a>
+    </div>
+  </div>
+  <div class="grp"><a class="top" href="services.html"><span>03</span><em style="font-style:normal" data-ms="Perkhidmatan">Services</em></a>
+    <div class="subs">
+      <a href="service-solar.html" data-ms="Tenaga Solar dan Boleh Baharu">Solar and Renewable Energy</a>
+      <a href="service-electrical.html" data-ms="Elektrik dan Kejuruteraan">Electrical and Engineering</a>
+      <a href="service-greenhouse.html" data-ms="Pemasangan Rumah Hijau">Greenhouse Installation</a>
+      <a href="service-training.html" data-ms="Latihan dan Ceramah">Training and Talks</a>
+      <a class="deep" href="services.html" data-ms="Semua perkhidmatan">All services</a>
+      <a class="deep" href="about.html#recognition" data-ms="Pengiktirafan dan rakan">Recognition and partners</a>
+      <a class="deep" href="contact.html" data-ms="Minta sebut harga">Ask for a quotation</a>
+
+
+
+
+
+    </div>
+  </div>
+  <div class="grp"><a class="top" href="about.html"><span>04</span><em style="font-style:normal" data-ms="Tentang">About</em></a>
+  </div>
+  <div class="grp"><a class="top" href="contact.html"><span>05</span><em style="font-style:normal" data-ms="Hubungi">Contact</em></a>
+  </div>
+</div>
+<main id="main" tabindex="-1">
+
+<!-- ==========================================================================
+     HERO: the page's promise, and the two cases as doors into them.
+     ========================================================================== -->
+<section class="cs-hero" aria-labelledby="cs-title">
+  <div class="wrap">
+    <div class="cs-hero-head rise">
+      <div class="kicker" data-ms="JPIoT / Kajian kes">JPIoT / Case studies</div>
+      <h1 class="h1" id="cs-title" data-ms="Apabila bacaan menggantikan tekaan.">Where a reading replaces a&nbsp;guess.</h1>
+      <p class="lede" data-ms="Dua masalah yang setiap penanam tahu, dan apa yang berubah apabila ladang boleh mengukurnya: berapa banyak air yang benar-benar digunakan pokok, dan perosak apa yang benar-benar ada dalam tanaman.">Two problems every grower knows, and what changes when the farm can measure them: how much water a plant has really used, and which pest is really in the crop.</p>
+    </div>
+    <div class="cs-doors stag">
+      <a class="cs-door" href="#case-weight">
+        <img src="assets/sms-app-growbags-v2.webp" alt="" width="1464" height="1856" decoding="async">
+        <span class="cs-door-t">
+          <span class="cs-door-n" aria-hidden="true">01</span>
+          <span class="cs-door-k" data-ms="Kes 01 &middot; Penimbang berat">Case 01 &middot; Weight scale</span>
+          <span class="cs-door-h" data-ms="Satu pokok, ditimbang sepanjang hari.">One plant, weighed all day.</span>
+          <span class="cs-door-go" data-ms="Baca kes ini">Read the case</span>
+        </span>
+      </a>
+      <a class="cs-door" href="#case-pest">
+        <img src="assets/pest-system-poster.jpg" alt="" width="1440" height="813" decoding="async">
+        <span class="cs-tag" data-ms="Ilustrasi">Illustration</span>
+        <span class="cs-door-t">
+          <span class="cs-door-n" aria-hidden="true">02</span>
+          <span class="cs-door-k" data-ms="Kes 02 &middot; Pengesanan Perosak AI">Case 02 &middot; AI Pest Detection</span>
+          <span class="cs-door-h" data-ms="Menyembur secara membuta, dan perangkap yang melihat.">Spraying blind, and the trap that sees.</span>
+          <span class="cs-door-go" data-ms="Baca kes ini">Read the case</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     CASE 01: THE WEIGHT SCALE
+     The photograph is the client's own (the same one the Smart Monitoring page
+     shows). The day is the client's example day (08:00 4.28 kg, 08:30 4.68,
+     09:00 4.56, 14:00 4.48, 18:00 4.36), always labelled as an example.
+     ========================================================================== -->
+<section class="cs-open" id="case-weight" aria-labelledby="cs-w-title">
+  <div class="cs-open-grid">
+    <div class="cs-open-text rise">
+      <div class="cs-num" aria-hidden="true">01</div>
+      <div class="kicker" data-ms="Kes 01 &middot; Penimbang berat">Case 01 &middot; Weight scale</div>
+      <h2 id="cs-w-title" data-ms="Satu pokok, ditimbang sepanjang hari.">One plant, weighed all day.</h2>
+      <p class="cs-problem" data-ms="Kebanyakan ladang menyiram mengikut jam, atau mengikut rasa. Kedua-duanya tidak memberitahu berapa banyak air yang benar-benar digunakan pokok, atau sama ada pengairan terakhir sampai ke akarnya.">Most farms water by the clock, or by feel. Neither says how much water a plant actually used, or whether the last irrigation reached its roots at all.</p>
+      <p class="cs-setup" data-ms="Jadi satu polibeg diletakkan di atas platform penimbang sel beban dalam barisan, pada talian titis yang sama dengan polibeg lain. Platform menimbang semua yang ada di atasnya sekali gus: polibeg, media tanaman, pokok dan air yang ditakung media. Bacaannya dihantar ke JPIoT sepanjang masa, di sebelah bacaan tanah dan cuaca.">So one polybag stands on a load-cell weighing platform in the row, on the same drip line as the bags around it. The platform weighs everything on it together: the bag, the growing medium, the plant and the water the medium holds. Its reading goes to JPIoT around the clock, beside the soil and weather readings.</p>
+    </div>
+    <figure class="cs-open-fig rise">
+      <img src="assets/sms-app-growbags-v2.webp" width="1464" height="1856" loading="lazy" decoding="async" alt="A white grow bag standing on a weighing platform between the other bags in the row, its plant tied to an overhead wire" data-ms-alt="Polibeg putih berdiri di atas platform penimbang di antara polibeg lain dalam barisan, pokoknya diikat pada dawai di atas">
+      <figcaption data-ms="Polibeg di atas platform penimbang, dalam barisan bersama yang lain.">A polybag on the weighing platform, in the row with the others.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec cs-read" aria-labelledby="cs-wd-title">
+  <div class="wrap">
+    <div class="cs-sub-head rise">
+      <div class="kicker" data-ms="Maksud data">What the data means</div>
+      <h3 class="cs-h3" id="cs-wd-title" data-ms="Satu hari di atas penimbang.">One day on the scale.</h3>
+      <p class="lede" data-ms="Contoh satu hari, dibaca titik demi titik. Setiap perubahan berat ada sebab yang boleh dinamakan.">An example day, read point by point. Every change in the weight has a cause you can name.</p>
+    </div>
+
+    <div class="cs-w" data-step="0">
+      <div class="cs-w-tabs" role="tablist" aria-label="Moments in the example day" data-ms-label="Detik dalam hari contoh">
+        <button type="button" role="tab" id="cs-wt-0" aria-controls="cs-wp-0" aria-selected="true"><b>08:00</b><span data-ms="Sebelum disiram">Before watering</span></button>
+        <button type="button" role="tab" id="cs-wt-1" aria-controls="cs-wp-1" aria-selected="false" tabindex="-1"><b>08:30</b><span data-ms="Pengairan">Irrigation</span></button>
+        <button type="button" role="tab" id="cs-wt-2" aria-controls="cs-wp-2" aria-selected="false" tabindex="-1"><b>09:00</b><span data-ms="Saliran">Drainage</span></button>
+        <button type="button" role="tab" id="cs-wt-3" aria-controls="cs-wp-3" aria-selected="false" tabindex="-1"><b>14:00</b><span data-ms="Tengah hari">Midday</span></button>
+        <button type="button" role="tab" id="cs-wt-4" aria-controls="cs-wp-4" aria-selected="false" tabindex="-1"><b>18:00</b><span data-ms="Petang">Evening</span></button>
+      </div>
+      <div class="cs-w-body">
+        <figure class="cs-w-fig rise">
+          <div class="cs-w-fig-hd">
+            <p class="cs-w-fig-t" data-ms="Beban diukur sepanjang satu hari contoh">Measured load through one example day</p>
+            <p class="cs-w-leg" aria-hidden="true"><span><i class="l"></i><span data-ms="Jumlah beban">Total load</span></span><span><i class="ir"></i><span data-ms="Pengairan">Irrigation</span></span><span><i class="dr"></i><span data-ms="Saliran">Drainage</span></span></p>
+          </div>
+          <svg class="cs-chart" viewBox="0 0 760 330" role="img" aria-labelledby="cs-ch-t cs-ch-d">
+            <title id="cs-ch-t" data-ms="Beban diukur sepanjang satu hari contoh">Measured load through one example day</title>
+            <desc id="cs-ch-d">08:00 4.28 kg, 08:30 4.68 kg, 09:00 4.56 kg, 14:00 4.48 kg, 18:00 4.36 kg.</desc>
+            <defs><linearGradient id="cs-ch-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A96B" stop-opacity=".32"/><stop offset="1" stop-color="#C9A96B" stop-opacity="0"/></linearGradient></defs>
+            <line class="cs-gl" x1="58" y1="282" x2="734" y2="282"/>
+            <text class="cs-yl" x="46" y="286">4.2</text>
+            <line class="cs-gl" x1="58" y1="239.3" x2="734" y2="239.3"/>
+            <text class="cs-yl" x="46" y="243.3">4.3</text>
+            <line class="cs-gl" x1="58" y1="196.7" x2="734" y2="196.7"/>
+            <text class="cs-yl" x="46" y="200.7">4.4</text>
+            <line class="cs-gl" x1="58" y1="154" x2="734" y2="154"/>
+            <text class="cs-yl" x="46" y="158">4.5</text>
+            <line class="cs-gl" x1="58" y1="111.3" x2="734" y2="111.3"/>
+            <text class="cs-yl" x="46" y="115.3">4.6</text>
+            <line class="cs-gl" x1="58" y1="68.7" x2="734" y2="68.7"/>
+            <text class="cs-yl" x="46" y="72.7">4.7</text>
+            <line class="cs-gl" x1="58" y1="26" x2="734" y2="26"/>
+            <text class="cs-yl" x="46" y="30">4.8</text>
+            <text class="cs-yu" x="46" y="16">kg</text>
+            <text class="cs-xl" x="58" y="308">07:00</text>
+            <text class="cs-xl" x="170.7" y="308">09:00</text>
+            <text class="cs-xl" x="283.3" y="308">11:00</text>
+            <text class="cs-xl" x="396" y="308">13:00</text>
+            <text class="cs-xl" x="508.7" y="308">15:00</text>
+            <text class="cs-xl" x="621.3" y="308">17:00</text>
+            <text class="cs-xl" x="734" y="308">19:00</text>
+            <rect class="cs-ir" x="114.3" y="26" width="28.2" height="256"/>
+            <rect class="cs-dr" x="142.5" y="26" width="28.2" height="256"/>
+            <path class="cs-area" d="M114.3 247.9 L142.5 77.2 L170.7 128.4 L452.3 162.5 L677.7 213.7 L677.7 282 L114.3 282 Z"/>
+            <path class="cs-line" d="M114.3 247.9 L142.5 77.2 L170.7 128.4 L452.3 162.5 L677.7 213.7" pathLength="1"/>
+            <path class="cs-seg cs-seg-1" d="M114.3 247.9 L142.5 77.2"/>
+            <path class="cs-seg cs-seg-2" d="M142.5 77.2 L170.7 128.4"/>
+            <path class="cs-seg cs-seg-3" d="M170.7 128.4 L452.3 162.5"/>
+            <path class="cs-seg cs-seg-4" d="M452.3 162.5 L677.7 213.7"/>
+            <g class="cs-at cs-at-0">
+              <line class="cs-guide" x1="114.3" y1="247.9" x2="114.3" y2="282"/>
+              <line class="cs-guide" x1="58" y1="247.9" x2="114.3" y2="247.9"/>
+              <circle class="cs-ring" cx="114.3" cy="247.9" r="13"/>
+            </g>
+            <g class="cs-at cs-at-1">
+              <line class="cs-guide" x1="142.5" y1="77.2" x2="142.5" y2="282"/>
+              <line class="cs-guide" x1="58" y1="77.2" x2="142.5" y2="77.2"/>
+              <circle class="cs-ring" cx="142.5" cy="77.2" r="13"/>
+            </g>
+            <g class="cs-at cs-at-2">
+              <line class="cs-guide" x1="170.7" y1="128.4" x2="170.7" y2="282"/>
+              <line class="cs-guide" x1="58" y1="128.4" x2="170.7" y2="128.4"/>
+              <circle class="cs-ring" cx="170.7" cy="128.4" r="13"/>
+            </g>
+            <g class="cs-at cs-at-3">
+              <line class="cs-guide" x1="452.3" y1="162.5" x2="452.3" y2="282"/>
+              <line class="cs-guide" x1="58" y1="162.5" x2="452.3" y2="162.5"/>
+              <circle class="cs-ring" cx="452.3" cy="162.5" r="13"/>
+            </g>
+            <g class="cs-at cs-at-4">
+              <line class="cs-guide" x1="677.7" y1="213.7" x2="677.7" y2="282"/>
+              <line class="cs-guide" x1="58" y1="213.7" x2="677.7" y2="213.7"/>
+              <circle class="cs-ring" cx="677.7" cy="213.7" r="13"/>
+            </g>
+            <circle class="cs-pt cs-pt-0" cx="114.3" cy="247.9" r="5.5"/>
+            <circle class="cs-pt cs-pt-1" cx="142.5" cy="77.2" r="5.5"/>
+            <circle class="cs-pt cs-pt-2" cx="170.7" cy="128.4" r="5.5"/>
+            <circle class="cs-pt cs-pt-3" cx="452.3" cy="162.5" r="5.5"/>
+            <circle class="cs-pt cs-pt-4" cx="677.7" cy="213.7" r="5.5"/>
+          </svg>
+          <figcaption><span class="cs-tag cs-tag-light" data-ms="Contoh ilustrasi">Illustrative example</span><span data-ms="Contoh hari, bukan bacaan langsung.">An example day, not a live reading.</span></figcaption>
+        </figure>
+        <div class="cs-w-panels">
+          <div class="cs-w-panel" role="tabpanel" id="cs-wp-0" aria-labelledby="cs-wt-0" tabindex="0">
+            <p class="cs-w-read"><b>4.28</b><span>kg</span><i>08:00</i></p>
+            <h4 data-ms="Sebelum disiram">Before watering</h4>
+            <p data-ms="Titik permulaan: polibeg, media, pokok dan air yang tinggal dari semalam.">The starting point: the bag, the medium, the plant and the water left over from yesterday.</p>
+          </div>
+          <div class="cs-w-panel" role="tabpanel" id="cs-wp-1" aria-labelledby="cs-wt-1" tabindex="0">
+            <p class="cs-w-read"><b>4.68</b><span>kg</span><i>08:30</i><em class="up">+0.40 kg</em></p>
+            <h4 data-ms="Air sampai">The water arrived</h4>
+            <p data-ms="Berat naik 0.40 kg: air sampai ke polibeg. Jika pam berjalan dan tiada apa yang naik, penitis tersumbat atau talian tidak pernah penuh.">The weight rises by 0.40 kg: the water reached the bag. If the pump ran and nothing rose, a dripper is blocked or the line never filled.</p>
+          </div>
+          <div class="cs-w-panel" role="tabpanel" id="cs-wp-2" aria-labelledby="cs-wt-2" tabindex="0">
+            <p class="cs-w-read"><b>4.56</b><span>kg</span><i>09:00</i><em class="dn">&minus;0.12 kg</em></p>
+            <h4 data-ms="Yang tidak dapat ditakung">What it could not hold</h4>
+            <p data-ms="Air yang tidak dapat ditakung media mengalir keluar: 0.12 kg. Sedikit saliran adalah biasa; banyak, setiap kali, ialah air dan larutan baja yang terbuang.">What the medium could not hold drains out: 0.12 kg. A little drainage is normal; a lot, every time, is water and nutrient solution running to waste.</p>
+          </div>
+          <div class="cs-w-panel" role="tabpanel" id="cs-wp-3" aria-labelledby="cs-wt-3" tabindex="0">
+            <p class="cs-w-read"><b>4.48</b><span>kg</span><i>14:00</i><em class="dn">&minus;0.08 kg</em></p>
+            <h4 data-ms="Pokok sedang minum">The plant is drinking</h4>
+            <p data-ms="Turun perlahan sepanjang panas hari: pokok menarik air, dan daun serta media melepaskannya ke udara.">Down slowly through the heat of the day: the plant draws water up, and the leaves and the medium give it to the air.</p>
+          </div>
+          <div class="cs-w-panel" role="tabpanel" id="cs-wp-4" aria-labelledby="cs-wt-4" tabindex="0">
+            <p class="cs-w-read"><b>4.36</b><span>kg</span><i>18:00</i><em class="dn">&minus;0.12 kg</em></p>
+            <h4 data-ms="Air yang digunakan hari ini">Today&rsquo;s water use</h4>
+            <p data-ms="Sejak saliran berhenti, polibeg telah kehilangan 0.20 kg: lebih kurang apa yang diambil oleh pokok dan udara hari ini. Hari demi hari, angka itu ialah penggunaan air sebenar tanaman.">Since the drainage stopped, the bag has given up 0.20 kg: roughly what the plant and the air took today. Day after day, that figure is the crop&rsquo;s real water use.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt cs-tells" aria-labelledby="cs-wt-title">
+  <div class="wrap">
+    <div class="cs-sub-head rise">
+      <div class="kicker" data-ms="Apa yang diberitahu oleh berat">What the weight tells you</div>
+      <h3 class="cs-h3" id="cs-wt-title" data-ms="Empat soalan, dijawab dengan nombor.">Four questions, answered with a number.</h3>
+    </div>
+    <ul class="cs-qs stag">
+      <li>
+        <span class="cs-q-n" aria-hidden="true">01</span>
+        <h4 data-ms="Adakah air sampai?">Did the water arrive?</h4>
+        <p data-ms="Kenaikan selepas setiap pengairan mengesahkan air sampai ke polibeg. Kitaran tanpa kenaikan menunjukkan penitis tersumbat atau pam yang tidak pernah hidup.">A rise after every irrigation confirms the water reached the bag. A cycle with no rise points to a blocked dripper or a pump that never started.</p>
+      </li>
+      <li>
+        <span class="cs-q-n" aria-hidden="true">02</span>
+        <h4 data-ms="Berapa banyak yang ditakung?">How much was kept?</h4>
+        <p data-ms="Kenaikan, tolak apa yang mengalir keluar, ialah apa yang ditakung media. Saliran yang banyak pada setiap kitaran ialah air dan baja yang terbuang.">The rise, less what drains away, is what the medium held. Heavy drainage on every cycle is water and fertiliser running to waste.</p>
+      </li>
+      <li>
+        <span class="cs-q-n" aria-hidden="true">03</span>
+        <h4 data-ms="Berapa cepat ia minum?">How fast is it drinking?</h4>
+        <p data-ms="Cerun antara pengairan ialah penggunaan air hari itu. Dibaca bersama stesen cuaca, hari panas menurun lebih cepat daripada hari mendung.">The slope between irrigations is the day&rsquo;s water use. Read beside the weather station, a hot day falls faster than a cloudy one.</p>
+      </li>
+      <li>
+        <span class="cs-q-n" aria-hidden="true">04</span>
+        <h4 data-ms="Adakah ia membesar?">Is it growing?</h4>
+        <p data-ms="Dari minggu ke minggu, berat sejurus sebelum siraman pagi cenderung meningkat apabila pokok membesar. Dibaca bersama kelembapan tanah, ia satu cara untuk mengikuti pertumbuhan.">Over the weeks, the weight just before the morning watering tends to creep up as the plant grows. Read with the soil moisture, it is one way to follow growth.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="cs-gain" aria-labelledby="cs-wg-title">
+  <div class="wrap">
+    <div class="cs-gain-grid">
+      <div class="rise">
+        <div class="kicker" data-ms="Faedahnya">The benefit</div>
+        <h3 class="cs-gain-h" id="cs-wg-title" data-ms="Siram ikut keperluan, bukan ikut jam.">Water by need, not by the&nbsp;clock.</h3>
+        <div class="cs-links">
+          <a class="cs-link" href="sol-monitoring.html#weight"><span data-ms="Sistem Pemantauan Pintar">Smart Monitoring System</span></a>
+          <a class="cs-link" href="product-agriculture.html#scale"><span data-ms="Bacaan penimbang terkini">The scale&rsquo;s latest reading</span></a>
+        </div>
+      </div>
+      <ul class="cs-gain-list stag">
+        <li><b data-ms="Kurang air terbuang">Less water wasted</b><span data-ms="Pengairan diukur mengikut apa yang pokok gunakan, bukan apa yang jadual katakan.">Irrigation sized to what the plant used, not to what the schedule says.</span></li>
+        <li><b data-ms="Baja kekal dalam polibeg">Fertiliser stays in the bag</b><span data-ms="Kurang saliran bermakna kurang larutan baja yang hilang dari zon akar.">Less drainage means less nutrient solution lost from the root zone.</span></li>
+        <li><b data-ms="Masalah ditemui awal">Problems found early</b><span data-ms="Penitis tersumbat kelihatan sebagai kenaikan yang hilang, pada hari yang sama.">A blocked dripper shows up as a missing rise, the same day.</span></li>
+        <li><b data-ms="Keputusan bersandarkan nombor">Decisions with a number behind them</b><span data-ms="Jadual pengairan dan fertigasi disemak berdasarkan apa yang berlaku dalam polibeg.">Irrigation and fertigation schedules reviewed against what happened in the bag.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     CASE 02: AI PEST DETECTION
+     The claims are the AI Pest Detection page's own: the trap, the four example
+     pests (customisable), counts and trends, alerts, and "treating the affected
+     plot at the right time uses less pesticide than spraying everything on a
+     schedule". The four weeks are an illustration and say so; no saving is
+     stated as a figure.
+     ========================================================================== -->
+<section class="cs-open cs-open-pest" id="case-pest" aria-labelledby="cs-p-title">
+  <div class="cs-open-grid">
+    <div class="cs-open-text rise">
+      <div class="cs-num" aria-hidden="true">02</div>
+      <div class="kicker" data-ms="Kes 02 &middot; Pengesanan Perosak AI">Case 02 &middot; AI Pest Detection</div>
+      <h2 id="cs-p-title" data-ms="Menyembur secara membuta, dan perangkap yang melihat.">Spraying blind, and the trap that sees.</h2>
+      <p class="cs-problem" data-ms="Dahulu, pilihan yang kelihatan selamat hanyalah menyembur. Tanpa mengetahui serangga apa yang ada dalam tanaman, atau berapa banyak, petani menyembur setiap petak mengikut jadual, selalunya dengan racun berspektrum luas, dan banyak daripadanya jatuh di tempat yang tiada apa untuk dibunuh.">Before, the only safe-looking choice was to spray. Without knowing which insect was in the crop, or how many, farmers sprayed every block on a schedule, often with a broad product, and much of it landed where there was nothing to kill.</p>
+    </div>
+    <figure class="cs-open-fig cs-open-wide rise">
+      <img src="assets/pest-macro-poster.jpg" width="1440" height="813" loading="lazy" decoding="async" alt="Aphids clustered along the stem and the underside of a leaf" data-ms-alt="Afid berkumpul di sepanjang batang dan di bawah daun">
+      <span class="cs-tag" data-ms="Ilustrasi">Illustration</span>
+      <figcaption data-ms="Kebanyakan serangan bermula di tempat yang tidak dilihat oleh sesiapa: di bawah daun.">Most infestations start where nobody is looking: under the leaf.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec cs-why" aria-labelledby="cs-pw-title">
+  <div class="wrap">
+    <div class="cs-why-grid">
+      <figure class="cs-why-fig rise">
+        <img src="assets/prod-pest.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="The AI Pest Detection trap: a solar panel over a black trap head on a green JPIoT stand" data-ms-alt="Perangkap Pengesanan Perosak AI: panel solar di atas kepala perangkap hitam pada tapak JPIoT hijau">
+      </figure>
+      <div>
+        <div class="cs-sub-head rise">
+          <div class="kicker" data-ms="Mengapa kami membinanya">Why we built it</div>
+          <h3 class="cs-h3" id="cs-pw-title" data-ms="Beri petani satu perkara yang diperlukan oleh semburan: tahu apa yang ada.">Give the farmer the one thing spraying needs: knowing what is there.</h3>
+          <p class="lede" data-ms="JP Global membina Pengesanan Perosak AI untuk menjawab soalan yang tidak pernah dapat dijawab oleh penyembur: serangga apa, berapa banyak, dan di mana. Perangkap pintar berdiri dalam tanaman dan melakukan pemerhatian.">JP Global built AI Pest Detection to answer the questions a sprayer never could: which insect, how many, and where. A smart trap stands in the crop and does the looking.</p>
+        </div>
+        <ol class="cs-steps stag">
+          <li><b data-ms="Tarik masuk">Draw them in</b><span data-ms="Cahaya menarik serangga terbang ke perangkap, dan plat menahannya.">The light brings flying insects to the trap, and the plate holds them.</span></li>
+          <li><b data-ms="Lihat">See</b><span data-ms="Kamera merakam plat, siang dan malam, dengan kuasa solar.">A camera records the plate, day and night, on solar power.</span></li>
+          <li><b data-ms="Namakan dan kira">Name and count</b><span data-ms="Model AI menamakan setiap serangga, seperti afid, lalat putih, trips atau agas kulat, atau sasaran yang ditetapkan untuk tanaman anda, dan menyimpan kiraannya.">The AI model names each insect, such as aphids, whiteflies, thrips or fungus gnat, or a target set for your crop, and keeps the tally.</span></li>
+          <li><b data-ms="Beritahu anda">Tell you</b><span data-ms="Kiraan mengikut petak dibuka pada telefon dan komputer, dengan amaran apabila ia meningkat.">The count, block by block, opens on phone and computer, with an alert when it climbs.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt cs-pread" aria-labelledby="cs-pd-title">
+  <div class="wrap">
+    <div class="cs-sub-head rise">
+      <div class="kicker" data-ms="Maksud data">What the data means</div>
+      <h3 class="cs-h3" id="cs-pd-title" data-ms="Empat minggu yang sama, dua cara.">The same four weeks, two ways.</h3>
+      <p class="lede" data-ms="Tiga petak, empat minggu. Tukar antara menyembur mengikut jadual dan menyembur mengikut data perangkap.">Three blocks, four weeks. Switch between spraying on a schedule and spraying on what the trap found.</p>
+    </div>
+
+    <div class="cs-p" data-mode="schedule">
+      <div class="cs-p-tabs" role="tablist" aria-label="Two ways to decide when to spray" data-ms-label="Dua cara untuk memutuskan bila menyembur">
+        <button type="button" role="tab" id="cs-pt-0" aria-controls="cs-pp" aria-selected="true" data-mode="schedule"><span data-ms="Ikut jadual">On a schedule</span></button>
+        <button type="button" role="tab" id="cs-pt-1" aria-controls="cs-pp" aria-selected="false" tabindex="-1" data-mode="data"><span data-ms="Ikut data perangkap">On the trap&rsquo;s data</span></button>
+      </div>
+      <div class="cs-p-panel" id="cs-pp" role="tabpanel" aria-labelledby="cs-pt-0" tabindex="0">
+        <table class="cs-grid">
+          <caption class="vh" data-ms="Empat minggu merentasi tiga petak (ilustrasi)">Four weeks across three blocks (illustrative)</caption>
+          <thead>
+            <tr><th scope="col"><span class="vh" data-ms="Petak">Block</span></th><th scope="col" data-ms="Minggu 1">Week 1</th><th scope="col" data-ms="Minggu 2">Week 2</th><th scope="col" data-ms="Minggu 3">Week 3</th><th scope="col" data-ms="Minggu 4">Week 4</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" data-ms="Petak A">Block A</th><td class="miss" style="--i:0"><span class="cs-c cs-c-blind"><svg class="cs-spray" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c3.6 4.7 6.1 8 6.1 11.2a6.1 6.1 0 0 1-12.2 0c0-3.2 2.5-6.5 6.1-11.2z"/></svg><b>?</b><span class="vh" data-ms="Disembur; perosak tidak diketahui">Sprayed; pest unknown</span></span><span class="cs-c cs-c-data"><span class="cs-c-p" data-ms="Lalat putih">Whitefly</span><b>4</b></span></td><td class="miss" style="--i:1"><span class="cs-c cs-c-blind"><svg class="cs-spray" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c3.6 4.7 6.1 8 6.1 11.2a6.1 6.1 0 0 1-12.2 0c0-3.2 2.5-6.5 6.1-11.2z"/></svg><b>?</b><span class="vh" data-ms="Disembur; perosak tidak diketahui">Sprayed; pest unknown</span></span><span class="cs-c cs-c-data"><span class="cs-c-p" data-ms="Lalat putih">Whitefly</span><b>9</b></span></td><td class="hit" style="--i:2"><span class="cs-c cs-c-blind"><svg class="cs-spray" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c3.6 4.7 6.1 8 6.1 11.2a6.1 6.1 0 0 1-12.2 0c0-3.2 2.5-6.5 6.1-11.2z"/></svg><b>?</b><span class="vh" data-ms="Disembur; perosak tidak diketahui">Sprayed; pest unknown</span></span><span class="cs-c cs-c-data"><span class="cs-c-p" data-ms="Lalat putih">Whitefly</span><b>31</b><svg class="cs-spray" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c3.6 4.7 6.1 8 6.1 11.2a6.1 6.1 0 0 1-12.2 0c0-3.2 2.5-6.5 6.1-11.2z"/></svg><span class="vh" data-ms="disembur">sprayed</span></span></td><td class="miss" style="--i:3"><span class="cs-c cs-c-blind"><svg class="cs-spray" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c3.6 4.7 6.1 8 6.1 11.2a6.1 6.1 0 0 1-12.2 0c0-3.2 2.5-6.5 6.1-11.2z"/></svg><b>?</b><span class="vh" data-ms="Disembur; perosak tidak diketahui">Sprayed; pest unknown</span></span><span class="cs-c cs-c-data"><span class="cs-c-p" data-ms="Lalat putih">Whitefly</span><b>7</b></span></td></tr>
+            <tr><th scope="row" data-ms="Petak B">Block B</th><td class="miss" style="--i:4"><span class="cs-c cs-c-blind"><svg class="cs-spray" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c3.6 4.7 6.1 8 6.1 11.2a6.1 6.1 0 0 1-12.2 0c0-3.2 2.5-6.5 6.1-11.2z"/></svg><b>?</b><span class="vh" data-ms="Disembur; perosak tidak diketahui">Sprayed; pest unknown</span></span><span class="cs-c cs-c-data"><span class="cs-c-p" data-ms="Afid">Aphids</span><b>2</b></span></td><td class="miss" style="--i:5"><span class="cs-c cs-c-blind"><svg class="cs-spray" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c3.6 4.7 6.1 8 6.1 11.2a6.1 6.1 0 0 1-12.2 0c0-3.2 2.5-6.5 6.1-11.2z"/></svg><b>?</b><span class="vh" data-ms="Disembur; perosak tidak diketahui">Sprayed; pest unknown</span></span><span class="cs-c cs-c-data"><span class="cs-c-p" data-ms="Afid">Aphids</span><b>3</b></span></td><td class="miss" style="--i:6"><span class="cs-c cs-c-blind"><svg class="cs-spray" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c3.6 4.7 6.1 8 6.1 11.2a6.1 6.1 0 0 1-12.2 0c0-3.2 2.5-6.5 6.1-11.2z"/></svg><b>?</b><span class="vh" data-ms="Disembur; perosak tidak diketahui">Sprayed; pest unknown</span></span><span class="cs-c cs-c-data"><span class="cs-c-p" data-ms="Afid">Aphids</span><b>2</b></span></td><td class="miss" style="--i:7"><span class="cs-c cs-c-blind"><svg class="cs-spray" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c3.6 4.7 6.1 8 6.1 11.2a6.1 6.1 0 0 1-12.2 0c0-3.2 2.5-6.5 6.1-11.2z"/></svg><b>?</b><span class="vh" data-ms="Disembur; perosak tidak diketahui">Sprayed; pest unknown</span></span><span class="cs-c cs-c-data"><span class="cs-c-p" data-ms="Afid">Aphids</span><b>4</b></span></td></tr>
+            <tr><th scope="row" data-ms="Petak C">Block C</th><td class="miss" style="--i:8"><span class="cs-c cs-c-blind"><svg class="cs-spray" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c3.6 4.7 6.1 8 6.1 11.2a6.1 6.1 0 0 1-12.2 0c0-3.2 2.5-6.5 6.1-11.2z"/></svg><b>?</b><span class="vh" data-ms="Disembur; perosak tidak diketahui">Sprayed; pest unknown</span></span><span class="cs-c cs-c-data"><span class="cs-c-p" data-ms="Trips">Thrips</span><b>3</b></span></td><td class="hit" style="--i:9"><span class="cs-c cs-c-blind"><svg class="cs-spray" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c3.6 4.7 6.1 8 6.1 11.2a6.1 6.1 0 0 1-12.2 0c0-3.2 2.5-6.5 6.1-11.2z"/></svg><b>?</b><span class="vh" data-ms="Disembur; perosak tidak diketahui">Sprayed; pest unknown</span></span><span class="cs-c cs-c-data"><span class="cs-c-p" data-ms="Trips">Thrips</span><b>22</b><svg class="cs-spray" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c3.6 4.7 6.1 8 6.1 11.2a6.1 6.1 0 0 1-12.2 0c0-3.2 2.5-6.5 6.1-11.2z"/></svg><span class="vh" data-ms="disembur">sprayed</span></span></td><td class="miss" style="--i:10"><span class="cs-c cs-c-blind"><svg class="cs-spray" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c3.6 4.7 6.1 8 6.1 11.2a6.1 6.1 0 0 1-12.2 0c0-3.2 2.5-6.5 6.1-11.2z"/></svg><b>?</b><span class="vh" data-ms="Disembur; perosak tidak diketahui">Sprayed; pest unknown</span></span><span class="cs-c cs-c-data"><span class="cs-c-p" data-ms="Trips">Thrips</span><b>6</b></span></td><td class="miss" style="--i:11"><span class="cs-c cs-c-blind"><svg class="cs-spray" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c3.6 4.7 6.1 8 6.1 11.2a6.1 6.1 0 0 1-12.2 0c0-3.2 2.5-6.5 6.1-11.2z"/></svg><b>?</b><span class="vh" data-ms="Disembur; perosak tidak diketahui">Sprayed; pest unknown</span></span><span class="cs-c cs-c-data"><span class="cs-c-p" data-ms="Trips">Thrips</span><b>4</b></span></td></tr>
+          </tbody>
+        </table>
+        <p class="cs-p-key" aria-hidden="true">
+          <span data-for="schedule"><i class="cs-k-drop"></i><span data-ms="disembur">sprayed</span><i class="cs-k-q">?</i><span data-ms="perosak yang ada: tidak diketahui">what was there: unknown</span></span>
+          <span data-for="data"><i class="cs-k-drop"></i><span data-ms="disembur">sprayed</span><i class="cs-k-n">31</i><span data-ms="serangga di perangkap minggu itu">insects on the trap that week</span></span>
+        </p>
+        <div class="cs-p-sum">
+          <p class="cs-p-s" data-for="schedule"><b data-ms="12 semburan.">12 sprays.</b> <span data-ms="Setiap petak, setiap minggu, dengan racun berspektrum luas, kerana tiada siapa tahu apa yang ada.">Every block, every week, with a broad product, because nobody knew what was there.</span></p>
+          <p class="cs-p-s" data-for="data"><b data-ms="2 semburan.">2 sprays.</b> <span data-ms="Petak C untuk trips pada minggu 2, petak A untuk lalat putih pada minggu 3, masing-masing dengan racun untuk perosak itu, sebaik kiraan melepasi ambang anda. Petak B, dengan sedikit afid, dibiarkan.">Block C for thrips in week 2 and Block A for whitefly in week 3, each with the product for that pest, once the count passed your threshold. Block B, with a few aphids, was left alone.</span></p>
+        </div>
+      </div>
+      <p class="cs-p-note"><span class="cs-tag cs-tag-light" data-ms="Contoh ilustrasi">Illustrative example</span><span data-ms="Berapa banyak racun yang dijimatkan bergantung pada tanaman, tekanan perosak dan ladang.">How much pesticide is saved depends on the crop, the pest pressure and the farm.</span></p>
+    </div>
+
+    <ul class="cs-trap stag">
+      <li><b data-ms="Perosak apa">Which pest</b><span data-ms="&rarr; racun untuk perosak itu, bukan racun berspektrum luas">&rarr; the product meant for it, not a broad one</span></li>
+      <li><b data-ms="Berapa banyak">How many</b><span data-ms="&rarr; sama ada perlu menyembur, berbanding ambang anda">&rarr; whether to spray at all, against your threshold</span></li>
+      <li><b data-ms="Di mana">Where</b><span data-ms="&rarr; petak yang memerlukannya, bukan setiap barisan">&rarr; the block that needs it, not every row</span></li>
+      <li><b data-ms="Ke arah mana">Which way</b><span data-ms="&rarr; sama ada rawatan berkesan: kiraan sepatutnya turun">&rarr; whether the treatment worked: the count should fall</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cs-gain" aria-labelledby="cs-pg-title">
+  <div class="wrap">
+    <div class="cs-gain-grid">
+      <div class="rise">
+        <div class="kicker" data-ms="Faedahnya">The benefit</div>
+        <h3 class="cs-gain-h" id="cs-pg-title" data-ms="Terpilih, dan hanya sebanyak yang perlu.">Selective, and only as much as it&nbsp;takes.</h3>
+        <div class="cs-links">
+          <a class="cs-link" href="product-pest.html"><span data-ms="Pengesanan Perosak AI">AI Pest Detection</span></a>
+        </div>
+      </div>
+      <ul class="cs-gain-list stag">
+        <li><b data-ms="Kurang racun perosak">Less pesticide</b><span data-ms="Petak yang terjejas, pada masa yang betul, bukan semburan seluruh ladang mengikut jadual.">The affected block at the right time, not the whole farm on a schedule.</span></li>
+        <li><b data-ms="Racun yang betul">The right product</b><span data-ms="Dipilih untuk perosak yang benar-benar ada.">Chosen for the pest that is actually there.</span></li>
+        <li><b data-ms="Pada masa yang betul">At the right moment</b><span data-ms="Amaran sampai semasa masalah masih kecil, sebelum kerosakan kelihatan.">The alert arrives while the problem is still small, before the damage shows.</span></li>
+        <li><b data-ms="Rekod untuk setiap musim">A record for every season</b><span data-ms="Perosak mengikut petak dan musim, untuk anda dan pegawai anda.">Pests by plot and by season, for you and for your officer.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+<section class="sec closer">
+  <div class="wrap rise">
+    <div class="kicker" data-ms="Hubungi kami">Talk to us</div>
+    <h2 class="h2" data-ms="Bawa pengukuran ini ke ladang anda.">Bring the measuring to your farm.</h2>
+    <p class="lede" data-ms="Beritahu kami apa yang anda tanam dan di mana. Kami akan beritahu bacaan mana yang akan menjawab soalan anda, dan apa yang diperlukan untuk memasangnya.">Tell us what you grow and where. We will tell you which readings would answer your questions, and what it takes to put them in.</p>
+    <div class="btnrow" style="margin-top:40px">
+      <a class="btn btn-1" href="contact.html" data-ms="Tempah lawatan tapak">Book a site visit</a>
+      <a class="btn btn-2" href="https://wa.me/60102110447" rel="noopener">WhatsApp</a>
+      <a class="btn btn-2" href="tel:+60102110447">Call 010-211 0447</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="frow">
+    <div>
+      <img class="logo" src="assets/jpglobal-logo-v2.webp" alt="JP Global Engineering" width="400" height="193">
+      <p data-ms="JP Global Engineering (M) Sdn Bhd ialah syarikat kejuruteraan dan teknologi Malaysia. JPIoT ialah sistem pertanian pintar kami, dipasang di seluruh negara sejak 2019.">JP Global Engineering (M) Sdn Bhd is a Malaysian engineering and technology company. JPIoT is our smart agriculture system, installed across the country since 2019.</p>
+      <div class="fmeta">
+        <div data-ms="No. Pendaftaran Syarikat 202201008270 (1472949-P)">Company Registration No. 202201008270 (1472949-P)</div>
+        <div>Unit 81, Jalan Bukit Jelutong 1, Taman Bukit Jelutong, 71700 Mantin, Negeri Sembilan, Malaysia</div>
+        <div data-ms="Waktu pejabat: Isnin hingga Jumaat, 8.30 pagi hingga 5.30 petang">Office hours: Monday to Friday, 8.30am to 5.30pm</div>
+      </div>
+    </div>
+    <div>
+      <div class="fnav">
+        <div class="fhd" data-ms="Halaman">Pages</div>
+        <a href="index.html" data-ms="Utama">Home</a>
+        <a href="jpiot.html" data-ms="JPIoT">JPIoT</a>
+        <a href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+        <a href="services.html" data-ms="Perkhidmatan">Services</a>
+        <a href="about.html" data-ms="Tentang">About</a>
+        <a href="contact.html" data-ms="Hubungi">Contact</a>
+        <div class="fhd" data-ms="Hubungi">Get in touch</div>
+        <div class="fphones">
+          <a href="tel:+60102110447">010-211 0447</a><span>/</span><a href="tel:+60123375117">012-337 5117</a>
+        </div>
+        <a href="https://wa.me/60102110447" rel="noopener" data-ms="WhatsApp, dijawab 24/7">WhatsApp, answered 24/7</a>
+        <a href="mailto:jp_globalengineering@yahoo.com">jp_globalengineering@yahoo.com</a>
+        <div class="fhd" data-ms="Ikuti kami">Follow us</div>
+        <div class="fsocial">
+          <a href="https://www.facebook.com/jpglobalengineering/" target="_blank" rel="noopener noreferrer" title="Facebook: JP Global Engineering"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.4 21v-7.6H16l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.8v3h2.6V21z"/></svg><span class="vh" data-ms="JP Global Engineering di Facebook">JP Global Engineering on Facebook</span></a>
+          <a href="https://www.instagram.com/jpglobalengineering/" target="_blank" rel="noopener noreferrer" title="Instagram: @jpglobalengineering"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.7" y="3.7" width="16.6" height="16.6" rx="4.7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor"/></svg><span class="vh" data-ms="JP Global Engineering di Instagram">JP Global Engineering on Instagram</span></a>
+          <a href="https://www.linkedin.com/in/ts-jegan-perumal-39840b3b/" target="_blank" rel="noopener noreferrer" title="LinkedIn: Ts. Jegan Perumal, founder"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.7 9.3H8V20H4.7zM6.35 4a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10 9.3h3.2v1.5c.5-.9 1.6-1.8 3.3-1.8 3.4 0 4 2.2 4 5.1V20h-3.3v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/></svg><span class="vh" data-ms="Pengasas kami, Ts. Jegan Perumal, di LinkedIn">Our founder, Ts. Jegan Perumal, on LinkedIn</span></a>
+          <a href="https://www.tiktok.com/@jeganperumal511" target="_blank" rel="noopener noreferrer" title="TikTok: @jeganperumal511"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 3h-3.2v12.2a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.4a5.95 5.95 0 1 0 5.1 5.9V9.1a7.6 7.6 0 0 0 4.4 1.4V7.3A4.4 4.4 0 0 1 16.6 3z"/></svg><span class="vh" data-ms="Pengasas kami, Ts. Jegan Perumal, di TikTok (@jeganperumal511)">Our founder, Ts. Jegan Perumal, on TikTok (@jeganperumal511)</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <div>&copy; <span id="yr">2026</span> JP Global Engineering (M) Sdn Bhd</div>
+    <div>Powered by MATTIV</div>
+  </div>
+</footer>
+<script src="assets/site.js?v=m4"></script>
+<script src="assets/cases.js?v=1"></script>
+</body>
+</html>

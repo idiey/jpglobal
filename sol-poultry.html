@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poultry System | JP Global Engineering</title>
+<meta name="description" content="Poultry house monitoring: temperature, humidity, ammonia, CO2 and light, six equipment controls, automatic weighing, AI camera monitoring and a cloud dashboard in one connected system.">
+<meta name="theme-color" content="#071A15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JP Global Engineering">
+<meta property="og:title" content="Poultry System | JP Global Engineering">
+<meta property="og:description" content="A smarter house and a clearer view of your flock: house conditions, automatic weighing, AI camera monitoring and connected controls.">
+<!-- og tags carry the live absolute URL, required for link previews -->
+<meta property="og:image" content="https://jpglobal.com.my/assets/og-cover.jpg">
+<meta property="og:url" content="https://jpglobal.com.my/sol-poultry.html">
+<link rel="canonical" href="https://jpglobal.com.my/sol-poultry.html">
+<link rel="icon" href="assets/icon-32-v2.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/pl-hero-v1.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/pl-hero-m-v1.webp" type="image/webp" media="(max-width: 900px)" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<!-- one glyph: the capital J, from a face whose J sits on the baseline (see site.css --display) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..600&amp;text=J&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css?v=m7">
+<link rel="stylesheet" href="assets/farm-pulse.css?v=2">
+<link rel="stylesheet" href="assets/systems-nav.css?v=1">
+<link rel="stylesheet" href="assets/pl.css?v=3">
+</head>
+<body class="pl">
+<!-- Icon sprite for sol-poultry.html. Kept out of display:none on purpose:
+     symbols inside a hidden SVG can fail to paint where they are used. -->
+<svg class="pl-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <!-- house conditions -->
+    <symbol id="i-thermo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.6V5.2a2 2 0 0 1 4 0v9.4a3.6 3.6 0 1 1-4 0Z"/><path d="M12 9.5v6.8"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c3.4 4 5.6 6.9 5.6 9.5a5.6 5.6 0 1 1-11.2 0c0-2.6 2.2-5.5 5.6-9.5Z"/><path d="M9.4 13.8a2.7 2.7 0 0 0 2.6 3"/></symbol>
+    <symbol id="i-co2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M13.6 9.6a2.8 2.8 0 1 0 0 4.8"/></symbol>
+    <symbol id="i-nh3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 2.8v6L5 19.4A1.8 1.8 0 0 0 6.6 22h10.8a1.8 1.8 0 0 0 1.6-2.6l-4.6-10.6v-6"/><path d="M8.2 2.8h7.6"/><circle cx="10.6" cy="16.4" r="1.1"/><circle cx="14" cy="18.6" r="1.1"/></symbol>
+    <symbol id="i-lux" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.9 1.9M16.7 16.7l1.9 1.9M18.6 5.4l-1.9 1.9M7.3 16.7l-1.9 1.9"/></symbol>
+    <symbol id="i-press" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 17.5a9 9 0 1 1 17.2 0"/><path d="M12 17.2 16 10"/><circle cx="12" cy="17.6" r="1.4"/></symbol>
+    <symbol id="i-bird" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 20.4c-1.4-3.4-1-7 1.6-9.2 1.9-1.6 4.3-1.8 6-.6 1.2.8 1.9 2.2 1.9 3.7 0 3-2.4 6.1-9.5 6.1Z"/><circle cx="16.4" cy="6.4" r="3.1"/><path d="M19.2 5.1l2.4-.8-1.7 2"/><path d="M16.4 9.5v1.4"/><path d="M8.8 20.4v1.4M12.6 20.1v1.7"/></symbol>
+
+    <!-- management sensors -->
+    <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 7.4h12.2a3.4 3.4 0 0 1 0 6.8H9.2a3 3 0 0 0 0 6h11"/><path d="M17.4 4.6l3 2.8-3 2.8"/></symbol>
+    <symbol id="i-feed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 3.6h15.2l-4.4 8.8H8.8Z"/><path d="M10 12.4v2.2h4v-2.2"/><circle cx="10.4" cy="19.2" r="1.2"/><circle cx="14" cy="21" r="1.2"/><circle cx="13.6" cy="17.4" r="1.2"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5.4" y="2.8" width="13.2" height="18.4" rx="2"/><circle cx="15" cy="12" r="1.2"/><path d="M3 21.2h18"/></symbol>
+
+    <!-- house controls -->
+    <symbol id="i-fan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.7"/><path d="M12 10.3c0-3.3-.6-5.2-2.6-5.9-1.6-.5-2.6 1.2-1.4 2.6 1 1.2 2.4 2.3 4 3.3Z"/><path d="M13.7 12c3.3 0 5.2-.6 5.9-2.6.5-1.6-1.2-2.6-2.6-1.4-1.2 1-2.3 2.4-3.3 4Z"/><path d="M11.2 13.6c-2.3 2.3-3.3 4-2.5 6 .7 1.6 2.5 1.1 2.9-.7.3-1.5.1-3.3-.4-5.3Z"/></symbol>
+    <symbol id="i-cool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.2" width="7.5" height="17.6" rx="1.6"/><path d="M4.5 7.2 12 10.4M4.5 12.2 12 15.4"/><path d="M15 7.5h5M15 12h5M15 16.5h5" stroke-dasharray="2 2.2"/></symbol>
+    <symbol id="i-heat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c3.4 0 6-2.4 6-5.6 0-3.9-3.4-5.5-2.6-10.4-2.6 1-5 3.6-5 6.6 0 1.6.7 2.4.7 3.4 0 1.1-.9 1.9-1.9 1.4-1-.5-1.2-2-1.2-2-1.3 1.2-2 2.6-2 4.2C6 18.6 8.6 21 12 21Z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 17.6a6 6 0 1 1 5.6 0v2.2H9.2Z"/><path d="M10 21.6h4"/></symbol>
+    <symbol id="i-motor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="7.6" width="13" height="9.4" rx="2"/><path d="M15.8 11h3.4a2 2 0 0 1 2 2v1.6a2 2 0 0 1-2 2h-3.4"/><path d="M6 7.6V5.4M11 7.6V5.4"/></symbol>
+    <symbol id="i-pump" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="6.2"/><path d="M10.2 9.4 15 12.5l-4.8 3.1Z"/><path d="M2.5 12.5h3.3M18.2 12.5h3.3"/></symbol>
+
+    <!-- weighing, camera, platform -->
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="14.4" width="18.8" height="6.4" rx="2"/><path d="M6.4 14.4V11a2 2 0 0 1 2-2h7.2a2 2 0 0 1 2 2v3.4"/><path d="M9 17.6h6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.6a8.6 6 0 0 1 17.2 0Z"/><path d="M12 4.6V2.4"/><circle cx="12" cy="8.6" r="2.2"/><path d="M6.4 13.4 4 20.6M17.6 13.4 20 20.6"/></symbol>
+    <symbol id="i-gateway" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="12.4" width="18.8" height="7.2" rx="2"/><path d="M6.4 16h.01M9.6 16h.01M12.8 16h.01"/><path d="M8 12.4V8M16 12.4V6.4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 18.8a4.4 4.4 0 0 1 .5-8.8 5.6 5.6 0 0 1 10.6 1.6 3.6 3.6 0 0 1-.7 7.2Z"/></symbol>
+    <symbol id="i-remote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="10" height="18" rx="2"/><path d="M8.5 18h3"/><path d="M18 8a4 4 0 0 1 0 5M20.5 5.8a7.2 7.2 0 0 1 0 9.4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5v-5.2a6 6 0 0 1 12 0v5.2l1.6 2.2H4.4Z"/><path d="M10 21a2.1 2.1 0 0 0 4 0"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19.4V4.6"/><path d="M3 19.4h17.4"/><path d="M6.4 15.6l4-4.6 3.2 2.8 4.6-6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4l1.9 4.9 4.9 1.9-4.9 1.9L12 17l-1.9-4.9L5.2 10.2l4.9-1.9Z"/><path d="M18.6 16.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></symbol>
+    <symbol id="i-probe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="3" width="9" height="7" rx="1.6"/><path d="M9.5 10v10.5M12 10v11.5M14.5 10v10.5"/><path d="M2.5 14h4M17.5 14h4" stroke-dasharray="1.6 1.8"/></symbol>
+
+    <!-- interface -->
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L18.6 12Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.2H10.2L5.6 19.8v-4.1H4Z"/><path d="M8 9.8h8M8 12.6h5"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.28-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.18.2-.35.23-.65.08-.3-.15-1.25-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.6.14-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51H7.9c-.2 0-.52.07-.8.37-.27.3-1.03 1.02-1.03 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.09.54 4.14 1.58 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.44c6.55 0 11.89-5.33 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></symbol>
+  </defs>
+</svg>
+<div class="env" aria-hidden="true"></div>
+<a class="skip" href="#main" data-ms="Terus ke kandungan">Skip to content</a>
+<nav class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="JP Global Engineering, home">
+    <img src="assets/jpglobal-logo-v2.webp" alt="JP Global Engineering" width="400" height="193">
+  </a>
+  <div class="pages">
+    <a class="pg" href="index.html" data-ms="Utama">Home</a>
+    <a class="pg" href="jpiot.html" aria-current="page" data-mega="jpiot" aria-expanded="false" aria-controls="mega-jpiot" data-ms="JPIoT">JPIoT<span class="car" aria-hidden="true"></span></a>
+    <a class="pg" href="services.html" data-mega="services" aria-expanded="false" aria-controls="mega-services" data-ms="Perkhidmatan">Services<span class="car" aria-hidden="true"></span></a>
+    <a class="pg" href="about.html" data-ms="Tentang">About</a>
+    <a class="pg" href="contact.html" data-ms="Hubungi">Contact</a>
+  </div>
+  <div class="acts">
+    <button class="langbtn" id="lang" type="button" aria-label="Switch language">
+      <b id="langnow">EN</b><span>/</span><span id="langnext">BM</span>
+    </button>
+    <a class="navcta" href="contact.html" data-ms="Hubungi kami">Talk to us</a>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</nav>
+<div class="mega" id="mega-jpiot">
+  <div class="megawrap">
+    <div class="megacards">
+      <a class="mcard" href="product-agriculture.html">
+        <span class="art"><img src="assets/card-jpiot.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Sistem Pertanian Pintar">Smart Agriculture System</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="product-soil.html">
+        <span class="art"><img src="assets/card-soil.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Penguji Tanah Pintar 7 dalam 1">Smart 7-in-1 Soil Tester</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="product-pest.html">
+        <span class="art"><img src="assets/card-pest.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Pengesanan Perosak AI">AI Pest Detection</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+    </div>
+    <div class="megaside">
+      <div class="hd" data-ms="Sistem itu">The system</div>
+      <a href="product-agriculture.html#how" data-ms="Cara ia berfungsi">How it works</a>
+      <a href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+      <a href="jpiot.html" data-ms="Peta liputan">Coverage maps</a>
+      <a href="contact.html" data-ms="Tempah lawatan tapak">Book a site visit</a>
+    </div>
+  </div>
+</div>
+<div class="mega" id="mega-services">
+  <div class="megawrap">
+    <div class="megacards">
+      <a class="mcard" href="service-solar.html">
+        <span class="art"><img src="assets/sv-tile-solar.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Tenaga Solar dan Boleh Baharu">Solar and Renewable Energy</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-electrical.html">
+        <span class="art"><img src="assets/sv-tile-electrical.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Elektrik dan Kejuruteraan">Electrical and Engineering</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-greenhouse.html">
+        <span class="art"><img src="assets/sv-tile-greenhouse.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Pemasangan Rumah Hijau">Greenhouse Installation</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-training.html">
+        <span class="art"><img src="assets/sv-tile-training.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Latihan dan Ceramah">Training and Talks</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+    </div>
+    <div class="megaside">
+      <div class="hd" data-ms="Juga daripada kami">Also from us</div>
+      <a href="services.html" data-ms="Semua perkhidmatan">All services</a>
+      <a href="about.html#recognition" data-ms="Pengiktirafan dan rakan">Recognition and partners</a>
+      <a href="contact.html" data-ms="Minta sebut harga">Ask for a quotation</a>
+    </div>
+  </div>
+</div>
+<div class="megaveil" id="megaveil"></div>
+<div class="sheet" id="sheet">
+  <div class="grp"><a class="top" href="index.html"><span>01</span><em style="font-style:normal" data-ms="Utama">Home</em></a>
+  </div>
+  <div class="grp"><a class="top" href="jpiot.html"><span>02</span><em style="font-style:normal" data-ms="JPIoT">JPIoT</em></a>
+    <div class="subs">
+      <a href="product-agriculture.html" data-ms="Sistem Pertanian Pintar">Smart Agriculture System</a>
+      <a href="product-soil.html" data-ms="Penguji Tanah Pintar 7 dalam 1">Smart 7-in-1 Soil Tester</a>
+      <a href="product-pest.html" data-ms="Pengesanan Perosak AI">AI Pest Detection</a>
+      <a class="deep" href="product-agriculture.html#how" data-ms="Cara ia berfungsi">How it works</a>
+      <a class="deep" href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+      <a class="deep" href="jpiot.html" data-ms="Peta liputan">Coverage maps</a>
+      <a class="deep" href="contact.html" data-ms="Tempah lawatan tapak">Book a site visit</a>
+    </div>
+  </div>
+  <div class="grp"><a class="top" href="services.html"><span>03</span><em style="font-style:normal" data-ms="Perkhidmatan">Services</em></a>
+    <div class="subs">
+      <a href="service-solar.html" data-ms="Tenaga Solar dan Boleh Baharu">Solar and Renewable Energy</a>
+      <a href="service-electrical.html" data-ms="Elektrik dan Kejuruteraan">Electrical and Engineering</a>
+      <a href="service-greenhouse.html" data-ms="Pemasangan Rumah Hijau">Greenhouse Installation</a>
+      <a href="service-training.html" data-ms="Latihan dan Ceramah">Training and Talks</a>
+      <a class="deep" href="services.html" data-ms="Semua perkhidmatan">All services</a>
+      <a class="deep" href="about.html#recognition" data-ms="Pengiktirafan dan rakan">Recognition and partners</a>
+      <a class="deep" href="contact.html" data-ms="Minta sebut harga">Ask for a quotation</a>
+
+
+
+
+
+    </div>
+  </div>
+  <div class="grp"><a class="top" href="about.html"><span>04</span><em style="font-style:normal" data-ms="Tentang">About</em></a>
+  </div>
+  <div class="grp"><a class="top" href="contact.html"><span>05</span><em style="font-style:normal" data-ms="Hubungi">Contact</em></a>
+  </div>
+</div>
+<main id="main" tabindex="-1">
+
+<!-- ==========================================================================
+     01 / HERO
+     The picture is the poultry-house visual already used on the site. The supplied
+     handoff calls it the site's product visual rather than a verified photograph of
+     a JP Global installation, and the caption says so. An optional clip can be added
+     by setting data-video on the figure (pl.js adds it with a pause button).
+     ========================================================================== -->
+<section class="pl-hero" id="hero" aria-labelledby="pl-title">
+  <div class="pl-hero-copy">
+    <p class="pl-eyebrow" data-ms="JPiOT / Sistem Ternakan Ayam">JPiOT / Poultry System</p>
+    <h1 class="pl-h1" id="pl-title" data-ms="Reban yang lebih pintar.&lt;span&gt;Pandangan yang lebih jelas.&lt;/span&gt;">A smarter house.<span>A clearer view of the flock.</span></h1>
+    <p class="pl-hero-lede" data-ms="Kumpulkan keadaan reban, penimbangan automatik dan pemantauan kamera AI dalam satu operasi bersambung. Lebih banyak maklumat untuk keputusan harian anda.">Bring house conditions, automatic weighing and AI camera monitoring into one connected operation. More to go on for the decisions you make every day.</p>
+    <div class="pl-cta">
+      <a class="btn btn-1" href="#enquire" data-ms="Rancang sistem ternakan anda">Plan your poultry system</a>
+      <a class="btn pl-btn-ghost" href="#weighing" data-ms="Lihat penimbangan automatik">See automatic weighing</a>
+    </div>
+  </div>
+  <figure class="pl-hero-media" data-video="" data-video-sm="">
+    <picture>
+      <source media="(max-width: 900px)" srcset="assets/pl-hero-m-v1.webp" type="image/webp">
+      <img src="assets/pl-hero-v1.webp" width="1600" height="1000" fetchpriority="high" decoding="async"
+           alt="Inside a broiler house: birds on litter between feeder and drinker lines, one standing on a platform scale, with a dome camera under the ceiling"
+           data-ms-alt="Di dalam reban ayam: ayam di atas lantai sekam antara talian penyuap dan peminum, satu berdiri di atas platform penimbang, dengan kamera kubah di bawah siling">
+    </picture>
+    <figcaption><span class="pl-tag" data-ms="Visual produk">Product visual</span><span data-ms="Visual produk yang digunakan di laman ini, bukan gambar pemasangan JP Global yang disahkan dan bukan paparan kamera.">The product visual used on this site &mdash; not a verified photograph of a JP Global installation, and not a camera view.</span></figcaption>
+  </figure>
+</section>
+
+<div class="pl-strip">
+  <ul aria-label="At a glance" data-ms-label="Sepintas lalu">
+    <li><svg aria-hidden="true"><use href="#i-thermo"/></svg><span data-ms="Keadaan reban dipantau">House conditions monitored</span></li>
+    <li><svg aria-hidden="true"><use href="#i-fan"/></svg><span data-ms="Enam kawalan peralatan">Six equipment controls</span></li>
+    <li><svg aria-hidden="true"><use href="#i-scale"/></svg><span data-ms="Penimbangan automatik">Automatic weighing</span></li>
+    <li><svg aria-hidden="true"><use href="#i-camera"/></svg><span data-ms="Pemantauan kamera AI">AI camera monitoring</span></li>
+    <li><svg aria-hidden="true"><use href="#i-remote"/></svg><span data-ms="Semakan dari Telegram">Checks from Telegram</span></li>
+  </ul>
+</div>
+
+<!-- ==========================================================================
+     02 / OVERVIEW: the house conditions
+     The figures are the ones printed on the product poster, labelled as such.
+     ========================================================================== -->
+<section class="pl-sec pl-ov" id="overview" aria-labelledby="ov-title">
+  <div class="pl-wrap">
+    <header class="pl-head split rise">
+      <div>
+        <p class="pl-k" data-ms="Apa yang dirasai oleh reban">What the house feels</p>
+        <h2 class="pl-h2" id="ov-title" data-ms="Kenali keadaan. Kekal mengawal.">Know the conditions. Stay in control.</h2>
+      </div>
+      <p class="pl-lede" data-ms="Suhu, kelembapan, gas dan cahaya membentuk hari ayam anda. Kumpulkan bacaan itu dalam satu paparan supaya pasukan anda dapat melihat perubahan lebih awal.">Temperature, humidity, gases and light shape your birds&rsquo; day. Bring those readings into one view so your team can see changes early.</p>
+    </header>
+    <div class="pl-ov-grid">
+      <ul class="pl-reads stag">
+        <li>
+          <p class="pl-rk"><svg aria-hidden="true"><use href="#i-thermo"/></svg><span>01 / &deg;C</span></p>
+          <h3 data-ms="Suhu">Temperature</h3>
+          <p data-ms="Pantau suhu reban bersama kawalan kipas, pad penyejuk dan pemanas.">Track house temperature alongside the fan, cooling pad and heater controls.</p>
+          <p class="pl-val">28.6 <small>&deg;C</small></p>
+        </li>
+        <li>
+          <p class="pl-rk"><svg aria-hidden="true"><use href="#i-drop"/></svg><span>02 / RH</span></p>
+          <h3 data-ms="Kelembapan">Humidity</h3>
+          <p data-ms="Kekalkan kelembapan dalam paparan bersama suhu.">Keep moisture in view beside temperature.</p>
+          <p class="pl-val">65 <small>%</small></p>
+        </li>
+        <li>
+          <p class="pl-rk"><svg aria-hidden="true"><use href="#i-co2"/></svg><span>03 / CO&#8322;</span></p>
+          <h3 data-ms="Karbon dioksida">Carbon dioxide</h3>
+          <p data-ms="Lihat paras CO&#8322; bersama pengudaraan.">See CO&#8322; levels alongside ventilation.</p>
+          <p class="pl-val">820 <small>ppm</small></p>
+        </li>
+        <li>
+          <p class="pl-rk"><svg aria-hidden="true"><use href="#i-nh3"/></svg><span>04 / NH&#8323;</span></p>
+          <h3 data-ms="Ammonia">Ammonia</h3>
+          <p data-ms="Pantau ammonia sebagai sebahagian daripada gambaran kualiti udara.">Monitor ammonia as part of the air-quality picture.</p>
+          <p class="pl-val">12 <small>ppm</small></p>
+        </li>
+        <li>
+          <p class="pl-rk"><svg aria-hidden="true"><use href="#i-lux"/></svg><span>05 / lx</span></p>
+          <h3 data-ms="Cahaya">Light</h3>
+          <p data-ms="Ikuti pencahayaan bersama kawalan lampu.">Follow illumination alongside the light controller.</p>
+          <p class="pl-val">210 <small>lux</small></p>
+        </li>
+        <li>
+          <p class="pl-rk"><svg aria-hidden="true"><use href="#i-bird"/></svg><span data-ms="06 / REBAN">06 / HOUSE</span></p>
+          <h3 data-ms="Ayam dalam reban">Birds in the house</h3>
+          <p data-ms="Gambaran reban pada poster turut membawa kiraan ayam dan kematian harian.">The poster&rsquo;s house overview also carries a bird count and a daily mortality figure.</p>
+          <p class="pl-val">1,250</p>
+        </li>
+      </ul>
+      <figure class="pl-ov-ph rise">
+        <img src="assets/pl-scale-v1.webp" width="720" height="520" loading="lazy" decoding="async"
+             alt="A bird standing on the platform scale on the house floor, its cable running away across the litter"
+             data-ms-alt="Seekor ayam berdiri di atas platform penimbang di lantai reban, kabelnya menjalar merentasi sekam">
+        <figcaption data-ms="Platform penimbang seperti yang ditunjukkan dalam visual produk yang sama.">The weighing platform as shown in the same product visual.</figcaption>
+      </figure>
+    </div>
+    <p class="pl-fine rise" data-ms="Bacaan seperti yang dicetak pada poster produk. Nilai ini contoh, bukan data langsung dan bukan sasaran operasi untuk mana-mana reban atau kumpulan ayam.">Readings as printed on the product poster. These are examples, not live data and not operating targets for any house or flock.</p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     03 / THE HOUSE: the schematic with five steps
+     An explanatory drawing, not an installation drawing and not a control
+     interface. Play only steps through the explanation.
+     ========================================================================== -->
+<section class="pl-sec pl-house-sec" id="house" data-cine data-cine-flat aria-labelledby="house-title">
+  <div class="pl-wrap">
+    <header class="pl-head split rise">
+      <div>
+        <p class="pl-k" data-ms="Dari reban ke telefon anda">From the house to your phone</p>
+        <h2 class="pl-h2" id="house-title" data-ms="Satu reban, dilihat sebagai satu sistem.">One house, seen as one system.</h2>
+      </div>
+      <p class="pl-lede" data-ms="Sensor, peralatan, kamera dan platform bekerja sebagai satu rantaian. Pilih satu langkah: skema menyerlahkan bahagian yang terlibat dan menerangkan apa yang berlaku di situ.">Sensors, equipment, the camera and the platform work as one chain. Choose a step: the schematic highlights the parts involved and says what happens there.</p>
+    </header>
+    <div class="pl-house-body rise">
+      <div class="pl-house-bar">
+        <p class="pl-house-label" data-ms="Reban ilustrasi &middot; satu rumah">Illustrative house &middot; one building</p>
+        <button type="button" class="pl-play" id="house-play" aria-pressed="false"><svg class="i-pl" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pa" aria-hidden="true"><use href="#i-pause"/></svg><span class="pl-play-on" data-ms="Mainkan urutan">Play the sequence</span><span class="pl-play-off" data-ms="Jeda urutan">Pause the sequence</span></button>
+      </div>
+      <div class="pl-panel-house" id="house-panel">
+        <div class="pl-steps-box">
+          <ol class="pl-steps" aria-label="Steps" data-ms-label="Langkah">
+            <li><button type="button" data-step="sense"><b>1</b><span data-ms="Baca">Sense</span></button></li>
+            <li><button type="button" data-step="control"><b>2</b><span data-ms="Kawal">Control</span></button></li>
+            <li><button type="button" data-step="watch"><b>3</b><span data-ms="Perhati">Watch</span></button></li>
+            <li><button type="button" data-step="weigh"><b>4</b><span data-ms="Timbang">Weigh</span></button></li>
+            <li><button type="button" data-step="connect"><b>5</b><span data-ms="Sambung">Connect</span></button></li>
+          </ol>
+          <div class="pl-say" aria-live="polite">
+            <p data-step="sense"><b><span>1</span> <span data-ms="Baca &middot; Keadaan reban">Sense &middot; House conditions</span></b><span data-ms="Sensor iklim membaca suhu, kelembapan, CO&#8322;, ammonia, cahaya dan tekanan udara. Sensor pengurusan memantau aliran air, aras makanan dan status pintu.">Climate sensors read temperature, humidity, CO&#8322;, ammonia, light and air pressure. Management sensors watch water flow, feed level and door status.</span></p>
+            <p data-step="control"><b><span>2</span> <span data-ms="Kawal &middot; Enam peranti">Control &middot; Six devices</span></b><span data-ms="Kipas ekzos, pad penyejuk, pemanas, lampu, motor penyuap dan pam air disambungkan kepada pengawal, dan berjalan mengikut tetapan yang dipersetujui untuk reban anda.">The exhaust fan, cooling pad, heater, light, feeder motor and water pump connect to the controller, and run to the settings agreed for your house.</span></p>
+            <p data-step="watch"><b><span>3</span> <span data-ms="Perhati &middot; Kamera AI">Watch &middot; The AI camera</span></b><span data-ms="Kamera memandang ke lantai. Gambaran produk menyenaraikan kiraan ayam, pemantauan kesihatan dan tingkah laku, pemantauan aktiviti serta amaran kejadian luar biasa.">The camera looks down over the floor. The product overview lists bird counting, health and behaviour monitoring, activity monitoring and abnormal-event alerts.</span></p>
+            <p data-step="weigh"><b><span>4</span> <span data-ms="Timbang &middot; Platform automatik">Weigh &middot; The automatic platform</span></b><span data-ms="Apabila seekor ayam berdiri di atas platform, skala merekod satu bacaan berat. Bacaan itu membentuk purata dan trend pertumbuhan pada dashboard.">When a bird stands on the platform, the scale records a weight reading. Those readings build the average and the growth trend on the dashboard.</span></p>
+            <p data-step="connect"><b><span>5</span> <span data-ms="Sambung &middot; Panel, get laluan, awan">Connect &middot; Panel, gateway, cloud</span></b><span data-ms="Panel kawalan menghubungi get laluan tepi JPiOT, yang bersambung melalui 4G, Wi-Fi atau LAN ke platform awan, dan seterusnya ke dashboard web dan aplikasi mudah alih.">The control panel reaches the JPiOT edge gateway, which connects over 4G, Wi-Fi or LAN to the cloud platform, and from there to the web dashboard and the mobile app.</span></p>
+          </div>
+        </div>
+        <figure class="pl-house">
+          <div class="pl-house-art">
+<svg class="fl fl-h" viewBox="0 0 1000 620" role="img" aria-labelledby="pl-hh-t pl-hh-d" focusable="false"><title id="pl-hh-t" data-ms="Reban ayam dan perantinya: skema ilustrasi">The poultry house and its devices: illustrative schematic</title><desc id="pl-hh-d" data-ms="Keratan ilustrasi reban ayam yang dipantau, mengikut poster produk yang dibekalkan. Sensor iklim digantung di atas lantai dan sensor pengurusan memantau paip air, silo makanan dan pintu. Pad penyejuk dan kipas ekzos berada pada dinding bertentangan, dengan pemanas dan lampu di atas ayam, talian penyuap dengan motornya serta talian air dengan pamnya. Kamera AI memandang ke lantai dan platform penimbang automatik berada di kalangan ayam. Panel kawalan bersambung ke get laluan tepi, yang menghubungi platform awan melalui 4G, Wi-Fi atau LAN, dan seterusnya ke dashboard web dan aplikasi mudah alih.">An illustrative section through a monitored poultry house, following the supplied product poster. Climate sensors hang above the floor and management sensors watch the water line, the feed silo and the door. A cooling pad and an exhaust fan sit in opposite walls, with a heater and lights above the birds, a feeder line with its motor and a water line with its pump. An AI camera looks down over the floor and an automatic weighing platform stands among the birds. A control panel connects to an edge gateway, which reaches the cloud platform over 4G, Wi-Fi or LAN, and from there a web dashboard and a mobile app.</desc><g class="hs"><path class="hs-r" d="M80 150 L388 104 L696 150" /><path class="hs-w" d="M96 150 V462 M680 150 V462"/><rect class="hs-i" x="91" y="176" width="10" height="26" rx="3"/><rect class="hs-i" x="675" y="176" width="10" height="26" rx="3"/><path class="hs-f" d="M78 462 H698"/></g><g class="cp" data-s="control"><rect class="cp-b" x="100" y="300" width="22" height="130" rx="4"/><path class="cp-m" d="M102 307 l18 10"/><path class="cp-m" d="M102 319 l18 10"/><path class="cp-m" d="M102 331 l18 10"/><path class="cp-m" d="M102 343 l18 10"/><path class="cp-m" d="M102 355 l18 10"/><path class="cp-m" d="M102 367 l18 10"/><path class="cp-m" d="M102 379 l18 10"/><path class="cp-m" d="M102 391 l18 10"/><path class="cp-m" d="M102 403 l18 10"/><path class="cp-m" d="M102 317 l18 -10"/><path class="cp-m" d="M102 329 l18 -10"/><path class="cp-m" d="M102 341 l18 -10"/><path class="cp-m" d="M102 353 l18 -10"/><path class="cp-m" d="M102 365 l18 -10"/><path class="cp-m" d="M102 377 l18 -10"/><path class="cp-m" d="M102 389 l18 -10"/><path class="cp-m" d="M102 401 l18 -10"/><path class="cp-m" d="M102 413 l18 -10"/></g><g data-s="control"><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(146 330) rotate(0) scale(1.5)" style="--c:#6FA8C7"/></g><g data-s="control"><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(146 380) rotate(0) scale(1.5)" style="--c:#6FA8C7"/></g><g data-s="control"><text class="lb sm" x="112" y="456"><tspan x="112" data-ms="Pad">Cooling</tspan><tspan x="112" dy="14" data-ms="penyejuk">pad</tspan></text></g><g class="fn" data-s="control"><circle class="fn-r" cx="660" cy="344" r="28"/><circle class="fn-i" cx="660" cy="344" r="24"/><path class="fn-b" d="M660 344 a22.96 22.96 0 0 1 20.72 10.08 Z" transform="rotate(0 660 344)"/><path class="fn-b" d="M660 344 a22.96 22.96 0 0 1 20.72 10.08 Z" transform="rotate(72 660 344)"/><path class="fn-b" d="M660 344 a22.96 22.96 0 0 1 20.72 10.08 Z" transform="rotate(144 660 344)"/><path class="fn-b" d="M660 344 a22.96 22.96 0 0 1 20.72 10.08 Z" transform="rotate(216 660 344)"/><path class="fn-b" d="M660 344 a22.96 22.96 0 0 1 20.72 10.08 Z" transform="rotate(288 660 344)"/><circle class="fn-h" cx="660" cy="344" r="4.76"/></g><g data-s="control"><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(706 344) rotate(0) scale(1.5)" style="--c:#6FA8C7"/></g><g data-s="control"><text class="lb sm" x="660" y="400" data-ms="Kipas ekzos">Exhaust fan</text></g><g class="ht" data-s="control"><path class="ht-b" d="M446 196 h44 l-8 16 h-28 Z"/><path class="ht-r" d="M450 212 v12"/><path class="ht-r" d="M462 212 v12"/><path class="ht-r" d="M474 212 v12"/><path class="ht-r" d="M486 212 v12"/><path class="ht-s" d="M468 196 V182"/></g><g data-s="control"><text class="lb sm" x="468" y="186" data-ms="Pemanas">Heater</text></g><g class="lp" data-s="control"><path class="lp-s" d="M250 184 V200"/><path class="lp-b" d="M239 200 h22 l-5 11 h-12 Z"/><path class="lp-r" d="M243 213 l-4 9 M250 213 v10 M257 213 l4 9"/></g><g class="lp" data-s="control"><path class="lp-s" d="M560 184 V200"/><path class="lp-b" d="M549 200 h22 l-5 11 h-12 Z"/><path class="lp-r" d="M553 213 l-4 9 M560 213 v10 M567 213 l4 9"/></g><g data-s="control"><text class="lb sm" x="560" y="190" data-ms="Lampu">Lights</text></g><g class="si" data-s="control"><path class="si-b" d="M18 250 h52 v154 l-6 26 h-40 Z"<path class="si-t" d="M18 250 l26 -14 l26 14 Z"/><path class="si-l" d="M24 276 h40"/></g><g data-s="control"><text class="lb sm" x="44" y="452" data-ms="Silo makanan">Feed silo</text></g><g class="mo" data-s="control"><rect class="mo-b" x="97" y="251" width="30" height="22" rx="5"/><circle class="mo-h" cx="112" cy="262" r="6"/></g><g class="pp" data-s="control"><path class="pp-o" d="M70 262 L600 262 L600 288"/><path class="pp-i" d="M70 262 L600 262 L600 288" style="--c:#C0873A"/><path class="pp-f" d="M70 262 L600 262 L600 288" data-f="control"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(300 262) rotate(0) scale(1)" style="--c:#C0873A"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(480 262) rotate(0) scale(1)" style="--c:#C0873A"/></g><g data-s="control"><text class="lb sm" x="330" y="250" data-ms="Talian penyuap">Feeder line</text></g><g class="pu" data-s="control"><rect class="pu-h" x="618" y="278" width="44" height="28" rx="7"/><circle class="pu-b" cx="640" cy="292" r="10"/><path class="pu-a" d="M636.6 287 L645.5 292 L636.6 297 Z"/></g><g class="pp" data-s="control"><path class="pp-o" d="M616 292 L200 292 L200 320"/><path class="pp-i" d="M616 292 L200 292 L200 320" style="--c:#4F9EC4"/><path class="pp-f" d="M616 292 L200 292 L200 320" data-f="control"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(420 292) rotate(180) scale(1)" style="--c:#4F9EC4"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(300 292) rotate(180) scale(1)" style="--c:#4F9EC4"/></g><g data-s="control"><text class="lb sm" x="470" y="312" data-ms="Talian air">Water line</text></g><g data-s="sense"><rect class="sn-t" x="230" y="330" width="140" height="21" rx="10.5"/><text class="sn-l" x="300" y="345.1" data-ms="Sensor iklim">Climate sensors</text></g><g data-s="sense"><path class="sg" d="M300 330 L300 292" data-f="sense"/></g><g data-s="sense"><rect class="sn-t" x="144" y="366" width="104" height="21" rx="10.5"/><text class="sn-l" x="196" y="381.1" data-ms="Aliran air">Water flow</text></g><g data-s="sense"><rect class="sn-t" x="-8" y="216" width="104" height="21" rx="10.5"/><text class="sn-l" x="44" y="231.1" data-ms="Aras makanan">Feed level</text></g><g class="dr" data-s="sense"><rect class="dr-b" x="678" y="392" width="14" height="70" rx="3"/><circle class="dr-k" cx="682" cy="427" r="2.6"/></g><g data-s="sense"><rect class="sn-t" x="669" y="434" width="62" height="21" rx="10.5"/><text class="sn-l" x="700" y="449.1" data-ms="Pintu">Door</text></g><g data-s="sense"><path class="sg" d="M300 351 L300 372 L748 372 L748 214 L784 214" data-f="sense"/></g><g class="cm" data-s="watch"><rect class="cm-m" x="383" y="162" width="10" height="12" rx="3"/><path class="cm-b" d="M368 178 a20 15 0 0 1 40 0 Z"/><circle class="cm-l" cx="388" cy="175" r="6.5"/><path class="cm-c" d="M388 179 L300 456 L486 456 Z" data-f="watch"/></g><g data-s="watch"><text class="lb sm" x="388" y="154"><tspan x="388" data-ms="Kamera AI">AI camera</tspan></text></g><g class="bi" transform="translate(160 460) scale(0.9)"><path class="bi-b" d="M-13 0 q-3 -13 8 -16 q7 -2 11 3 q3 4 2 9 q-1 4 -4 4 Z"/><circle class="bi-b" cx="7.5" cy="-17" r="5.2"/><path class="bi-c" d="M7 -23 q2 -4 4 -1 q2 -3 3 1"/><path class="bi-k" d="M12.4 -16.6 l5 1.4 l-5 1.6Z"/><path class="bi-l" d="M-4 0 v5 M3 0 v5"/></g><g class="bi" transform="translate(216 460) scale(1)"><path class="bi-b" d="M-13 0 q-3 -13 8 -16 q7 -2 11 3 q3 4 2 9 q-1 4 -4 4 Z"/><circle class="bi-b" cx="7.5" cy="-17" r="5.2"/><path class="bi-c" d="M7 -23 q2 -4 4 -1 q2 -3 3 1"/><path class="bi-k" d="M12.4 -16.6 l5 1.4 l-5 1.6Z"/><path class="bi-l" d="M-4 0 v5 M3 0 v5"/></g><g class="bi" transform="translate(560 460) scale(0.95)"><path class="bi-b" d="M-13 0 q-3 -13 8 -16 q7 -2 11 3 q3 4 2 9 q-1 4 -4 4 Z"/><circle class="bi-b" cx="7.5" cy="-17" r="5.2"/><path class="bi-c" d="M7 -23 q2 -4 4 -1 q2 -3 3 1"/><path class="bi-k" d="M12.4 -16.6 l5 1.4 l-5 1.6Z"/><path class="bi-l" d="M-4 0 v5 M3 0 v5"/></g><g class="bi" transform="translate(612 460) scale(0.85)"><path class="bi-b" d="M-13 0 q-3 -13 8 -16 q7 -2 11 3 q3 4 2 9 q-1 4 -4 4 Z"/><circle class="bi-b" cx="7.5" cy="-17" r="5.2"/><path class="bi-c" d="M7 -23 q2 -4 4 -1 q2 -3 3 1"/><path class="bi-k" d="M12.4 -16.6 l5 1.4 l-5 1.6Z"/><path class="bi-l" d="M-4 0 v5 M3 0 v5"/></g><g class="bi" transform="translate(498 460) scale(0.8)"><path class="bi-b" d="M-13 0 q-3 -13 8 -16 q7 -2 11 3 q3 4 2 9 q-1 4 -4 4 Z"/><circle class="bi-b" cx="7.5" cy="-17" r="5.2"/><path class="bi-c" d="M7 -23 q2 -4 4 -1 q2 -3 3 1"/><path class="bi-k" d="M12.4 -16.6 l5 1.4 l-5 1.6Z"/><path class="bi-l" d="M-4 0 v5 M3 0 v5"/></g><g class="sc" data-s="weigh"><rect class="sc-p" x="340" y="447" width="104" height="11" rx="3"/><rect class="sc-u" x="350" y="457" width="84" height="5" rx="2"/><path class="sc-cb" d="M438 456 q26 14 52 6"/><g class="bi" transform="translate(390 447) scale(1.15)"><path class="bi-b" d="M-13 0 q-3 -13 8 -16 q7 -2 11 3 q3 4 2 9 q-1 4 -4 4 Z"/><circle class="bi-b" cx="7.5" cy="-17" r="5.2"/><path class="bi-c" d="M7 -23 q2 -4 4 -1 q2 -3 3 1"/><path class="bi-k" d="M12.4 -16.6 l5 1.4 l-5 1.6Z"/><path class="bi-l" d="M-4 0 v5 M3 0 v5"/></g></g><g data-s="weigh"><rect class="sn-t" x="314" y="396" width="156" height="21" rx="10.5"/><text class="sn-l" x="392" y="411.1" data-ms="Platform penimbang">Weighing platform</text></g><g data-s="weigh"><path class="sg" d="M392 417 L392 430" data-f="weigh"/></g><g class="bx" data-s="connect"><rect class="bx-b" x="784" y="118" width="140" height="96" rx="9"/><rect class="bx-sc" x="796" y="129" width="116" height="42.24" rx="5"/><path class="bx-ln" d="M803 140 H905"/><path class="bx-ln" d="M803 149 H895"/><path class="bx-ln" d="M803 158 H885"/><text class="bx-t" x="854" y="202" data-ms="Panel kawalan">Control panel</text></g><g data-s="connect"><path class="sg" d="M854 214 L854 238" data-f="connect"/></g><g class="bx" data-s="connect"><path class="gw-a" d="M826.72 256 v-18"/><path class="gw-a" d="M881.28 256 v-18"/><rect class="bx-b" x="792" y="256" width="124" height="62" rx="8"/><circle class="gw-l" cx="808" cy="272" r="2.6"/><circle class="gw-l" cx="817" cy="272" r="2.6"/><circle class="gw-l" cx="826" cy="272" r="2.6"/><text class="bx-t" x="854" y="307" data-ms="Get laluan tepi">Edge gateway</text></g><g data-s="connect"><text class="lb sm" x="854" y="336">4G / Wi-Fi / LAN</text></g><g data-s="connect"><path class="sg" d="M854 344 L854 364" data-f="connect"/></g><g class="cd" data-s="connect"><path class="cd-b" d="M795 398 a24.78 24.78 0 0 1 35.4 -12.98 a31.86 31.86 0 0 1 47.2 0 a23.6 23.6 0 0 1 35.4 12.98 Z"/><text class="bx-t" x="854" y="433.4" data-ms="Platform awan">Cloud platform</text></g><g data-s="connect"><path class="sg" d="M854 452 L854 474" data-f="connect"/></g><g class="mn" data-s="connect"><rect class="mn-m" x="786" y="480" width="108" height="72" rx="7"/><rect class="mn-i" x="793" y="488" width="94" height="52" rx="4"/><path class="mn-st" d="M823 558 h34" /><rect class="mn-m" x="908" y="484" width="40" height="70" rx="8"/><rect class="mn-i" x="913" y="493" width="30" height="50" rx="3"/><path class="bx-ln" d="M802 500 H864"/><path class="bx-ln" d="M802 511 H850"/><path class="bx-ln" d="M802 522 H836"/><text class="bx-t" x="872" y="580" data-ms="Dashboard &amp; apl">Dashboard &amp; app</text></g></svg>
+<svg class="fl fl-v" viewBox="0 0 420 900" role="img" aria-labelledby="pl-hv-t pl-hv-d" focusable="false"><title id="pl-hv-t" data-ms="Reban ayam dan perantinya: skema ilustrasi">The poultry house and its devices: illustrative schematic</title><desc id="pl-hv-d" data-ms="Keratan ilustrasi reban ayam yang dipantau, mengikut poster produk yang dibekalkan. Sensor iklim digantung di atas lantai dan sensor pengurusan memantau paip air, silo makanan dan pintu. Pad penyejuk dan kipas ekzos berada pada dinding bertentangan, dengan pemanas dan lampu di atas ayam, talian penyuap dengan motornya serta talian air dengan pamnya. Kamera AI memandang ke lantai dan platform penimbang automatik berada di kalangan ayam. Panel kawalan bersambung ke get laluan tepi, yang menghubungi platform awan melalui 4G, Wi-Fi atau LAN, dan seterusnya ke dashboard web dan aplikasi mudah alih.">An illustrative section through a monitored poultry house, following the supplied product poster. Climate sensors hang above the floor and management sensors watch the water line, the feed silo and the door. A cooling pad and an exhaust fan sit in opposite walls, with a heater and lights above the birds, a feeder line with its motor and a water line with its pump. An AI camera looks down over the floor and an automatic weighing platform stands among the birds. A control panel connects to an edge gateway, which reaches the cloud platform over 4G, Wi-Fi or LAN, and from there a web dashboard and a mobile app.</desc><g class="hs"><path class="hs-r" d="M24 150 L210 104 L396 150" /><path class="hs-w" d="M40 150 V420 M380 150 V420"/><rect class="hs-i" x="35" y="176" width="10" height="26" rx="3"/><rect class="hs-i" x="375" y="176" width="10" height="26" rx="3"/><path class="hs-f" d="M22 420 H398"/></g><g class="cp" data-s="control"><rect class="cp-b" x="44" y="268" width="18" height="100" rx="4"/><path class="cp-m" d="M46 275 l14 10"/><path class="cp-m" d="M46 287 l14 10"/><path class="cp-m" d="M46 299 l14 10"/><path class="cp-m" d="M46 311 l14 10"/><path class="cp-m" d="M46 323 l14 10"/><path class="cp-m" d="M46 335 l14 10"/><path class="cp-m" d="M46 347 l14 10"/><path class="cp-m" d="M46 285 l14 -10"/><path class="cp-m" d="M46 297 l14 -10"/><path class="cp-m" d="M46 309 l14 -10"/><path class="cp-m" d="M46 321 l14 -10"/><path class="cp-m" d="M46 333 l14 -10"/><path class="cp-m" d="M46 345 l14 -10"/></g><g data-s="control"><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(84 306) rotate(0) scale(1.4)" style="--c:#6FA8C7"/></g><g data-s="control"><text class="lb sm" x="56" y="400" data-ms="Pad penyejuk">Cooling pad</text></g><g class="fn" data-s="control"><circle class="fn-r" cx="360" cy="300" r="22"/><circle class="fn-i" cx="360" cy="300" r="18"/><path class="fn-b" d="M360 300 a18.04 18.04 0 0 1 16.28 7.92 Z" transform="rotate(0 360 300)"/><path class="fn-b" d="M360 300 a18.04 18.04 0 0 1 16.28 7.92 Z" transform="rotate(72 360 300)"/><path class="fn-b" d="M360 300 a18.04 18.04 0 0 1 16.28 7.92 Z" transform="rotate(144 360 300)"/><path class="fn-b" d="M360 300 a18.04 18.04 0 0 1 16.28 7.92 Z" transform="rotate(216 360 300)"/><path class="fn-b" d="M360 300 a18.04 18.04 0 0 1 16.28 7.92 Z" transform="rotate(288 360 300)"/><circle class="fn-h" cx="360" cy="300" r="3.74"/></g><g data-s="control"><text class="lb sm" x="360" y="346" data-ms="Kipas">Fan</text></g><g class="ht" data-s="control"><path class="ht-b" d="M190 186 h44 l-8 16 h-28 Z"/><path class="ht-r" d="M194 202 v12"/><path class="ht-r" d="M206 202 v12"/><path class="ht-r" d="M218 202 v12"/><path class="ht-r" d="M230 202 v12"/><path class="ht-s" d="M212 186 V172"/></g><g data-s="control"><text class="lb sm" x="212" y="176" data-ms="Pemanas">Heater</text></g><g class="lp" data-s="control"><path class="lp-s" d="M120 174 V190"/><path class="lp-b" d="M109 190 h22 l-5 11 h-12 Z"/><path class="lp-r" d="M113 203 l-4 9 M120 203 v10 M127 203 l4 9"/></g><g class="lp" data-s="control"><path class="lp-s" d="M300 174 V190"/><path class="lp-b" d="M289 190 h22 l-5 11 h-12 Z"/><path class="lp-r" d="M293 203 l-4 9 M300 203 v10 M307 203 l4 9"/></g><g class="pp" data-s="control"><path class="pp-o" d="M60 244 L330 244"/><path class="pp-i" d="M60 244 L330 244" style="--c:#C0873A"/><path class="pp-f" d="M60 244 L330 244" data-f="control"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(200 244) rotate(0) scale(1)" style="--c:#C0873A"/></g><g data-s="control"><text class="lb sm" x="200" y="234" data-ms="Talian penyuap">Feeder line</text></g><g class="pp" data-s="control"><path class="pp-o" d="M330 270 L76 270"/><path class="pp-i" d="M330 270 L76 270" style="--c:#4F9EC4"/><path class="pp-f" d="M330 270 L76 270" data-f="control"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(190 270) rotate(180) scale(1)" style="--c:#4F9EC4"/></g><g data-s="control"><text class="lb sm" x="200" y="290" data-ms="Talian air">Water line</text></g><g data-s="sense"><rect class="sn-t" x="70" y="312" width="140" height="21" rx="10.5"/><text class="sn-l" x="140" y="327.1" data-ms="Sensor iklim">Climate sensors</text></g><g data-s="sense"><path class="sg" d="M140 312 L140 272" data-f="sense"/></g><g class="dr" data-s="sense"><rect class="dr-b" x="378" y="360" width="14" height="60" rx="3"/><circle class="dr-k" cx="382" cy="390" r="2.6"/></g><g data-s="sense"><rect class="sn-t" x="269" y="374" width="62" height="21" rx="10.5"/><text class="sn-l" x="300" y="389.1" data-ms="Pintu">Door</text></g><g data-s="sense"><path class="sg" d="M140 333 L140 352 L352 352 L352 470 L210 470" data-f="sense"/></g><g class="cm" data-s="watch"><rect class="cm-m" x="245" y="158" width="10" height="12" rx="3"/><path class="cm-b" d="M230 174 a20 15 0 0 1 40 0 Z"/><circle class="cm-l" cx="250" cy="171" r="6.5"/><path class="cm-c" d="M250 175 L190 414 L320 414 Z" data-f="watch"/></g><g data-s="watch"><text class="lb sm" x="250" y="152" data-ms="Kamera AI">AI camera</text></g><g class="bi" transform="translate(92 418) scale(0.85)"><path class="bi-b" d="M-13 0 q-3 -13 8 -16 q7 -2 11 3 q3 4 2 9 q-1 4 -4 4 Z"/><circle class="bi-b" cx="7.5" cy="-17" r="5.2"/><path class="bi-c" d="M7 -23 q2 -4 4 -1 q2 -3 3 1"/><path class="bi-k" d="M12.4 -16.6 l5 1.4 l-5 1.6Z"/><path class="bi-l" d="M-4 0 v5 M3 0 v5"/></g><g class="bi" transform="translate(320 418) scale(0.8)"><path class="bi-b" d="M-13 0 q-3 -13 8 -16 q7 -2 11 3 q3 4 2 9 q-1 4 -4 4 Z"/><circle class="bi-b" cx="7.5" cy="-17" r="5.2"/><path class="bi-c" d="M7 -23 q2 -4 4 -1 q2 -3 3 1"/><path class="bi-k" d="M12.4 -16.6 l5 1.4 l-5 1.6Z"/><path class="bi-l" d="M-4 0 v5 M3 0 v5"/></g><g class="sc" data-s="weigh"><rect class="sc-p" x="124" y="405" width="92" height="11" rx="3"/><rect class="sc-u" x="134" y="415" width="72" height="5" rx="2"/><path class="sc-cb" d="M210 414 q26 14 52 6"/><g class="bi" transform="translate(168 405) scale(1.15)"><path class="bi-b" d="M-13 0 q-3 -13 8 -16 q7 -2 11 3 q3 4 2 9 q-1 4 -4 4 Z"/><circle class="bi-b" cx="7.5" cy="-17" r="5.2"/><path class="bi-c" d="M7 -23 q2 -4 4 -1 q2 -3 3 1"/><path class="bi-k" d="M12.4 -16.6 l5 1.4 l-5 1.6Z"/><path class="bi-l" d="M-4 0 v5 M3 0 v5"/></g></g><g data-s="weigh"><rect class="sn-t" x="94" y="356" width="152" height="21" rx="10.5"/><text class="sn-l" x="170" y="371.1" data-ms="Platform penimbang">Weighing platform</text></g><g data-s="weigh"><path class="sg" d="M170 377 L170 390" data-f="weigh"/></g><g class="bx" data-s="connect"><rect class="bx-b" x="40" y="500" width="130" height="86" rx="9"/><rect class="bx-sc" x="52" y="511" width="106" height="37.84" rx="5"/><path class="bx-ln" d="M59 522 H151"/><path class="bx-ln" d="M59 531 H141"/><path class="bx-ln" d="M59 540 H131"/><text class="bx-t" x="105" y="574" data-ms="Panel kawalan">Control panel</text></g><g class="bx" data-s="connect"><path class="gw-a" d="M273.04 512 v-18"/><path class="gw-a" d="M324.96 512 v-18"/><rect class="bx-b" x="240" y="512" width="118" height="58" rx="8"/><circle class="gw-l" cx="256" cy="528" r="2.6"/><circle class="gw-l" cx="265" cy="528" r="2.6"/><circle class="gw-l" cx="274" cy="528" r="2.6"/><text class="bx-t" x="299" y="559" data-ms="Get laluan tepi">Edge gateway</text></g><g data-s="connect"><path class="sg" d="M170 544 L240 544" data-f="connect"/></g><g data-s="connect"><text class="lb sm" x="299" y="594">4G / Wi-Fi / LAN</text></g><g data-s="connect"><path class="sg" d="M299 602 L299 624" data-f="connect"/></g><g class="cd" data-s="connect"><path class="cd-b" d="M243 658 a23.52 23.52 0 0 1 33.6 -12.32 a30.24 30.24 0 0 1 44.8 0 a22.4 22.4 0 0 1 33.6 12.32 Z"/><text class="bx-t" x="299" y="691.6" data-ms="Platform awan">Cloud platform</text></g><g data-s="connect"><path class="sg" d="M299 712 L299 740 L160 740 L160 760" data-f="connect"/></g><g class="mn" data-s="connect"><rect class="mn-m" x="74" y="766" width="108" height="72" rx="7"/><rect class="mn-i" x="81" y="774" width="94" height="52" rx="4"/><path class="mn-st" d="M111 844 h34" /><rect class="mn-m" x="196" y="770" width="40" height="70" rx="8"/><rect class="mn-i" x="201" y="779" width="30" height="50" rx="3"/><path class="bx-ln" d="M90 786 H152"/><path class="bx-ln" d="M90 797 H138"/><path class="bx-ln" d="M90 808 H124"/><text class="bx-t" x="160" y="866" data-ms="Dashboard &amp; apl">Dashboard &amp; app</text></g></svg>
+          </div>
+        </figure>
+      </div>
+      <div class="pl-key">
+        <ul class="pl-legend" aria-label="Key" data-ms-label="Petunjuk">
+          <li><i style="--c:#6FA8C7"></i><span data-ms="Aliran udara">Air movement</span></li>
+          <li><i style="--c:#C0873A"></i><span data-ms="Makanan">Feed</span></li>
+          <li><i style="--c:#4F9EC4"></i><span data-ms="Air">Water</span></li>
+          <li><i class="dash" style="--c:#86B39A"></i><span data-ms="Bacaan ke panel">Reading to the panel</span></li>
+        </ul>
+        <p class="pl-schem" data-ms="Reban ilustrasi, mengikut susunan yang dilukis pada poster produk. Bukan lukisan pemasangan, dan bukan antara muka kawalan peralatan.">Illustrative house, following the arrangement drawn on the product poster. Not an installation drawing, and not an equipment-control interface.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     04 / DASHBOARD: the preview
+     Tabs and switches change only what this page draws. The live region says so
+     after every switch, and the panel is labelled a demo in three places.
+     ========================================================================== -->
+<section class="pl-sec pl-board" id="dashboard" aria-labelledby="dash-h">
+  <div class="pl-wrap">
+    <header class="pl-head split rise">
+      <div>
+        <p class="pl-k" data-ms="Keseluruhan reban, dalam satu paparan">The whole house, in one view</p>
+        <h2 class="pl-h2" id="dash-h" data-ms="Satu dashboard. Tiga cara melihat.">One dashboard. Three ways to look.</h2>
+      </div>
+      <p class="pl-lede" data-ms="Semak persekitaran reban, lihat maklumat berat dan capai kawalan peralatan melalui dashboard yang bersambung.">Review the house environment, check weight information and reach the equipment controls through a connected dashboard.</p>
+    </header>
+    <ol class="pl-dash-points stag">
+      <li><b>01</b><span data-ms="Suhu, kelembapan, gas dan cahaya">Temperature, humidity, gases and light</span></li>
+      <li><b>02</b><span data-ms="Gambaran berat dan maklumat pertumbuhan">Weight overview and growth information</span></li>
+      <li><b>03</b><span data-ms="Status setiap peralatan">Individual equipment-state visibility</span></li>
+    </ol>
+    <p class="pl-fine pl-dash-note rise" data-ms="Halaman ini ialah demonstrasi produk. Cuba tab dan suis peranti: pratonton ini menggunakan data contoh dan tidak mengendalikan peralatan sebenar.">This page is a product demonstration. Try the tabs and the device switches: this preview uses example data and does not operate real equipment.</p>
+    <div class="pl-dash rise" aria-labelledby="dash-title">
+        <div class="pl-dash-top">
+          <p id="dash-title"><b data-ms="JPiOT / Gambaran reban">JPiOT / House overview</b><span data-ms="Persekitaran. Berat. Peralatan.">Environment. Weight. Equipment.</span></p>
+          <span class="pl-dash-pill">Demo</span>
+        </div>
+        <div class="pl-tabs" role="tablist" aria-label="Dashboard views" data-ms-label="Paparan dashboard">
+          <button type="button" id="tab-env" role="tab" aria-selected="true" aria-controls="p-env" data-ms="Persekitaran">Environment</button>
+          <button type="button" id="tab-weight" role="tab" aria-selected="false" aria-controls="p-weight" tabindex="-1" data-ms="Berat">Weight</button>
+          <button type="button" id="tab-dev" role="tab" aria-selected="false" aria-controls="p-dev" tabindex="-1" data-ms="Peranti">Devices</button>
+        </div>
+        <div class="pl-panels">
+          <div id="p-env" class="on" role="tabpanel" aria-labelledby="tab-env" tabindex="0">
+            <p class="pl-pk" data-ms="Contoh daripada poster / bukan langsung">Poster examples / not live</p>
+            <dl class="pl-rows">
+              <div><dt><svg aria-hidden="true"><use href="#i-thermo"/></svg><span data-ms="Suhu">Temperature</span></dt><dd><b>28.6<small>&deg;C</small></b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-drop"/></svg><span data-ms="Kelembapan">Humidity</span></dt><dd><b>65<small>%</small></b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-co2"/></svg><span>CO&#8322;</span></dt><dd><b>820<small>ppm</small></b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-nh3"/></svg><span data-ms="Ammonia">Ammonia</span></dt><dd><b>12<small>ppm</small></b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-lux"/></svg><span data-ms="Cahaya">Light</span></dt><dd><b>210<small>lux</small></b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-bird"/></svg><span data-ms="Ayam / kematian hari ini">Birds / mortality today</span></dt><dd><b>1,250<small>/ 2</small></b></dd></div>
+            </dl>
+            <p class="pl-say" data-ms="Pemantauan tekanan udara turut disenaraikan dalam gambaran produk. Sasaran operasi dikonfigurasikan untuk reban dan kumpulan ayam anda.">Air-pressure monitoring is also listed in the product overview. Operating targets are configured for your house and flock.</p>
+          </div>
+          <div id="p-weight" role="tabpanel" aria-labelledby="tab-weight" tabindex="0">
+            <p class="pl-pk" data-ms="Gambaran berat / contoh daripada poster">Weight overview / poster examples</p>
+            <dl class="pl-rows">
+              <div><dt><svg aria-hidden="true"><use href="#i-scale"/></svg><span data-ms="Berat purata">Average weight</span></dt><dd><b>2.45<small>kg</small></b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-trend"/></svg><span data-ms="Ayam terberat">Heaviest bird</span></dt><dd><b>2.78<small>kg</small></b></dd></div>
+              <div><dt><svg aria-hidden="true"><use href="#i-trend"/></svg><span data-ms="Ayam teringan">Lightest bird</span></dt><dd><b>2.12<small>kg</small></b></dd></div>
+            </dl>
+            <p class="pl-say" data-ms="Nilai ilustrasi sahaja. Peristiwa penimbangan dengan sendirinya tidak menetapkan bilangan ayam yang berbeza, dan poster mencetak dua jumlah berat yang tidak selari, jadi jumlah itu tidak dicetak semula di sini.">Illustrative values only. Weighing events do not by themselves establish a count of different birds, and the poster prints two total-weight figures that do not agree, so neither total is reproduced here.</p>
+          </div>
+          <div id="p-dev" role="tabpanel" aria-labelledby="tab-dev" tabindex="0">
+            <p class="pl-pk" data-ms="Kawalan peralatan / cuba satu suis">Equipment control / try a switch</p>
+            <ul class="pl-sw">
+              <li><button type="button" class="pl-toggle" aria-pressed="true" data-dev="fan"><span class="pl-toggle-n" data-ms="Kipas ekzos">Exhaust fan</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" class="pl-toggle" aria-pressed="true" data-dev="pad"><span class="pl-toggle-n" data-ms="Pad penyejuk">Cooling pad</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" class="pl-toggle" aria-pressed="true" data-dev="heater"><span class="pl-toggle-n" data-ms="Pemanas">Heater</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" class="pl-toggle" aria-pressed="true" data-dev="light"><span class="pl-toggle-n" data-ms="Lampu">Light</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" class="pl-toggle" aria-pressed="true" data-dev="feeder"><span class="pl-toggle-n" data-ms="Motor penyuap">Feeder motor</span><i aria-hidden="true"></i></button></li>
+              <li><button type="button" class="pl-toggle" aria-pressed="true" data-dev="pump"><span class="pl-toggle-n" data-ms="Pam air">Water pump</span><i aria-hidden="true"></i></button></li>
+            </ul>
+            <p class="pl-say" id="sw-say" aria-live="polite">Preview mode. These switches do not operate real equipment.</p>
+            <p class="pl-note-sm" data-ms="Keadaan permulaan adalah seperti yang ditunjukkan dalam status peranti poster, di mana semua peranti berada dalam keadaan HIDUP.">The starting states are the ones shown in the poster&rsquo;s device status, where every device reads ON.</p>
+          </div>
+        </div>
+      <p class="pl-dash-foot" data-ms="Pratonton produk interaktif &middot; Data contoh &middot; Tiada arahan dihantar">Interactive product preview &middot; Sample data &middot; No commands sent</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     05 / WEIGHING AND THE AI CAMERA
+     Both are described in the poster's own words, with the figures the poster
+     prints and the limits the supplied notes ask us to state.
+     ========================================================================== -->
+<section class="pl-sec pl-two" id="weighing" data-cine data-cine-flat aria-labelledby="two-title">
+  <div class="pl-wrap">
+    <header class="pl-head split rise">
+      <div>
+        <p class="pl-k" data-ms="Dua ciri yang menonjol">Two features that stand out</p>
+        <h2 class="pl-h2" id="two-title" data-ms="Mereka naik ke platform. Skala merekod.">They step on. The scale records.</h2>
+      </div>
+      <p class="pl-lede" data-ms="Penimbangan automatik dan kamera AI ialah dua ciri yang paling menonjol dalam gambaran produk. Kedua-duanya diterangkan di sini menggunakan perkataan poster itu sendiri.">Automatic weighing and the AI camera are the two features the product overview puts forward. Both are described here in the poster&rsquo;s own words.</p>
+    </header>
+    <div class="pl-two-grid stag">
+      <article class="pl-card">
+        <figure class="pl-shot">
+          <img src="assets/pl-scale-v1.webp" width="720" height="520" loading="lazy" decoding="async"
+               alt="The platform scale on the house floor with a bird standing on it"
+               data-ms-alt="Platform penimbang di lantai reban dengan seekor ayam berdiri di atasnya">
+          <figcaption data-ms="Platform penimbang dalam visual produk. Skrin tiada bacaan langsung di halaman ini.">The weighing platform in the product visual. Nothing on this page reads from a scale.</figcaption>
+        </figure>
+        <div class="pl-card-tx">
+        <p class="pl-mini" data-ms="Penimbangan automatik">Automatic weighing</p>
+        <h3 data-ms="Jadikan pertumbuhan kelihatan.">Make growth visible.</h3>
+        <dl class="pl-figs">
+          <div><dt data-ms="Purata">Average</dt><dd>2.45<small>kg</small></dd></div>
+          <div><dt data-ms="Terberat">Heaviest</dt><dd>2.78<small>kg</small></dd></div>
+          <div><dt data-ms="Teringan">Lightest</dt><dd>2.12<small>kg</small></dd></div>
+        </dl>
+        <p data-ms="Poster menyatakan skala menangkap berat secara automatik apabila seekor ayam berdiri di atasnya. Seekor ayam boleh naik ke platform lebih daripada sekali. Peristiwa penimbangan dan bilangan ayam yang berbeza perlu dianggap berasingan melainkan sistem yang dipasang mengesahkan identiti individu. Angka di atas ialah contoh poster. Poster juga mencetak dua jumlah berat yang tidak selari serta nilai sasaran dan pencapaian yang perlu disahkan, jadi ia tidak dicetak semula di sini.">The poster says the scale captures a weight automatically when a bird stands on it. A bird may step onto the platform more than once. Weighing events and counts of different birds should be treated separately unless the installed system verifies individual identification. The figures above are its examples. It also prints two total-weight figures that do not agree, and target and achievement values that need confirming, so none of those are reproduced here.</p>
+        <a class="pl-link" href="#jp-farm-pulse"><span data-ms="Buka demo berat dalam Telegram">Open the weight demo in Telegram</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+        </div>
+      </article>
+      <article class="pl-card pl-card-cam">
+        <ul class="pl-cam-list" aria-label="What the product overview lists" data-ms-label="Apa yang disenaraikan gambaran produk">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Kiraan ayam">Bird counting</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Pemantauan kesihatan dan tingkah laku">Health and behaviour monitoring</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Pemantauan aktiviti">Activity monitoring</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Amaran kejadian luar biasa">Abnormal-event alerts</span></li>
+        </ul>
+        <div class="pl-card-tx">
+        <p class="pl-mini" data-ms="Pemantauan kamera AI">AI camera monitoring</p>
+        <h3 data-ms="Lihat aktiviti. Perasan perubahan.">See the activity. Notice the changes.</h3>
+        <p data-ms="Itulah yang disenaraikan oleh gambaran produk. Liputan kamera, prestasi pengesanan dan perkara yang dianggap luar biasa bergantung pada penempatan dan konfigurasi. Halaman ini tidak menunjukkan paparan kamera dan tidak menjalankan sebarang pengesanan.">Those are the product overview&rsquo;s own items. Camera coverage, detection performance and what counts as abnormal depend on placement and configuration. This page shows no camera view and runs no detection.</p>
+        <ul class="pl-chips" aria-label="Camera topics" data-ms-label="Topik kamera">
+          <li data-ms="Penempatan">Placement</li>
+          <li data-ms="Liputan">Coverage</li>
+          <li data-ms="Semakan amaran">Alert review</li>
+        </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     06 / FARM PULSE TELEGRAM SECTION
+     The approved component from the shared kit in farm-pulse/, showing this farm's
+     own bot catalogue (build/fp-data.json: poster examples, put in by
+     farm-pulse/farm_data.py). Markup and styles unchanged. One instance.
+     ========================================================================== -->
+<section id="jp-farm-pulse" aria-labelledby="fp-title">
+ <script type="application/json" data-fp-data>{"text":{"mode":"Poster examples","date":"Not live","welcome":"Explore the Farm Pulse bot for a poultry house. Tap Start to browse the systems and the example readings from the product poster.","mainNote":"This preview uses example readings from the product poster, not live farm data.","sensorsNote":"Example readings · product poster","browse":"Poster examples · Browse the bot flow.","reloaded":"Example data reloaded. Values stay unchanged."},"systems":[{"id":"climate","icon":"🌡️","label":"House Climate","description":"Temperature, humidity, CO2, ammonia and light in the house","sensors":[{"id":"temperature","label":"Temperature","name":"TEMP","value":"28.6","unit":"°C","status":"Example value from the product poster","suggestion":"Track house temperature alongside the fan, cooling pad and heater controls. Operating targets are configured for your house and flock.","updated":"Not live · poster example","tone":"neutral"},{"id":"humidity","label":"Humidity","name":"HUMIDITY","value":"65","unit":"%","status":"Example value from the product poster","suggestion":"Keep moisture in view beside temperature. Operating targets are configured for your house and flock.","updated":"Not live · poster example","tone":"neutral"},{"id":"co2","label":"CO2","name":"CO2","value":"820","unit":"ppm","status":"Example value from the product poster","suggestion":"See CO2 levels alongside ventilation. Operating targets are configured for your house and flock.","updated":"Not live · poster example","tone":"neutral"},{"id":"ammonia","label":"Ammonia","name":"AMMONIA (NH₃)","value":"12","unit":"ppm","status":"Example value from the product poster","suggestion":"Monitor ammonia as part of the air-quality picture. Operating targets are configured for your house and flock.","updated":"Not live · poster example","tone":"neutral"},{"id":"light","label":"Light","name":"LIGHT","value":"210","unit":"lux","status":"Example value from the product poster","suggestion":"Follow illumination alongside the light controller. Operating targets are configured for your house and flock.","updated":"Not live · poster example","tone":"neutral"}]},{"id":"flock","icon":"🐔","label":"Flock","description":"Birds in the house and mortality today","sensors":[{"id":"birds","label":"Total Birds","name":"TOTAL BIRDS","value":"1,250","unit":"","status":"Example from the poster's house overview","suggestion":"The poster's house overview carries a bird count and a daily mortality figure.","updated":"Not live · poster example","tone":"neutral"},{"id":"mortality","label":"Mortality Today","name":"MORTALITY TODAY","value":"2","unit":"","status":"Example from the poster's house overview","suggestion":"The poster's house overview carries a bird count and a daily mortality figure.","updated":"Not live · poster example","tone":"neutral"}]},{"id":"weight","icon":"⚖","label":"Weight","description":"Automatic weighing on the platform scale","sensors":[{"id":"weight","label":"Average Weight","name":"AVERAGE WEIGHT","value":"2.45","unit":"kg","status":"Example value from the product poster","suggestion":"The scale captures a weight automatically when a bird stands on it. A bird may step onto the platform more than once.","updated":"Not live · poster example","tone":"neutral"},{"id":"heaviest","label":"Heaviest Bird","name":"HEAVIEST BIRD","value":"2.78","unit":"kg","status":"Example value from the product poster","suggestion":"Weighing events and counts of different birds should be treated separately unless the installed system verifies individual identification.","updated":"Not live · poster example","tone":"neutral"},{"id":"lightest","label":"Lightest Bird","name":"LIGHTEST BIRD","value":"2.12","unit":"kg","status":"Example value from the product poster","suggestion":"Weighing events and counts of different birds should be treated separately unless the installed system verifies individual identification.","updated":"Not live · poster example","tone":"neutral"}]},{"id":"devices","icon":"⚙️","label":"Devices","description":"Fan, cooling pad, heater, light, feeder and water pump","sensors":[{"id":"fan","label":"Exhaust Fan","name":"EXHAUST FAN","value":"ON","unit":"","status":"ON in the poster's device status","suggestion":"The starting state the poster's device status shows. This preview does not operate equipment.","updated":"Not live · poster example","tone":"green"},{"id":"pad","label":"Cooling Pad","name":"COOLING PAD","value":"ON","unit":"","status":"ON in the poster's device status","suggestion":"The starting state the poster's device status shows. This preview does not operate equipment.","updated":"Not live · poster example","tone":"green"},{"id":"heater","label":"Heater","name":"HEATER","value":"ON","unit":"","status":"ON in the poster's device status","suggestion":"The starting state the poster's device status shows. This preview does not operate equipment.","updated":"Not live · poster example","tone":"green"},{"id":"light","label":"Light","name":"LIGHT","value":"ON","unit":"","status":"ON in the poster's device status","suggestion":"The starting state the poster's device status shows. This preview does not operate equipment.","updated":"Not live · poster example","tone":"green"},{"id":"feeder","label":"Feeder Motor","name":"FEEDER MOTOR","value":"ON","unit":"","status":"ON in the poster's device status","suggestion":"The starting state the poster's device status shows. This preview does not operate equipment.","updated":"Not live · poster example","tone":"green"},{"id":"pump","label":"Water Pump","name":"WATER PUMP","value":"ON","unit":"","status":"ON in the poster's device status","suggestion":"The starting state the poster's device status shows. This preview does not operate equipment.","updated":"Not live · poster example","tone":"green"}]}]}</script>
+ <div class="fp-layout">
+  <div class="fp-editorial">
+   <div class="fp-eyebrow" data-ms="JPiOT · Pemantauan Telegram">JPiOT · Telegram monitoring</div>
+   <h2 id="fp-title" data-ms="Ladang anda.&lt;br&gt;Data anda.&lt;br&gt;&lt;em&gt;Satu perbualan.&lt;/em&gt;">Your farm.<br>Your data.<br><em>One conversation.</em></h2>
+   <p class="fp-lead" data-ms="Semak keadaan yang penting, terus dari Telegram. Pilih satu sistem, buka satu penderia, dan lihat bacaan, status dan langkah seterusnya.">Check the conditions that matter, right from Telegram. Choose a system, open a sensor, and see its reading, status and next step.</p>
+   <button class="fp-primary" data-fp-action="start" data-ms="Terokai bot &lt;span aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;">Explore the bot <span aria-hidden="true">↗</span></button>
+   <p class="fp-caption" data-ms="Cuba demo interaktif. Tiada akaun Telegram diperlukan.">Try the interactive demo. No Telegram account needed.</p>
+   <ol class="fp-steps" aria-label="Bot navigation steps"><li data-ms="&lt;b&gt;01&lt;/b&gt;Pilih sistem"><b>01</b>Choose a system</li><li data-ms="&lt;b&gt;02&lt;/b&gt;Pilih penderia"><b>02</b>Select a sensor</li><li data-ms="&lt;b&gt;03&lt;/b&gt;Baca jawapan"><b>03</b>Read the response</li></ol>
+   <button class="fp-weight" data-fp-action="weight"><span class="fp-weight-icon" aria-hidden="true">⚖</span><span><strong data-ms="Pemantauan berat, disertakan.">Weight monitoring, included.</strong><small data-ms="Buka platform penimbang untuk menyemak berat contoh daripada poster.">Open the weighing platform to check the poster’s example weights.</small></span><span class="fp-arrow" aria-hidden="true">↗</span></button>
+  </div>
+  <div class="fp-shell" role="region" aria-label="Interactive Telegram bot demo">
+   <header class="fp-top"><span class="fp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 3 10c-1 .4-1 1 .1 1.4l4.6 1.4 1.8 5.7c.2.7.6.8 1.1.3l2.5-2.4 4.6 3.4c.8.6 1.5.3 1.7-.7L22 4.3c.2-1-.2-1.6-1-1.3ZM9 12l10-6-8.1 7.5-.4 3.5L9 12Z"/></svg></span><div><strong>JP Demo (Poultry)</strong><small>Farm Pulse · bot preview</small></div><button class="fp-reset" data-fp-action="reset" aria-label="Reset bot demo">Reset</button></header>
+   <div class="fp-demo"><span id="fp-mode">Poster examples</span><span id="fp-date">Not live</span></div>
+   <div class="fp-chat" id="fp-chat"></div>
+   <div class="fp-foot" id="fp-notice" role="status" aria-live="polite">Interactive preview · No messages are sent to Telegram.</div>
+  </div>
+ </div>
+ <div class="fp-bottom"><span data-ms="&lt;b&gt;4 sistem. 16 bacaan contoh.&lt;/b&gt; Satu tempat untuk menerokainya."><b>4 systems. 16 example readings.</b> One place to explore them.</span><span data-ms="Nilai contoh daripada poster produk ternakan ayam, dipaparkan seperti cara bot memaparkan bacaan.">Example values from the poultry product poster, shown the way the bot presents a reading.</span></div>
+</section>
+<div class="pl-fpnote">
+  <p data-ms="Pratonton bot memaparkan bacaan contoh yang dicetak pada poster produk ternakan ayam, disusun seperti cara bot Farm Pulse memaparkannya. Ia tidak bersambung dengan mana-mana reban dan tidak menghantar mesej Telegram.">The bot preview shows the example readings printed on the poultry product poster, arranged the way the Farm Pulse bot presents them. It does not connect to a poultry house and sends no Telegram messages.</p>
+  <p data-ms="Menunya mengikut sensor dan peranti yang disenaraikan dalam poster. Sensor dan integrasi untuk reban anda disahkan dalam sebut harga anda.">Its menus follow the sensors and devices the poster lists. Sensors and integrations for your poultry house are confirmed in your quotation.</p>
+</div>
+
+<!-- ==========================================================================
+     07 / INCLUDED
+     The product poster's own component list, grouped. Nothing is added to it.
+     ========================================================================== -->
+<section class="pl-sec pl-inc" id="included" aria-labelledby="inc-title">
+  <div class="pl-wrap">
+    <header class="pl-head split rise">
+      <div>
+        <p class="pl-k" data-ms="Sistem yang dibentuk mengikut reban anda">A system shaped around your house</p>
+        <h2 class="pl-h2" id="inc-title" data-ms="Komponennya. Gambaran yang bersambung.">The components. The connected picture.</h2>
+      </div>
+      <p class="pl-lede" data-ms="Ini adalah keupayaan yang ditunjukkan dalam gambaran produk yang dibekalkan. Peralatan akhir, kuantiti dan skop pemasangan disahkan untuk operasi ternakan anda.">These are the capabilities shown in the supplied product overview. The final equipment, quantities and installation scope are confirmed for your poultry operation.</p>
+    </header>
+    <ul class="pl-inc-grid stag">
+      <li>
+        <span class="pl-inc-ic"><svg aria-hidden="true"><use href="#i-thermo"/></svg></span>
+        <h3 data-ms="Persekitaran">Environment</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor suhu dan kelembapan">Temperature and humidity sensor</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor ammonia (NH&#8323;)">Ammonia (NH&#8323;) sensor</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor karbon dioksida (CO&#8322;)">Carbon dioxide (CO&#8322;) sensor</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor cahaya (lux)">Light sensor (lux)</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor tekanan udara">Air-pressure sensor</span></li>
+        </ul>
+      </li>
+      <li>
+        <span class="pl-inc-ic"><svg aria-hidden="true"><use href="#i-scale"/></svg></span>
+        <h3 data-ms="Pemantauan ladang">Farm monitoring</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor aliran air">Water-flow sensor</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor aras makanan">Feed-level sensor</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Sensor status pintu">Door-status sensor</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Skala penimbang automatik">Automatic weight scale</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Kamera pemantauan AI">AI monitoring camera</span></li>
+        </ul>
+      </li>
+      <li>
+        <span class="pl-inc-ic"><svg aria-hidden="true"><use href="#i-fan"/></svg></span>
+        <h3 data-ms="Kawalan reban">House controls</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Kipas ekzos dan pad penyejuk">Exhaust fan and cooling pad</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Pemanas">Heater</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Pengawal lampu">Light controller</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Motor penyuap">Feeder motor</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Pam air">Water pump</span></li>
+        </ul>
+      </li>
+      <li>
+        <span class="pl-inc-ic"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span>
+        <h3 data-ms="Platform bersambung">Connected platform</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Get laluan tepi dan platform awan JPiOT">JPiOT edge gateway and cloud platform</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Dashboard web dan aplikasi mudah alih">Web dashboard and mobile app</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Trend dan laporan mengikut sejarah">Historical trends and reports</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Amaran melalui aplikasi, SMS atau e-mel">App, SMS or email alerts</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-ms="Cerapan AI dan automasi (bergantung platform)">AI insights and automation (platform dependent)</span></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="pl-inc-foot rise">
+      <p data-ms="Kuantiti, kadar elektrik, saiz reban dan skop pemasangan tidak dinyatakan di sini kerana ia bergantung pada tapak anda; semuanya disahkan dalam sebut harga.">Quantities, electrical ratings, house sizing and the installation scope are not stated here because they depend on your site; all of them are confirmed in your quotation.</p>
+      <a class="pl-link" href="assets/pl-poster-v1.webp" target="_blank" rel="noopener"><span data-ms="Lihat poster produk">See the product poster</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     OTHER JPiOT SYSTEMS: written by systems-nav/systems.py, shared by all seven
+     product pages. Edit it there and rebuild; never here. The large card is the
+     next system in the series (wrapping round), the list the other five.
+     ========================================================================== -->
+<section class="xs" id="related" aria-labelledby="rel-title">
+  <div class="xs-wrap">
+    <header class="xs-head rise">
+      <p class="xs-k" data-ms="Sistem berkaitan">Related systems</p>
+      <h2 class="xs-h" id="rel-title" data-ms="Sistem JPiOT lain">Other JPiOT systems</h2>
+    </header>
+    <div class="xs-grid">
+      <div class="xs-feat rise">
+        <a class="xs-next" href="sol-mushroom.html" data-sys="mushroom">
+          <span class="xs-art"><img src="assets/xs-mushroom-v1.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></span>
+          <span class="xs-tx">
+            <span class="xs-nk" data-ms="Sistem seterusnya">Next system</span>
+            <b class="xs-nm" data-ms="Penanaman Cendawan">Mushroom Cultivation</b>
+            <small class="xs-nw" data-ms="Bilik iklim terkawal">Climate-controlled room</small>
+          </span>
+          <span class="xs-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+      <ul class="xs-list stag">
+        <li><a href="sol-monitoring.html" data-sys="monitoring"><img src="assets/xs-monitoring-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Sistem Pemantauan Pintar">Smart Monitoring System</b><small data-ms="Stesen tanah dan cuaca">Soil and weather station</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-fertigation.html" data-sys="fertigation"><img src="assets/xs-fertigation-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Sistem Fertigasi">Fertigation System</b><small data-ms="Tangki campuran atau injektor">Mixing tank or injector</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-hydroponic.html" data-sys="hydroponic"><img src="assets/xs-hydroponic-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Sistem Hidroponik">Hydroponic System</b><small data-ms="Ladang dalaman">Indoor farm</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-garden.html" data-sys="garden"><img src="assets/xs-garden-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Laman Kebun Agro IoT">Agro-IoT Garden Site</b><small data-ms="Kebun menegak solar">Solar vertical garden</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-aquaculture.html" data-sys="aquaculture"><img src="assets/xs-aquaculture-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Akuakultur &amp; Ladang Ikan">Aquaculture &amp; Fish Farm</b><small data-ms="Kolam dan sangkar">Ponds and cages</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+    <a class="xs-all" href="product-agriculture.html#systems"><span data-ms="Lihat semua sistem">See every system</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     10 / ENQUIRE
+     No form backend exists: the answers become a WhatsApp message the visitor
+     checks and sends. Nothing is submitted from this page.
+     ========================================================================== -->
+<section class="pl-sec pl-enq" id="enquire" aria-labelledby="enq-title">
+  <div class="pl-wrap">
+    <div class="pl-enq-card rise">
+      <div>
+        <p class="pl-k" data-ms="Pertanyaan">Enquire</p>
+        <h2 class="pl-h2" id="enq-title" data-ms="Ayam anda. Cara yang lebih jelas ke hadapan.">Your flock. A clearer way forward.</h2>
+        <p class="pl-lede" data-ms="Beritahu kami tentang reban dan operasi harian anda. Jawapan anda dimasukkan ke dalam mesej WhatsApp yang boleh anda semak sebelum menghantar.">Tell us about your houses and your daily operation. Your answers go into a WhatsApp message you can check before sending.</p>
+        <p class="pl-enq-call"><span data-ms="Lebih suka menelefon?">Prefer to call?</span><a href="tel:+60102110447">+60 10-211 0447</a></p>
+      </div>
+      <form class="pl-form" id="enq-form" action="https://wa.me/60102110447" method="get" target="_blank" novalidate>
+        <div class="pl-field"><label for="enq-loc" data-ms="Lokasi">Location</label>
+          <input id="enq-loc" name="location" type="text" autocomplete="address-level2" placeholder="Town or district, state" data-ms-ph="Bandar atau daerah, negeri"></div>
+        <div class="pl-field"><label for="enq-houses" data-ms="Reban">Houses</label>
+          <input id="enq-houses" name="houses" type="text" autocomplete="off" placeholder="For example two closed houses" data-ms-ph="Contohnya dua reban tertutup"></div>
+        <div class="pl-field"><label for="enq-birds" data-ms="Ayam setiap pusingan">Birds per cycle</label>
+          <input id="enq-birds" name="birds" type="text" autocomplete="off" placeholder="For example 20,000" data-ms-ph="Contohnya 20,000"></div>
+        <div class="pl-field"><label for="enq-kit" data-ms="Peralatan sedia ada">Existing equipment</label>
+          <input id="enq-kit" name="equipment" type="text" autocomplete="off" placeholder="For example fans, cooling pad, feeder line" data-ms-ph="Contohnya kipas, pad penyejuk, talian penyuap"></div>
+        <div class="pl-field"><label for="enq-net" data-ms="Sambungan di tapak">Connectivity at the site</label>
+          <select id="enq-net" name="connectivity">
+            <option value="" data-ms="Pilih satu">Choose one</option>
+            <option value="fibre" data-ms="Internet tetap tersedia">Fixed internet available</option>
+            <option value="mobile" data-ms="Liputan mudah alih sahaja">Mobile coverage only</option>
+            <option value="weak" data-ms="Liputan lemah atau tiada">Weak or no coverage</option>
+            <option value="unsure" data-ms="Belum pasti">Not sure yet</option>
+          </select></div>
+        <div class="pl-field"><label for="enq-focus" data-ms="Keutamaan utama">Main priority</label>
+          <select id="enq-focus" name="focus">
+            <option value="" data-ms="Pilih satu">Choose one</option>
+            <option value="climate" data-ms="Pemantauan iklim reban">House climate monitoring</option>
+            <option value="weight" data-ms="Penimbangan automatik">Automatic weighing</option>
+            <option value="camera" data-ms="Pemantauan kamera AI">AI camera monitoring</option>
+            <option value="all" data-ms="Sistem lengkap">The complete system</option>
+          </select></div>
+        <div class="pl-form-act">
+          <a class="btn btn-1" id="enq-wa" href="https://wa.me/60102110447?text=Hi%20JP%20Global%2C%20I%20would%20like%20to%20plan%20a%20poultry%20monitoring%20system." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-ms="Rancang reban saya di WhatsApp">Plan my house on WhatsApp</span></a>
+          <a class="btn pl-btn-line" id="enq-book" href="https://wa.me/60102110447?text=Hi%20JP%20Global%2C%20I%20would%20like%20to%20book%20a%20site%20visit%20for%20a%20poultry%20monitoring%20system." target="_blank" rel="noopener"><span data-ms="Tempah lawatan tapak">Book a site visit</span></a>
+        </div>
+        <p class="pl-form-note" data-ms="Membuka WhatsApp dengan jawapan anda diisi. Tiada apa dihantar sehingga anda tekan hantar di WhatsApp.">Opens WhatsApp with your answers filled in. Nothing is sent until you press send in WhatsApp.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<a class="pl-float" id="pl-float" href="#enquire" aria-label="Enquire about the poultry monitoring system" data-ms-label="Tanya tentang sistem pemantauan ternakan ayam"><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-ms="Tanya">Enquire</span></a>
+<footer>
+  <div class="frow">
+    <div>
+      <img class="logo" src="assets/jpglobal-logo-v2.webp" alt="JP Global Engineering" width="400" height="193">
+      <p data-ms="JP Global Engineering (M) Sdn Bhd ialah syarikat kejuruteraan dan teknologi Malaysia. JPIoT ialah sistem pertanian pintar kami, dipasang di seluruh negara sejak 2019.">JP Global Engineering (M) Sdn Bhd is a Malaysian engineering and technology company. JPIoT is our smart agriculture system, installed across the country since 2019.</p>
+      <div class="fmeta">
+        <div data-ms="No. Pendaftaran Syarikat 202201008270 (1472949-P)">Company Registration No. 202201008270 (1472949-P)</div>
+        <div>Unit 81, Jalan Bukit Jelutong 1, Taman Bukit Jelutong, 71700 Mantin, Negeri Sembilan, Malaysia</div>
+        <div data-ms="Waktu pejabat: Isnin hingga Jumaat, 8.30 pagi hingga 5.30 petang">Office hours: Monday to Friday, 8.30am to 5.30pm</div>
+      </div>
+    </div>
+    <div>
+      <div class="fnav">
+        <div class="fhd" data-ms="Halaman">Pages</div>
+        <a href="index.html" data-ms="Utama">Home</a>
+        <a href="jpiot.html" data-ms="JPIoT">JPIoT</a>
+        <a href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+        <a href="services.html" data-ms="Perkhidmatan">Services</a>
+        <a href="about.html" data-ms="Tentang">About</a>
+        <a href="contact.html" data-ms="Hubungi">Contact</a>
+        <div class="fhd" data-ms="Hubungi">Get in touch</div>
+        <div class="fphones">
+          <a href="tel:+60102110447">010-211 0447</a><span>/</span><a href="tel:+60123375117">012-337 5117</a>
+        </div>
+        <a href="https://wa.me/60102110447" rel="noopener" data-ms="WhatsApp, dijawab 24/7">WhatsApp, answered 24/7</a>
+        <a href="mailto:jp_globalengineering@yahoo.com">jp_globalengineering@yahoo.com</a>
+        <div class="fhd" data-ms="Ikuti kami">Follow us</div>
+        <div class="fsocial">
+          <a href="https://www.facebook.com/jpglobalengineering/" target="_blank" rel="noopener noreferrer" title="Facebook: JP Global Engineering"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.4 21v-7.6H16l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.8v3h2.6V21z"/></svg><span class="vh" data-ms="JP Global Engineering di Facebook">JP Global Engineering on Facebook</span></a>
+          <a href="https://www.instagram.com/jpglobalengineering/" target="_blank" rel="noopener noreferrer" title="Instagram: @jpglobalengineering"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.7" y="3.7" width="16.6" height="16.6" rx="4.7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor"/></svg><span class="vh" data-ms="JP Global Engineering di Instagram">JP Global Engineering on Instagram</span></a>
+          <a href="https://www.linkedin.com/in/ts-jegan-perumal-39840b3b/" target="_blank" rel="noopener noreferrer" title="LinkedIn: Ts. Jegan Perumal, founder"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.7 9.3H8V20H4.7zM6.35 4a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10 9.3h3.2v1.5c.5-.9 1.6-1.8 3.3-1.8 3.4 0 4 2.2 4 5.1V20h-3.3v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/></svg><span class="vh" data-ms="Pengasas kami, Ts. Jegan Perumal, di LinkedIn">Our founder, Ts. Jegan Perumal, on LinkedIn</span></a>
+          <a href="https://www.tiktok.com/@jeganperumal511" target="_blank" rel="noopener noreferrer" title="TikTok: @jeganperumal511"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 3h-3.2v12.2a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.4a5.95 5.95 0 1 0 5.1 5.9V9.1a7.6 7.6 0 0 0 4.4 1.4V7.3A4.4 4.4 0 0 1 16.6 3z"/></svg><span class="vh" data-ms="Pengasas kami, Ts. Jegan Perumal, di TikTok (@jeganperumal511)">Our founder, Ts. Jegan Perumal, on TikTok (@jeganperumal511)</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <div>&copy; <span id="yr">2026</span> JP Global Engineering (M) Sdn Bhd</div>
+    <div>Powered by MATTIV</div>
+  </div>
+</footer>
+<script src="assets/site.js?v=m4"></script>
+<script src="assets/farm-pulse.js?v=3"></script>
+<script src="assets/pl.js?v=1"></script>
+</body>
+</html>

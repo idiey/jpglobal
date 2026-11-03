@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hydroponic System for Indoor Farms | JP Global Engineering</title>
+<meta name="description" content="A connected view of your growing environment: monitor the air and nutrient solution, manage dosing, and coordinate supported pumps, lighting and ventilation from one hydroponic control system.">
+<meta name="theme-color" content="#071A15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JP Global Engineering">
+<meta property="og:title" content="Hydroponic System for Indoor Farms | JP Global Engineering">
+<meta property="og:description" content="Environment and nutrient-solution monitoring, EC and pH management, and equipment automation, on one 7-inch touchscreen.">
+<!-- og tags carry the live absolute URL, required for link previews -->
+<meta property="og:image" content="https://jpglobal.com.my/assets/og-cover.jpg">
+<meta property="og:url" content="https://jpglobal.com.my/sol-hydroponic.html">
+<link rel="canonical" href="https://jpglobal.com.my/sol-hydroponic.html">
+<link rel="icon" href="assets/icon-32-v2.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/hy-hero-v2.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hy-hero-m-v2.webp" type="image/webp" media="(max-width: 900px)" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<!-- one glyph: the capital J, from a face whose J sits on the baseline (see site.css --display) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..600&amp;text=J&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css?v=m7">
+<link rel="stylesheet" href="assets/farm-pulse.css?v=2">
+<link rel="stylesheet" href="assets/farm-live.css?v=3">
+<link rel="stylesheet" href="assets/farm-weight.css?v=1">
+<link rel="stylesheet" href="assets/systems-nav.css?v=1">
+<link rel="stylesheet" href="assets/hy.css?v=4">
+</head>
+<body class="hy">
+<!-- Icon and symbol sprite for sol-hydroponic.html. Kept out of display:none on purpose:
+     symbols inside a hidden SVG can fail to paint where they are used. -->
+<svg class="hy-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <!-- the plant used in the drawings: a leafy head in its net cup -->
+    <symbol id="hy-plant" viewBox="0 0 26 30">
+      <path d="M13 30V14" fill="none" stroke="#3D6A39" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M13 22C7.5 22 3 19 1.6 14.2 6.8 13.4 11.2 16 13 22Z" fill="#5C9F67"/>
+      <path d="M13 19c5.5 0 10-3 11.4-7.8C19.2 10.4 14.8 13 13 19Z" fill="#6DB072"/>
+      <path d="M13 14C9.4 12.4 7.6 8.6 8.4 4.4c3.7 1.6 5.4 5.2 4.6 9.6Z" fill="#5C9F67"/>
+      <path d="M13 12c3.3-1.6 5-5.2 4.3-9.4C14 4.2 12.3 7.8 13 12Z" fill="#7DBE7F"/>
+    </symbol>
+
+    <!-- line icons, 24px, drawn in currentColor -->
+    <symbol id="i-room" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3.5l9 7"/><path d="M5 10v10.5h14V10"/><path d="M9.2 16.5c1.2-1.1 2.4-1.1 3 0s1.8 1.1 3 0"/><path d="M9.2 13.2c1.2-1.1 2.4-1.1 3 0s1.8 1.1 3 0"/></symbol>
+    <symbol id="i-ecph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.2L5 18.3A1.8 1.8 0 0 0 6.6 21h10.8a1.8 1.8 0 0 0 1.6-2.7L14 9.2V3"/><path d="M7.4 14.5h9.2"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v2.6M12 18.8v2.6M21.4 12h-2.6M5.2 12H2.6M18.6 5.4l-1.9 1.9M7.3 16.7l-1.9 1.9M18.6 18.6l-1.9-1.9M7.3 7.3 5.4 5.4"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13.5" rx="2"/><path d="M6 8h5M6 11h4M6 14h6"/><path d="M14.5 8.5h4M14.5 12h4"/><path d="M9 20.5h6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M21.6 12h-2.2M4.6 12H2.4M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6M18.8 18.8l-1.6-1.6M6.8 6.8 5.2 5.2"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.6V5.2a2 2 0 0 1 4 0v9.4a3.6 3.6 0 1 1-4 0Z"/><path d="M12 9.5v6.8"/></symbol>
+    <symbol id="i-humid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c3.4 4 5.6 6.9 5.6 9.4A5.6 5.6 0 0 1 6.4 12.6c0-2.5 2.2-5.4 5.6-9.4Z"/><path d="M9.6 13.6a2.5 2.5 0 0 0 2.4 2.6"/></symbol>
+    <symbol id="i-co2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17.5h10.2a3.6 3.6 0 0 0 .4-7.2A5.3 5.3 0 0 0 7.5 11 3.3 3.3 0 0 0 7 17.5Z"/><path d="M8.5 21h7"/></symbol>
+    <symbol id="i-vpd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2 20 19H4Z"/><path d="M8.6 14.6h6.8"/></symbol>
+    <symbol id="i-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c3.4 4 5.6 6.9 5.6 9.4A5.6 5.6 0 0 1 6.4 12.6c0-2.5 2.2-5.4 5.6-9.4Z"/><path d="M9 12.8h6M12 9.8v6"/></symbol>
+    <symbol id="i-ec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 2.8 5.4 13.4h5.3l-1.3 7.8 8.2-10.6h-5.3Z"/></symbol>
+    <symbol id="i-dose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6M12 3.5v4"/><rect x="8.5" y="7.5" width="7" height="8" rx="1.5"/><path d="M12 15.5v3"/><path d="M12 21.3c-1-1.2-1.6-2-1.6-2.6a1.6 1.6 0 0 1 3.2 0c0 .6-.6 1.4-1.6 2.6Z"/></symbol>
+    <symbol id="i-pump" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="6.2"/><path d="M10.2 9.4 15 12.5l-4.8 3.1Z"/><path d="M2.5 12.5h3.3M18.2 12.5h3.3"/></symbol>
+    <symbol id="i-led" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><path d="M6.5 13v3M10 13v4.5M14 13v4.5M17.5 13v3"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4c0-3 1-5.2 3-5.2s2.6 3 .6 4.6c-1.3 1-2.6 1.4-3.6.6Z"/><path d="M13.4 12c3 0 5.2 1 5.2 3s-3 2.6-4.6.6c-1-1.3-1.4-2.6-.6-3.6Z"/><path d="M10.6 12c-3 0-5.2-1-5.2-3s3-2.6 4.6-.6c1 1.3 1.4 2.6.6 3.6Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 6.8V12l3.4 2.1"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2v15.6M6.5 19.8h11"/><path d="M4 8.5h16"/><path d="M4 8.5 1.8 14a2.6 2.6 0 0 0 4.4 0Z"/><path d="M20 8.5 17.8 14a2.6 2.6 0 0 0 4.4 0Z"/><circle cx="12" cy="5.4" r="1.4"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 21 8l-9 4.8L3 8Z"/><path d="M3 12.5 12 17.3l9-4.8"/><path d="M3 16.8 12 21.6l9-4.8"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 8h10.8l1.4 12.5H5.2Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.6 13.6c1.6 0 2.4.8 2.4 2.4 1.6 0 2.4-.8 2.4-2.4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2.8 5.4 13.4h5.3l-1.3 7.8 8.2-10.6h-5.3Z"/></symbol>
+    <symbol id="i-remote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="10" height="18" rx="2"/><path d="M8.5 18h3"/><path d="M18 8a4 4 0 0 1 0 5M20.5 5.8a7.2 7.2 0 0 1 0 9.4"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 12a8.4 8.4 0 1 0 2.4-5.9"/><path d="M3.2 4v4.4h4.4"/><path d="M12 8v4.4l3 1.6"/></symbol>
+    <symbol id="i-probe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="3" width="9" height="7" rx="1.6"/><path d="M9.5 10v10.5M12 10v11.5M14.5 10v10.5"/><path d="M2.5 14h4M17.5 14h4" stroke-dasharray="1.6 1.8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L18.6 12Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.2H10.2L5.6 19.8v-4.1H4Z"/><path d="M8 9.8h8M8 12.6h5"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.28-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.18.2-.35.23-.65.08-.3-.15-1.25-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.6.14-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51H7.9c-.2 0-.52.07-.8.37-.27.3-1.03 1.02-1.03 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.09.54 4.14 1.58 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.44c6.55 0 11.89-5.33 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></symbol>
+  </defs>
+</svg>
+<div class="env" aria-hidden="true"></div>
+<a class="skip" href="#main" data-ms="Terus ke kandungan">Skip to content</a>
+<nav class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="JP Global Engineering, home">
+    <img src="assets/jpglobal-logo-v2.webp" alt="JP Global Engineering" width="400" height="193">
+  </a>
+  <div class="pages">
+    <a class="pg" href="index.html" data-ms="Utama">Home</a>
+    <a class="pg" href="jpiot.html" aria-current="page" data-mega="jpiot" aria-expanded="false" aria-controls="mega-jpiot" data-ms="JPIoT">JPIoT<span class="car" aria-hidden="true"></span></a>
+    <a class="pg" href="services.html" data-mega="services" aria-expanded="false" aria-controls="mega-services" data-ms="Perkhidmatan">Services<span class="car" aria-hidden="true"></span></a>
+    <a class="pg" href="about.html" data-ms="Tentang">About</a>
+    <a class="pg" href="contact.html" data-ms="Hubungi">Contact</a>
+  </div>
+  <div class="acts">
+    <button class="langbtn" id="lang" type="button" aria-label="Switch language">
+      <b id="langnow">EN</b><span>/</span><span id="langnext">BM</span>
+    </button>
+    <a class="navcta" href="contact.html" data-ms="Hubungi kami">Talk to us</a>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</nav>
+<div class="mega" id="mega-jpiot">
+  <div class="megawrap">
+    <div class="megacards">
+      <a class="mcard" href="product-agriculture.html">
+        <span class="art"><img src="assets/card-jpiot.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Sistem Pertanian Pintar">Smart Agriculture System</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="product-soil.html">
+        <span class="art"><img src="assets/card-soil.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Penguji Tanah Pintar 7 dalam 1">Smart 7-in-1 Soil Tester</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="product-pest.html">
+        <span class="art"><img src="assets/card-pest.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Pengesanan Perosak AI">AI Pest Detection</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+    </div>
+    <div class="megaside">
+      <div class="hd" data-ms="Sistem itu">The system</div>
+      <a href="product-agriculture.html#how" data-ms="Cara ia berfungsi">How it works</a>
+      <a href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+      <a href="jpiot.html" data-ms="Peta liputan">Coverage maps</a>
+      <a href="contact.html" data-ms="Tempah lawatan tapak">Book a site visit</a>
+    </div>
+  </div>
+</div>
+<div class="mega" id="mega-services">
+  <div class="megawrap">
+    <div class="megacards">
+      <a class="mcard" href="service-solar.html">
+        <span class="art"><img src="assets/sv-tile-solar.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Tenaga Solar dan Boleh Baharu">Solar and Renewable Energy</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-electrical.html">
+        <span class="art"><img src="assets/sv-tile-electrical.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Elektrik dan Kejuruteraan">Electrical and Engineering</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-greenhouse.html">
+        <span class="art"><img src="assets/sv-tile-greenhouse.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Pemasangan Rumah Hijau">Greenhouse Installation</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-training.html">
+        <span class="art"><img src="assets/sv-tile-training.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Latihan dan Ceramah">Training and Talks</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+    </div>
+    <div class="megaside">
+      <div class="hd" data-ms="Juga daripada kami">Also from us</div>
+      <a href="services.html" data-ms="Semua perkhidmatan">All services</a>
+      <a href="about.html#recognition" data-ms="Pengiktirafan dan rakan">Recognition and partners</a>
+      <a href="contact.html" data-ms="Minta sebut harga">Ask for a quotation</a>
+    </div>
+  </div>
+</div>
+<div class="megaveil" id="megaveil"></div>
+<div class="sheet" id="sheet">
+  <div class="grp"><a class="top" href="index.html"><span>01</span><em style="font-style:normal" data-ms="Utama">Home</em></a>
+  </div>
+  <div class="grp"><a class="top" href="jpiot.html"><span>02</span><em style="font-style:normal" data-ms="JPIoT">JPIoT</em></a>
+    <div class="subs">
+      <a href="product-agriculture.html" data-ms="Sistem Pertanian Pintar">Smart Agriculture System</a>
+      <a href="product-soil.html" data-ms="Penguji Tanah Pintar 7 dalam 1">Smart 7-in-1 Soil Tester</a>
+      <a href="product-pest.html" data-ms="Pengesanan Perosak AI">AI Pest Detection</a>
+      <a class="deep" href="product-agriculture.html#how" data-ms="Cara ia berfungsi">How it works</a>
+      <a class="deep" href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+      <a class="deep" href="jpiot.html" data-ms="Peta liputan">Coverage maps</a>
+      <a class="deep" href="contact.html" data-ms="Tempah lawatan tapak">Book a site visit</a>
+    </div>
+  </div>
+  <div class="grp"><a class="top" href="services.html"><span>03</span><em style="font-style:normal" data-ms="Perkhidmatan">Services</em></a>
+    <div class="subs">
+      <a href="service-solar.html" data-ms="Tenaga Solar dan Boleh Baharu">Solar and Renewable Energy</a>
+      <a href="service-electrical.html" data-ms="Elektrik dan Kejuruteraan">Electrical and Engineering</a>
+      <a href="service-greenhouse.html" data-ms="Pemasangan Rumah Hijau">Greenhouse Installation</a>
+      <a href="service-training.html" data-ms="Latihan dan Ceramah">Training and Talks</a>
+      <a class="deep" href="services.html" data-ms="Semua perkhidmatan">All services</a>
+      <a class="deep" href="about.html#recognition" data-ms="Pengiktirafan dan rakan">Recognition and partners</a>
+      <a class="deep" href="contact.html" data-ms="Minta sebut harga">Ask for a quotation</a>
+
+
+
+
+
+    </div>
+  </div>
+  <div class="grp"><a class="top" href="about.html"><span>04</span><em style="font-style:normal" data-ms="Tentang">About</em></a>
+  </div>
+  <div class="grp"><a class="top" href="contact.html"><span>05</span><em style="font-style:normal" data-ms="Hubungi">Contact</em></a>
+  </div>
+</div>
+<main id="main" tabindex="-1">
+
+<!-- ==========================================================================
+     01 / HERO
+     Two photographs from the supplied project document: the crop in its growing
+     channels, and the controller on the wall. Both are protected growing structures
+     lit by daylight, and the captions say so. Optional generated replacements are
+     described in hydroponic-page/README.md; an optional clip can be added by setting
+     data-video on the figure (hy.js adds it with a pause button).
+     ========================================================================== -->
+<section class="hy-hero" id="hero" aria-labelledby="hy-title">
+  <div class="hy-hero-copy">
+    <p class="hy-eyebrow" data-ms="JPiOT / Sistem Hidroponik">JPiOT / Hydroponic System</p>
+    <h1 class="hy-h1" id="hy-title" data-ms="Pandangan bersambung&lt;span&gt;terhadap persekitaran penanaman anda.&lt;/span&gt;">A connected view<span>of your growing environment.</span></h1>
+    <p class="hy-hero-lede" data-ms="Pantau udara dan larutan nutrien, urus pendosan, dan selaraskan pam, lampu serta pengudaraan yang disokong daripada satu sistem kawalan hidroponik.">Monitor the air and nutrient solution, manage dosing, and coordinate supported pumps, lighting and ventilation from one hydroponic control system.</p>
+    <div class="hy-cta">
+      <a class="btn btn-1" href="#enquire" data-ms="Bincang ladang dalaman saya">Discuss my indoor farm</a>
+      <a class="btn hy-btn-ghost" href="#automation" data-ms="Lihat cara ia berfungsi">See how it works</a>
+    </div>
+  </div>
+  <figure class="hy-hero-media" data-video="" data-video-sm="">
+    <picture>
+      <source media="(max-width: 900px)" srcset="assets/hy-hero-m-v2.webp" type="image/webp">
+      <img src="assets/hy-hero-v2.webp" width="1600" height="1000" fetchpriority="high" decoding="async"
+           alt="An indoor growing room: tiers of lettuce under LED bars along both walls, with a JPiOT controller on the end wall above two nutrient tanks and their dosing pumps"
+           data-ms-alt="Bilik penanaman dalaman: tingkat salad di bawah lampu LED pada kedua-dua dinding, dengan pengawal JPiOT pada dinding hujung di atas dua tangki nutrien dan pam dosnya">
+    </picture>
+    <figcaption><span class="hy-tag" data-ms="Foto projek">Project photograph</span><span data-ms="Bilik penanaman dalaman di sebuah pemasangan: pengawal di antara dua tangki nutrien, dengan pam dos di kedua-dua belah.">An indoor growing room at an installation: the controller between two nutrient tanks, with a dosing pump on each side.</span></figcaption>
+  </figure>
+</section>
+
+<div class="hy-strip">
+  <ul aria-label="At a glance" data-ms-label="Sepintas lalu">
+    <li><svg aria-hidden="true"><use href="#i-room"/></svg><span data-ms="Pemantauan persekitaran">Environment monitoring</span></li>
+    <li><svg aria-hidden="true"><use href="#i-ecph"/></svg><span data-ms="Pengurusan EC &amp; pH">EC &amp; pH management</span></li>
+    <li><svg aria-hidden="true"><use href="#i-auto"/></svg><span data-ms="Automasi peralatan">Equipment automation</span></li>
+    <li><svg aria-hidden="true"><use href="#i-screen"/></svg><span data-ms="Skrin sentuh 7 inci">7-inch touchscreen</span></li>
+  </ul>
+</div>
+
+</nav>
+
+<!-- ==========================================================================
+     02 / OVERVIEW
+     ========================================================================== -->
+<section class="hy-sec hy-ov" id="overview" aria-labelledby="ov-title">
+  <div class="hy-wrap">
+    <header class="hy-head split rise">
+      <div>
+        <p class="hy-k" data-ms="Gambaran">Overview</p>
+        <h2 class="hy-h2" id="ov-title" data-ms="Satu sistem, tiga tugas.">One system, three jobs.</h2>
+      </div>
+      <p class="hy-lede" data-ms="Dalam ladang dalaman, setiap keadaan yang ditemui tanaman ditetapkan oleh seseorang. Sistem ini membaca keadaan tersebut, boleh bertindak ke atasnya dalam had yang dikonfigurasi, dan menunjukkan kepada anda apa yang berlaku.">In an indoor farm, every condition the crop meets is one somebody set. This system reads those conditions, can act on them within the limits it is configured with, and shows you what is happening.</p>
+    </header>
+    <div class="hy-ov-grid">
+      <ol class="hy-jobs stag">
+        <li>
+          <span class="hy-job-ic"><svg aria-hidden="true"><use href="#i-room"/></svg></span>
+          <p class="hy-job-n">01</p>
+          <h3 data-ms="Pantau">Monitor</h3>
+          <p data-ms="Cahaya, suhu udara, kelembapan dan CO&#8322; di kawasan penanaman; pH, EC dan suhu larutan di dalam takungan.">Light, air temperature, humidity and CO&#8322; in the growing area; pH, EC and temperature in the nutrient solution.</p>
+        </li>
+        <li>
+          <span class="hy-job-ic"><svg aria-hidden="true"><use href="#i-auto"/></svg></span>
+          <p class="hy-job-n">02</p>
+          <h3 data-ms="Automasi">Automate</h3>
+          <p data-ms="Dalam logik yang dikonfigurasi, ia boleh menjalankan pam dos, pam edaran, lampu tumbesaran dan kipas yang disambungkan kepadanya.">Within the configured logic, it can run the dosing pumps, the circulation pump, the grow lights and the fan connected to it.</p>
+        </li>
+        <li>
+          <span class="hy-job-ic"><svg aria-hidden="true"><use href="#i-screen"/></svg></span>
+          <p class="hy-job-n">03</p>
+          <h3 data-ms="Semak">Review</h3>
+          <p data-ms="Skrin sentuh 7 inci pada pengawal, serta pemantauan jarak jauh dan Telegram jika dikonfigurasi.">A 7-inch touchscreen on the controller, plus remote monitoring and Telegram where configured.</p>
+        </li>
+      </ol>
+      <figure class="hy-ov-ph rise">
+        <img src="assets/hy-rack-v1.webp" width="1000" height="1000" loading="lazy" decoding="async"
+             alt="Three tiers of lettuce growing in white channels under LED bars, with black feed pipes running along the rack"
+             data-ms-alt="Tiga tingkat salad tumbuh dalam saluran putih di bawah lampu LED, dengan paip suapan hitam di sepanjang rak">
+        <figcaption data-ms="Rak penanaman di sebuah pemasangan dalaman.">A growing rack at an indoor installation.</figcaption>
+      </figure>
+    </div>
+    <p class="hy-ov-end rise"><span data-ms="Apa yang boleh dikendalikan dan apa yang dibekalkan ialah dua senarai berbeza; senarai kedua ialah sebut harga anda.">What it can operate and what is supplied are two different lists; the second one is your quotation.</span></p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     03 / MONITORING: the room and the solution
+     ========================================================================== -->
+<section class="hy-sec hy-mon" id="monitoring" aria-labelledby="mon-title">
+  <div class="hy-wrap">
+    <header class="hy-head split rise">
+      <div>
+        <p class="hy-k" data-ms="Pemantauan">Monitoring</p>
+        <h2 class="hy-h2" id="mon-title" data-ms="Fahami bilik. Fahami bajanya.">Understand the room. Understand the feed.</h2>
+      </div>
+      <p class="hy-lede" data-ms="Dua kumpulan bacaan, diambil di dua tempat berbeza dalam sistem penanaman yang sama.">Two groups of readings, taken in two different places in the same growing system.</p>
+    </header>
+    <div class="hy-mon-grid">
+      <article class="hy-panel rise" aria-labelledby="mon-env">
+        <div class="hy-panel-art"><svg class="fl hy-scene" viewBox="0 0 390 236" role="img" aria-labelledby="hy-sr-t" focusable="false"><title id="hy-sr-t" data-ms="Lukisan kawasan penanaman: lampu tumbesaran di atas saluran penanaman, kipas, dan unit sensor persekitaran yang tergantung di dalam bilik.">A drawing of the growing area: grow lights above the growing channels, a fan, and the environment sensor unit hanging in the room.</title><g class="ld"><rect class="ld-b" x="60" y="40" width="270" height="13" rx="5"/><rect class="ld-g" x="65" y="44" width="260" height="5" rx="2.5"/><path class="ld-r" d="M78 54 v16" /><path class="ld-r" d="M111.429 54 v16" /><path class="ld-r" d="M144.857 54 v16" /><path class="ld-r" d="M178.286 54 v16" /><path class="ld-r" d="M211.714 54 v16" /><path class="ld-r" d="M245.143 54 v16" /><path class="ld-r" d="M278.571 54 v16" /><path class="ld-r" d="M312 54 v16" /></g><g><text class="lb sm" x="195" y="30" data-ms="Lampu tumbesaran">Grow lights</text></g><g class="gu"><rect class="gu-b" x="60" y="120" width="270" height="17" rx="5"/><rect class="gu-l" x="63" y="127" width="264" height="7" rx="3.5"/><rect class="gu-c" x="66" y="115" width="14" height="8" rx="2"/><use href="#hy-plant" x="61.3" y="88" width="23.4" height="27"/><rect class="gu-c" x="147.333" y="115" width="14" height="8" rx="2"/><use href="#hy-plant" x="142.633" y="88" width="23.4" height="27"/><rect class="gu-c" x="228.667" y="115" width="14" height="8" rx="2"/><use href="#hy-plant" x="223.967" y="88" width="23.4" height="27"/><rect class="gu-c" x="310" y="115" width="14" height="8" rx="2"/><use href="#hy-plant" x="305.3" y="88" width="23.4" height="27"/></g><g class="gu"><rect class="gu-b" x="60" y="162" width="270" height="17" rx="5"/><rect class="gu-l" x="63" y="169" width="264" height="7" rx="3.5"/><rect class="gu-c" x="66" y="157" width="14" height="8" rx="2"/><use href="#hy-plant" x="61.3" y="130" width="23.4" height="27"/><rect class="gu-c" x="147.333" y="157" width="14" height="8" rx="2"/><use href="#hy-plant" x="142.633" y="130" width="23.4" height="27"/><rect class="gu-c" x="228.667" y="157" width="14" height="8" rx="2"/><use href="#hy-plant" x="223.967" y="130" width="23.4" height="27"/><rect class="gu-c" x="310" y="157" width="14" height="8" rx="2"/><use href="#hy-plant" x="305.3" y="130" width="23.4" height="27"/></g><g class="fn"><circle class="fn-b" cx="352" cy="110" r="18"/><path class="fn-bl" d="M352 110 q 9.9 -3.6 14.76 -9 q -5.4 7.56 -14.76 9 Z" transform="rotate(0 352 110)"/><path class="fn-bl" d="M352 110 q 9.9 -3.6 14.76 -9 q -5.4 7.56 -14.76 9 Z" transform="rotate(120 352 110)"/><path class="fn-bl" d="M352 110 q 9.9 -3.6 14.76 -9 q -5.4 7.56 -14.76 9 Z" transform="rotate(240 352 110)"/><circle class="fn-h" cx="352" cy="110" r="2.88"/></g><g class="sn"><path class="sn-r" d="M250 54 V74"/><rect class="sn-u" x="228" y="74" width="44" height="28" rx="6"/><path class="sn-v" d="M234 82 H266 M234 88 H266 M234 94 H266"/></g><g><path class="air" d="M30 96 q 22 -12 44 0 t 44 0"/><path class="air" d="M30 210 q 22 -12 44 0 t 44 0"/></g><g><text class="lb sm" x="195" y="218" data-ms="Saluran penanaman">Growing channels</text></g></svg></div>
+        <div class="hy-panel-tx">
+          <h3 id="mon-env"><span class="hy-panel-n">01</span><span data-ms="Persekitaran: udara di sekeliling tanaman">Environment: the air around the crop</span></h3>
+          <dl class="hy-read">
+            <div><dt><svg aria-hidden="true"><use href="#i-sun"/></svg><span data-ms="Keamatan cahaya">Light intensity</span><em>lux</em></dt>
+              <dd data-ms="Sejauh mana terangnya kawasan penanaman, dibaca dalam lux dalam bahan produk. Lux menerangkan cahaya seperti yang dilihat mata manusia; ia bukan PPFD, ukuran cahaya untuk fotosintesis, dan penukaran antara keduanya memerlukan maklumat tentang sumber cahaya.">How bright the growing area is, read in lux in the product materials. Lux describes light as the human eye sees it; it is not PPFD, the light measure used for photosynthesis, and converting between them needs information about the light source.</dd></div>
+            <div><dt><svg aria-hidden="true"><use href="#i-thermo"/></svg><span data-ms="Suhu udara">Air temperature</span><em>&deg;C</em></dt>
+              <dd data-ms="Suhu udara di sekeliling tanaman, supaya anda dapat melihat sepanas mana bilik sepanjang hari.">The air around the crop, so you can see how warm the room runs through the day.</dd></div>
+            <div><dt><svg aria-hidden="true"><use href="#i-humid"/></svg><span data-ms="Kelembapan">Humidity</span><em>%</em></dt>
+              <dd data-ms="Berapa banyak lembapan yang dibawa udara, dibaca sebagai kelembapan relatif.">How much moisture the air holds, read as relative humidity.</dd></div>
+            <div><dt><svg aria-hidden="true"><use href="#i-co2"/></svg><span data-ms="Karbon dioksida">Carbon dioxide</span><em>ppm</em></dt>
+              <dd data-ms="Paras CO&#8322; di dalam udara kawasan penanaman. Bacaan menunjukkan parasnya; ia tidak bermakna suntikan CO&#8322; dipasang.">The CO&#8322; level in the air of the growing area. The reading shows the level; it does not mean CO&#8322; injection is installed.</dd></div>
+            <div><dt><svg aria-hidden="true"><use href="#i-vpd"/></svg><span data-ms="VPD">VPD</span><em data-ms="terbitan">derived</em></dt>
+              <dd data-ms="Defisit tekanan wap, dikira daripada suhu udara dan kelembapan, bukan diukur oleh sensor tersendiri. Ia meringkaskan sejauh mana udara terasa &ldquo;mengeringkan&rdquo; bagi tanaman.">Vapour pressure deficit, worked out from air temperature and humidity rather than measured by a sensor of its own. It summarises how &ldquo;drying&rdquo; the air feels to the plant.</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="hy-panel rise" aria-labelledby="mon-sol">
+        <div class="hy-panel-art"><svg class="fl hy-scene" viewBox="0 0 390 216" role="img" aria-labelledby="hy-ss-t" focusable="false"><title id="hy-ss-t" data-ms="Lukisan takungan nutrien dengan penderia pH, EC dan suhu di dalamnya, pam edaran ke saluran penanaman, dan aliran kembali ke takungan.">A drawing of the nutrient reservoir with pH, EC and temperature probes in it, the circulation pump feeding the growing channels, and the return flow back to the reservoir.</title><g class="tk"><clipPath id="hyclip3"><rect x="112.5" y="62.5" width="165" height="115" rx="8"/></clipPath><rect class="tk-b" x="110" y="60" width="170" height="120" rx="10"/><rect class="lq-s" x="110" y="92" width="170" height="88" clip-path="url(#hyclip3)"/><path class="tk-sf" d="M113 92 H277"/><path class="tk-r" d="M121 68 H269"/><path class="tk-lg" d="M125 180 v8 M265 180 v8"/></g><g><text class="lb sm" x="195" y="202" data-ms="Takungan nutrien">Nutrient reservoir</text></g><g class="sn"><path class="sn-r" d="M145 46 L145 130"/><rect class="sn-tp" x="142.25" y="120" width="5.5" height="12" rx="2"/><rect class="sn-t" x="125" y="24" width="40" height="21" rx="10.5"/><text class="sn-l" x="145" y="39.1">pH</text></g><g class="sn"><path class="sn-r" d="M195 46 L195 130"/><rect class="sn-tp" x="192.25" y="120" width="5.5" height="12" rx="2"/><rect class="sn-t" x="175" y="24" width="40" height="21" rx="10.5"/><text class="sn-l" x="195" y="39.1">EC</text></g><g class="sn"><path class="sn-r" d="M245 46 L245 130"/><rect class="sn-tp" x="242.25" y="120" width="5.5" height="12" rx="2"/><rect class="sn-t" x="225" y="24" width="40" height="21" rx="10.5"/><text class="sn-l" x="245" y="39.1">°C</text></g><g class="pp thin"><path class="pp-o" d="M280 150 L330 150 L330 40"/><path class="pp-i" d="M280 150 L330 150 L330 40" style="--c:#2C7A5A"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(330 96) rotate(-90)" style="--c:#2C7A5A"/><circle class="pu-b" cx="305" cy="150" r="16"/><path class="pu-a" d="M299.5 142 L313.5 150 L299.5 158 Z" transform="rotate(0 305 150)"/></g><g><text class="lb sm te" x="376" y="92"><tspan x="376" data-ms="Ke">To the</tspan><tspan x="376" dy="15" data-ms="saluran">channels</tspan></text></g><g class="pp thin"><path class="pp-o" d="M60 40 L60 150 L110 150"/><path class="pp-i" d="M60 40 L60 150 L110 150" style="--c:#2C7A5A"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(60 104) rotate(90)" style="--c:#2C7A5A"/></g><g><text class="lb sm ts" x="14" y="92"><tspan x="14" data-ms="Kembali">Return</tspan><tspan x="14" dy="15" data-ms="mengalir">flow</tspan></text></g></svg></div>
+        <div class="hy-panel-tx">
+          <h3 id="mon-sol"><span class="hy-panel-n">02</span><span data-ms="Larutan nutrien: baja yang sampai ke akar">Nutrient solution: the feed that reaches the roots</span></h3>
+          <dl class="hy-read">
+            <div><dt><svg aria-hidden="true"><use href="#i-ph"/></svg><span data-ms="pH">pH</span><em data-ms="keasidan">acidity</em></dt>
+              <dd data-ms="Tahap keasidan atau kealkalian larutan, yang mempengaruhi sejauh mana nutrien tersedia kepada akar.">How acidic or alkaline the solution is, which affects how available the nutrients are to the roots.</dd></div>
+            <div><dt><svg aria-hidden="true"><use href="#i-ec"/></svg><span data-ms="EC">EC</span><em>&micro;S/cm</em></dt>
+              <dd data-ms="Kekonduksian elektrik: nilainya naik dengan jumlah garam terlarut di dalam larutan, jadi ia menunjukkan kekuatan keseluruhan. Ia tidak mengukur setiap nutrien secara berasingan.">Electrical conductivity: it rises with the dissolved salts in the solution, so it indicates overall strength. It does not measure each nutrient separately.</dd></div>
+            <div><dt><svg aria-hidden="true"><use href="#i-thermo"/></svg><span data-ms="Suhu larutan">Solution temperature</span><em>&deg;C</em></dt>
+              <dd data-ms="Sepanas mana larutan di dalam takungan. Memantaunya tidak bermakna penyejuk atau pemanas disertakan dalam sistem.">How warm the solution in the reservoir is. Monitoring it does not imply a chiller or heater is part of the system.</dd></div>
+          </dl>
+          <p class="hy-panel-note" data-ms="Bacaan contoh pada halaman ini ialah contoh sahaja. Nilai yang betul untuk ladang anda bergantung pada tanaman, peringkatnya dan kaedah penanaman anda.">Any example readings on this page are examples only. The right values for your farm depend on the crop, its stage and your growing method.</p>
+        </div>
+      </article>
+    </div>
+    <p class="hy-mon-foot rise"><b data-ms="Mengukur bukan mengawal.">Measuring is not controlling.</b> <span data-ms="Bacaan memberitahu anda keadaan semasa. Apa yang sistem lakukan mengenainya bergantung pada peralatan yang disambungkan dan logik yang dikonfigurasi untuk pemasangan anda.">A reading tells you the condition. What the system does about it depends on the equipment connected and the logic configured for your installation.</span></p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     04 / AUTOMATION: the system flow
+     Illustrative recirculating arrangement. Not a control interface: the Play button
+     steps through the explanation and nothing else.
+     ========================================================================== -->
+<section class="hy-sec hy-flow-sec" id="automation" data-cine data-cine-flat aria-labelledby="auto-title">
+  <div class="hy-wrap">
+    <header class="hy-head split rise">
+      <div>
+        <p class="hy-k" data-ms="Automasi">Automation</p>
+        <h2 class="hy-h2" id="auto-title" data-ms="Dari satu bacaan kepada satu tindakan terkawal.">From a reading to a controlled response.</h2>
+      </div>
+      <p class="hy-lede" data-ms="Pilih satu langkah. Skema menyerlahkan bahagian yang terlibat dan menerangkan apa yang berlaku di situ.">Choose a step. The schematic highlights the parts involved and says what happens there.</p>
+    </header>
+    <div class="hy-flow-body rise">
+      <div class="hy-flow-bar">
+        <p class="hy-flow-label" data-ms="Aliran sistem ilustrasi &middot; susunan kitar semula">Illustrative system flow &middot; recirculating arrangement</p>
+        <button type="button" class="hy-play" id="flow-play" aria-pressed="false"><svg class="i-pl" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pa" aria-hidden="true"><use href="#i-pause"/></svg><span class="hy-play-on" data-ms="Mainkan urutan">Play the sequence</span><span class="hy-play-off" data-ms="Jeda urutan">Pause the sequence</span></button>
+      </div>
+      <div class="hy-panel-flow" id="flow-panel">
+        <div class="hy-steps-box">
+          <ol class="hy-steps" aria-label="Steps" data-ms-label="Langkah">
+            <li><button type="button" data-step="read"><b>1</b><span data-ms="Sensor membaca">Sensors read</span></button></li>
+            <li><button type="button" data-step="receive"><b>2</b><span data-ms="Pengawal menerima">Controller receives</span></button></li>
+            <li><button type="button" data-step="check"><b>3</b><span data-ms="Logik menyemak">Logic checks</span></button></li>
+            <li><button type="button" data-step="respond"><b>4</b><span data-ms="Peralatan bertindak">Equipment responds</span></button></li>
+            <li><button type="button" data-step="again"><b>5</b><span data-ms="Dipantau semula">Monitored again</span></button></li>
+          </ol>
+          <div class="hy-say" aria-live="polite">
+            <p data-step="read"><b><span>1</span> <span data-ms="Sensor membaca">Sensors read</span></b><span data-ms="Sensor persekitaran di kawasan penanaman membaca cahaya, suhu udara, kelembapan dan CO&#8322;, manakala penderia di dalam takungan membaca pH, EC dan suhu larutan.">Environment sensors in the growing area read light, air temperature, humidity and CO&#8322;, while probes in the reservoir read the solution&rsquo;s pH, EC and temperature.</span></p>
+            <p data-step="receive"><b><span>2</span> <span data-ms="Pengawal menerima">Controller receives</span></b><span data-ms="Bacaan tersebut sampai kepada pengawal JPiOT, yang memaparkannya pada skrin sentuh dan, jika dikonfigurasi, menghantarnya untuk pemantauan jarak jauh.">Those readings arrive at the JPiOT controller, which shows them on the touchscreen and, where configured, passes them on for remote monitoring.</span></p>
+            <p data-step="check"><b><span>3</span> <span data-ms="Logik menyemak">Logic checks</span></b><span data-ms="Pengawal membandingkan bacaan dengan sasaran dan peraturan yang dikonfigurasi untuk tanaman dan pemasangan anda. Tiada tetapan universal: nilai tersebut ditetapkan semasa sistem disediakan.">The controller compares the readings with the targets and rules configured for your crop and installation. There is no universal setting: those values are set when the system is set up.</span></p>
+            <p data-step="respond"><b><span>4</span> <span data-ms="Peralatan bertindak">Equipment responds</span></b><span data-ms="Dalam logik tersebut, pengawal boleh menjalankan pam dos baja A dan B, pendosan pH naik atau pH turun mengikut keperluan bacaan, pam edaran, lampu tumbesaran dan kipas &mdash; setakat peralatan yang disambungkan pada pemasangan anda.">Within that logic, the controller can run the fertiliser A and B dosing pumps, pH-up or pH-down dosing as the reading calls for, the circulation pump, the grow lights and the fan &mdash; as far as the equipment connected at your installation allows.</span></p>
+            <p data-step="again"><b><span>5</span> <span data-ms="Dipantau semula">Monitored again</span></b><span data-ms="Larutan kembali ke takungan dan sensor membaca keadaan yang baharu, jadi gelung yang sama berulang.">The solution returns to the reservoir and the sensors read the new conditions, so the same loop runs again.</span></p>
+          </div>
+        </div>
+        <figure class="hy-flow">
+          <div class="hy-flow-art">
+<svg class="fl fl-h" viewBox="0 0 1000 610" role="img" aria-labelledby="hy-fh-t hy-fh-d" focusable="false"><title id="hy-fh-t" data-ms="Aliran sistem hidroponik: skema ilustrasi">Hydroponic system flow: illustrative schematic</title><desc id="hy-fh-d" data-ms="Susunan kitar semula sebagai ilustrasi. Sensor persekitaran membaca cahaya, suhu udara, kelembapan dan karbon dioksida di kawasan penanaman, dan penderia di dalam takungan nutrien membaca pH, EC dan suhu larutan. Bacaan dihantar kepada pengawal JPiOT, yang mengikut logik yang dikonfigurasi boleh mengendalikan pam dos baja A dan B, pam dos pH naik dan pH turun, pam edaran, lampu tumbesaran dan kipas pengudaraan. Larutan dipam dari takungan melalui saluran penanaman dan kembali ke takungan, dan sensor membaca keadaan yang baharu.">An illustrative recirculating arrangement. Environment sensors read light, air temperature, humidity and carbon dioxide in the growing area, and probes in the nutrient reservoir read pH, EC and solution temperature. The readings go to the JPiOT controller, which, following its configured logic, can operate the fertiliser A and B dosing pumps, the pH-up and pH-down dosing pumps, the circulation pump, the grow lights and the ventilation fan. Solution is pumped from the reservoir through the growing channels and returns to the reservoir, and the sensors read the new conditions.</desc><g class="co" data-s="receive check respond"><rect class="co-b" x="40" y="28" width="190" height="86" rx="11"/><text class="co-t ts" x="53" y="49" data-ms="Pengawal JPiOT">JPiOT controller</text><rect class="co-s" x="52" y="58" width="166" height="44" rx="4"/><text class="co-l ts" x="59" y="71.2">EC</text><rect class="co-tr" x="76" y="65.8" width="133" height="4.5" rx="2.2"/><rect class="co-bd" x="131.86" y="65.8" width="37.24" height="4.5" rx="2.2"/><circle class="co-m" cx="150.48" cy="68" r="3"/><text class="co-l ts" x="59" y="85.2">pH</text><rect class="co-tr" x="76" y="79.8" width="133" height="4.5" rx="2.2"/><rect class="co-bd" x="131.86" y="79.8" width="37.24" height="4.5" rx="2.2"/><circle class="co-m" cx="145.16" cy="82" r="3"/></g><g class="ld" data-s="respond"><rect class="ld-b" x="650" y="130" width="300" height="13" rx="5"/><rect class="ld-g" x="655" y="134" width="290" height="5" rx="2.5"/><path class="ld-r" d="M668 144 v16" /><path class="ld-r" d="M705.714 144 v16" /><path class="ld-r" d="M743.429 144 v16" /><path class="ld-r" d="M781.143 144 v16" /><path class="ld-r" d="M818.857 144 v16" /><path class="ld-r" d="M856.571 144 v16" /><path class="ld-r" d="M894.286 144 v16" /><path class="ld-r" d="M932 144 v16" /></g><g data-s="respond"><text class="lb sm" x="800" y="118" data-ms="Lampu tumbesaran LED">LED grow lights</text></g><g class="gu" data-s="respond again"><rect class="gu-b" x="640" y="250" width="310" height="17" rx="5"/><rect class="gu-l" x="643" y="257" width="304" height="7" rx="3.5"/><path class="pp-f gu-f" d="M646 260.5 H944" data-f="respond"/><rect class="gu-c" x="646" y="245" width="14" height="8" rx="2"/><use href="#hy-plant" x="641.3" y="218" width="23.4" height="27"/><rect class="gu-c" x="702.8" y="245" width="14" height="8" rx="2"/><use href="#hy-plant" x="698.1" y="218" width="23.4" height="27"/><rect class="gu-c" x="759.6" y="245" width="14" height="8" rx="2"/><use href="#hy-plant" x="754.9" y="218" width="23.4" height="27"/><rect class="gu-c" x="816.4" y="245" width="14" height="8" rx="2"/><use href="#hy-plant" x="811.7" y="218" width="23.4" height="27"/><rect class="gu-c" x="873.2" y="245" width="14" height="8" rx="2"/><use href="#hy-plant" x="868.5" y="218" width="23.4" height="27"/><rect class="gu-c" x="930" y="245" width="14" height="8" rx="2"/><use href="#hy-plant" x="925.3" y="218" width="23.4" height="27"/></g><g class="gu" data-s="respond again"><rect class="gu-b" x="640" y="300" width="310" height="17" rx="5"/><rect class="gu-l" x="643" y="307" width="304" height="7" rx="3.5"/><path class="pp-f gu-f" d="M646 310.5 H944" data-f="respond"/><rect class="gu-c" x="646" y="295" width="14" height="8" rx="2"/><use href="#hy-plant" x="641.3" y="268" width="23.4" height="27"/><rect class="gu-c" x="702.8" y="295" width="14" height="8" rx="2"/><use href="#hy-plant" x="698.1" y="268" width="23.4" height="27"/><rect class="gu-c" x="759.6" y="295" width="14" height="8" rx="2"/><use href="#hy-plant" x="754.9" y="268" width="23.4" height="27"/><rect class="gu-c" x="816.4" y="295" width="14" height="8" rx="2"/><use href="#hy-plant" x="811.7" y="268" width="23.4" height="27"/><rect class="gu-c" x="873.2" y="295" width="14" height="8" rx="2"/><use href="#hy-plant" x="868.5" y="268" width="23.4" height="27"/><rect class="gu-c" x="930" y="295" width="14" height="8" rx="2"/><use href="#hy-plant" x="925.3" y="268" width="23.4" height="27"/></g><g class="gu" data-s="respond again"><rect class="gu-b" x="640" y="350" width="310" height="17" rx="5"/><rect class="gu-l" x="643" y="357" width="304" height="7" rx="3.5"/><path class="pp-f gu-f" d="M646 360.5 H944" data-f="respond"/><rect class="gu-c" x="646" y="345" width="14" height="8" rx="2"/><use href="#hy-plant" x="641.3" y="318" width="23.4" height="27"/><rect class="gu-c" x="702.8" y="345" width="14" height="8" rx="2"/><use href="#hy-plant" x="698.1" y="318" width="23.4" height="27"/><rect class="gu-c" x="759.6" y="345" width="14" height="8" rx="2"/><use href="#hy-plant" x="754.9" y="318" width="23.4" height="27"/><rect class="gu-c" x="816.4" y="345" width="14" height="8" rx="2"/><use href="#hy-plant" x="811.7" y="318" width="23.4" height="27"/><rect class="gu-c" x="873.2" y="345" width="14" height="8" rx="2"/><use href="#hy-plant" x="868.5" y="318" width="23.4" height="27"/><rect class="gu-c" x="930" y="345" width="14" height="8" rx="2"/><use href="#hy-plant" x="925.3" y="318" width="23.4" height="27"/></g><g data-s="respond again"><text class="lb sm" x="795" y="404" data-ms="Saluran penanaman">Growing channels</text></g><g class="fn" data-s="respond"><circle class="fn-b" cx="938" cy="225" r="24"/><path class="fn-bl" d="M938 225 q 13.2 -4.8 19.68 -12 q -7.2 10.08 -19.68 12 Z" transform="rotate(0 938 225)"/><path class="fn-bl" d="M938 225 q 13.2 -4.8 19.68 -12 q -7.2 10.08 -19.68 12 Z" transform="rotate(120 938 225)"/><path class="fn-bl" d="M938 225 q 13.2 -4.8 19.68 -12 q -7.2 10.08 -19.68 12 Z" transform="rotate(240 938 225)"/><circle class="fn-h" cx="938" cy="225" r="3.84"/></g><g data-s="respond"><text class="lb sm" x="938" y="266"><tspan x="938" data-ms="Kipas /">Fan /</tspan><tspan x="938" dy="15" data-ms="pengudaraan">ventilation</tspan></text></g><g class="sn" data-s="read again"><path class="sn-r" d="M795 143 V174"/><rect class="sn-u" x="770" y="174" width="50" height="34" rx="6"/><path class="sn-v" d="M776 184 H814 M776 191 H814 M776 198 H814"/><path class="sn-r" d="M770 191 H735"/></g><g class="sn" data-s="read again"><rect class="sn-t" x="569" y="162" width="62" height="21" rx="10.5"/><text class="sn-l" x="600" y="177.1" data-ms="Cahaya">Light</text><rect class="sn-t" x="650" y="162" width="80" height="21" rx="10.5"/><text class="sn-l" x="690" y="177.1" data-ms="Suhu udara">Air temp</text><rect class="sn-t" x="560" y="192" width="80" height="21" rx="10.5"/><text class="sn-l" x="600" y="207.1" data-ms="Kelembapan">Humidity</text><rect class="sn-t" x="664" y="192" width="52" height="21" rx="10.5"/><text class="sn-l" x="690" y="207.1">CO₂</text></g><g class="sn" data-s="read again"><rect class="sn-t" x="587" y="222" width="116" height="21" rx="10.5"/><text class="sn-l" x="645" y="237.1" data-ms="VPD (terbitan)">VPD (derived)</text></g><g class="tk" data-s="read respond again"><clipPath id="hyclip1"><rect x="302.5" y="392.5" width="215" height="135" rx="8"/></clipPath><rect class="tk-b" x="300" y="390" width="220" height="140" rx="10"/><rect class="lq-s" x="300" y="425" width="220" height="105" clip-path="url(#hyclip1)"/><path class="tk-sf" d="M303 425 H517"/><path class="tk-r" d="M311 398 H509"/><path class="tk-lg" d="M315 530 v8 M505 530 v8"/></g><g data-s="read respond again"><text class="lb sm" x="410" y="556"><tspan x="410" data-ms="Takungan nutrien">Nutrient reservoir</tspan></text></g><g class="sn" data-s="read again"><path class="sn-r" d="M224 440 L310 440"/><rect class="sn-tp" x="300" y="437.25" width="12" height="5.5" rx="2"/><rect class="sn-t" x="180" y="429" width="40" height="21" rx="10.5"/><text class="sn-l" x="200" y="444.1">pH</text></g><g class="sn" data-s="read again"><path class="sn-r" d="M224 470 L310 470"/><rect class="sn-tp" x="300" y="467.25" width="12" height="5.5" rx="2"/><rect class="sn-t" x="180" y="459" width="40" height="21" rx="10.5"/><text class="sn-l" x="200" y="474.1">EC</text></g><g class="sn" data-s="read again"><path class="sn-r" d="M224 500 L310 500"/><rect class="sn-tp" x="300" y="497.25" width="12" height="5.5" rx="2"/><rect class="sn-t" x="180" y="489" width="40" height="21" rx="10.5"/><text class="sn-l" x="200" y="504.1">°C</text></g><g class="ct" data-s="respond"><rect class="ct-c" x="324" y="147" width="12" height="7" rx="2"/><rect class="ct-b" x="307" y="152" width="46" height="58" rx="6"/><rect class="ct-l" x="309.5" y="172.88" width="41" height="34.12" rx="4" style="--c:#D1822A"/><text class="ct-t" x="330" y="194.54">A</text></g><g data-s="respond"><g class="dp"><rect class="dp-b" x="315" y="225" width="30" height="30" rx="6"/><circle class="dp-h" cx="330" cy="240" r="9"/><circle class="dp-r" cx="330.0" cy="245.6" r="1.7"/><circle class="dp-r" cx="325.2" cy="237.2" r="1.7"/><circle class="dp-r" cx="334.8" cy="237.2" r="1.7"/></g></g><g class="pp thin" data-s="respond"><path class="pp-o" d="M330 255 L330 388"/><path class="pp-i" d="M330 255 L330 388" style="--c:#D1822A"/><path class="pp-f" d="M330 255 L330 388" data-f="respond"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(330 330) rotate(90)" style="--c:#D1822A"/></g><g class="ct" data-s="respond"><rect class="ct-c" x="387" y="147" width="12" height="7" rx="2"/><rect class="ct-b" x="370" y="152" width="46" height="58" rx="6"/><rect class="ct-l" x="372.5" y="172.88" width="41" height="34.12" rx="4" style="--c:#5362AE"/><text class="ct-t" x="393" y="194.54">B</text></g><g data-s="respond"><g class="dp"><rect class="dp-b" x="378" y="225" width="30" height="30" rx="6"/><circle class="dp-h" cx="393" cy="240" r="9"/><circle class="dp-r" cx="393.0" cy="245.6" r="1.7"/><circle class="dp-r" cx="388.2" cy="237.2" r="1.7"/><circle class="dp-r" cx="397.8" cy="237.2" r="1.7"/></g></g><g class="pp thin" data-s="respond"><path class="pp-o" d="M393 255 L393 388"/><path class="pp-i" d="M393 255 L393 388" style="--c:#5362AE"/><path class="pp-f" d="M393 255 L393 388" data-f="respond"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(393 330) rotate(90)" style="--c:#5362AE"/></g><g class="ct" data-s="respond"><rect class="ct-c" x="450" y="147" width="12" height="7" rx="2"/><rect class="ct-b" x="433" y="152" width="46" height="58" rx="6"/><rect class="ct-l" x="435.5" y="172.88" width="41" height="34.12" rx="4" style="--c:#2E9C94"/><text class="ct-t" x="456" y="194.54">pH+</text></g><g data-s="respond"><g class="dp"><rect class="dp-b" x="441" y="225" width="30" height="30" rx="6"/><circle class="dp-h" cx="456" cy="240" r="9"/><circle class="dp-r" cx="456.0" cy="245.6" r="1.7"/><circle class="dp-r" cx="451.2" cy="237.2" r="1.7"/><circle class="dp-r" cx="460.8" cy="237.2" r="1.7"/></g></g><g class="pp thin standby" data-s="respond"><path class="pp-o" d="M456 255 L456 388"/><path class="pp-i" d="M456 255 L456 388" style="--c:#2E9C94"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(456 330) rotate(90)" style="--c:#2E9C94"/></g><g class="ct" data-s="respond"><rect class="ct-c" x="506" y="147" width="12" height="7" rx="2"/><rect class="ct-b" x="489" y="152" width="46" height="58" rx="6"/><rect class="ct-l" x="491.5" y="172.88" width="41" height="34.12" rx="4" style="--c:#B6507B"/><text class="ct-t" x="512" y="194.54">pH−</text></g><g data-s="respond"><g class="dp"><rect class="dp-b" x="497" y="225" width="30" height="30" rx="6"/><circle class="dp-h" cx="512" cy="240" r="9"/><circle class="dp-r" cx="512.0" cy="245.6" r="1.7"/><circle class="dp-r" cx="507.2" cy="237.2" r="1.7"/><circle class="dp-r" cx="516.8" cy="237.2" r="1.7"/></g></g><g class="pp thin standby" data-s="respond"><path class="pp-o" d="M512 255 L512 388"/><path class="pp-i" d="M512 255 L512 388" style="--c:#B6507B"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(512 330) rotate(90)" style="--c:#B6507B"/></g><g data-s="respond"><text class="lb sm" x="421" y="146" data-ms="Saluran dos">Dosing channels</text></g><g data-s="respond"><text class="lb note" x="418" y="318"><tspan x="418" data-ms="pH naik atau turun,">pH up or down,</tspan><tspan x="418" dy="15" data-ms="hanya jika perlu">only as needed</tspan></text></g><g class="pp" data-s="respond"><path class="pp-o" d="M520 500 L600 500 L600 240 L632 240 L632 360"/><path class="pp-i" d="M520 500 L600 500 L600 240 L632 240 L632 360" style="--c:#2C7A5A"/><path class="pp-f" d="M520 500 L600 500 L600 240 L632 240 L632 360" data-f="respond"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(600 430) rotate(-90)" style="--c:#2C7A5A"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(600 300) rotate(-90)" style="--c:#2C7A5A"/><circle class="pu-b" cx="560" cy="500" r="16"/><path class="pu-a" d="M554.5 492 L568.5 500 L554.5 508 Z" transform="rotate(0 560 500)"/></g><g class="pp thin" data-s="respond"><path class="pp-o" d="M632 250 L646 250"/><path class="pp-i" d="M632 250 L646 250" style="--c:#2C7A5A"/><path class="pp-f" d="M632 250 L646 250" data-f="respond"/></g><g class="pp thin" data-s="respond"><path class="pp-o" d="M632 300 L646 300"/><path class="pp-i" d="M632 300 L646 300" style="--c:#2C7A5A"/><path class="pp-f" d="M632 300 L646 300" data-f="respond"/></g><g class="pp thin" data-s="respond"><path class="pp-o" d="M632 350 L646 350"/><path class="pp-i" d="M632 350 L646 350" style="--c:#2C7A5A"/><path class="pp-f" d="M632 350 L646 350" data-f="respond"/></g><g data-s="respond"><text class="lb sm" x="560" y="536"><tspan x="560" data-ms="Pam edaran">Circulation pump</tspan></text></g><g class="pp thin" data-s="again"><path class="pp-o" d="M950 358 L968 358 L968 568 L430 568 L430 528"/><path class="pp-i" d="M950 358 L968 358 L968 568 L430 568 L430 528" style="--c:#2C7A5A"/><path class="pp-f" d="M950 358 L968 358 L968 568 L430 568 L430 528" data-f="again"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(968 470) rotate(90)" style="--c:#2C7A5A"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(700 568) rotate(180)" style="--c:#2C7A5A"/></g><g data-s="again"><text class="lb sm" x="700" y="588" data-ms="Kembali ke takungan">Return to the reservoir</text></g><g data-s="receive again"><path class="sg" d="M770 174 L770 96 L240 96 L240 71 L230 71" data-f="receive again"/><path class="sg" d="M600 162 L600 146 L735 146 L735 174"/><path class="sg" d="M200 440 L100 440 L100 114" data-f="receive again"/><path class="sg" d="M200 470 L140 470 L140 440"/><path class="sg" d="M200 500 L170 500 L170 440"/><circle class="jd" cx="140" cy="440" r="2.6"/><circle class="jd" cx="170" cy="440" r="2.6"/><circle class="jd" cx="735" cy="174" r="2.6"/></g><g data-s="respond"><path class="cl" d="M135 114 L135 240 L512 240" data-f="respond"/><path class="cl" d="M560 240 L560 483" data-f="respond"/><path class="cl" d="M230 52 L860 52 L860 130" data-f="respond"/><path class="cl" d="M860 52 L938 52 L938 201" data-f="respond"/><circle class="jd cd" cx="860" cy="52" r="2.6"/></g></svg>
+<svg class="fl fl-v" viewBox="0 0 390 800" role="img" aria-labelledby="hy-fv-t hy-fv-d" focusable="false"><title id="hy-fv-t" data-ms="Aliran sistem hidroponik: skema ilustrasi">Hydroponic system flow: illustrative schematic</title><desc id="hy-fv-d" data-ms="Susunan kitar semula sebagai ilustrasi. Sensor persekitaran membaca cahaya, suhu udara, kelembapan dan karbon dioksida di kawasan penanaman, dan penderia di dalam takungan nutrien membaca pH, EC dan suhu larutan. Bacaan dihantar kepada pengawal JPiOT, yang mengikut logik yang dikonfigurasi boleh mengendalikan pam dos baja A dan B, pam dos pH naik dan pH turun, pam edaran, lampu tumbesaran dan kipas pengudaraan. Larutan dipam dari takungan melalui saluran penanaman dan kembali ke takungan, dan sensor membaca keadaan yang baharu.">An illustrative recirculating arrangement. Environment sensors read light, air temperature, humidity and carbon dioxide in the growing area, and probes in the nutrient reservoir read pH, EC and solution temperature. The readings go to the JPiOT controller, which, following its configured logic, can operate the fertiliser A and B dosing pumps, the pH-up and pH-down dosing pumps, the circulation pump, the grow lights and the ventilation fan. Solution is pumped from the reservoir through the growing channels and returns to the reservoir, and the sensors read the new conditions.</desc><g class="sn" data-s="read again"><rect class="sn-t" x="89" y="24" width="62" height="21" rx="10.5"/><text class="sn-l" x="120" y="39.1" data-ms="Cahaya">Light</text><rect class="sn-t" x="200" y="24" width="80" height="21" rx="10.5"/><text class="sn-l" x="240" y="39.1" data-ms="Suhu udara">Air temp</text><rect class="sn-t" x="79" y="56" width="82" height="21" rx="10.5"/><text class="sn-l" x="120" y="71.1" data-ms="Kelembapan">Humidity</text><rect class="sn-t" x="214" y="56" width="52" height="21" rx="10.5"/><text class="sn-l" x="240" y="71.1">CO₂</text><rect class="sn-t" x="124" y="90" width="112" height="21" rx="10.5"/><text class="sn-l" x="180" y="105.1" data-ms="VPD (terbitan)">VPD (derived)</text></g><g class="ld" data-s="respond"><rect class="ld-b" x="90" y="150" width="210" height="13" rx="5"/><rect class="ld-g" x="95" y="154" width="200" height="5" rx="2.5"/><path class="ld-r" d="M108 164 v16" /><path class="ld-r" d="M132.857 164 v16" /><path class="ld-r" d="M157.714 164 v16" /><path class="ld-r" d="M182.571 164 v16" /><path class="ld-r" d="M207.429 164 v16" /><path class="ld-r" d="M232.286 164 v16" /><path class="ld-r" d="M257.143 164 v16" /><path class="ld-r" d="M282 164 v16" /></g><g data-s="respond"><text class="lb sm" x="195" y="140" data-ms="Lampu tumbesaran LED">LED grow lights</text></g><g class="gu" data-s="respond again"><rect class="gu-b" x="90" y="215" width="210" height="17" rx="5"/><rect class="gu-l" x="93" y="222" width="204" height="7" rx="3.5"/><path class="pp-f gu-f" d="M96 225.5 H294" data-f="respond"/><rect class="gu-c" x="96" y="210" width="14" height="8" rx="2"/><use href="#hy-plant" x="91.3" y="183" width="23.4" height="27"/><rect class="gu-c" x="157.333" y="210" width="14" height="8" rx="2"/><use href="#hy-plant" x="152.633" y="183" width="23.4" height="27"/><rect class="gu-c" x="218.667" y="210" width="14" height="8" rx="2"/><use href="#hy-plant" x="213.967" y="183" width="23.4" height="27"/><rect class="gu-c" x="280" y="210" width="14" height="8" rx="2"/><use href="#hy-plant" x="275.3" y="183" width="23.4" height="27"/></g><g class="gu" data-s="respond again"><rect class="gu-b" x="90" y="258" width="210" height="17" rx="5"/><rect class="gu-l" x="93" y="265" width="204" height="7" rx="3.5"/><path class="pp-f gu-f" d="M96 268.5 H294" data-f="respond"/><rect class="gu-c" x="96" y="253" width="14" height="8" rx="2"/><use href="#hy-plant" x="91.3" y="226" width="23.4" height="27"/><rect class="gu-c" x="157.333" y="253" width="14" height="8" rx="2"/><use href="#hy-plant" x="152.633" y="226" width="23.4" height="27"/><rect class="gu-c" x="218.667" y="253" width="14" height="8" rx="2"/><use href="#hy-plant" x="213.967" y="226" width="23.4" height="27"/><rect class="gu-c" x="280" y="253" width="14" height="8" rx="2"/><use href="#hy-plant" x="275.3" y="226" width="23.4" height="27"/></g><g class="gu" data-s="respond again"><rect class="gu-b" x="90" y="301" width="210" height="17" rx="5"/><rect class="gu-l" x="93" y="308" width="204" height="7" rx="3.5"/><path class="pp-f gu-f" d="M96 311.5 H294" data-f="respond"/><rect class="gu-c" x="96" y="296" width="14" height="8" rx="2"/><use href="#hy-plant" x="91.3" y="269" width="23.4" height="27"/><rect class="gu-c" x="157.333" y="296" width="14" height="8" rx="2"/><use href="#hy-plant" x="152.633" y="269" width="23.4" height="27"/><rect class="gu-c" x="218.667" y="296" width="14" height="8" rx="2"/><use href="#hy-plant" x="213.967" y="269" width="23.4" height="27"/><rect class="gu-c" x="280" y="296" width="14" height="8" rx="2"/><use href="#hy-plant" x="275.3" y="269" width="23.4" height="27"/></g><g class="fn" data-s="respond"><circle class="fn-b" cx="318" cy="180" r="16"/><path class="fn-bl" d="M318 180 q 8.8 -3.2 13.12 -8 q -4.8 6.72 -13.12 8 Z" transform="rotate(0 318 180)"/><path class="fn-bl" d="M318 180 q 8.8 -3.2 13.12 -8 q -4.8 6.72 -13.12 8 Z" transform="rotate(120 318 180)"/><path class="fn-bl" d="M318 180 q 8.8 -3.2 13.12 -8 q -4.8 6.72 -13.12 8 Z" transform="rotate(240 318 180)"/><circle class="fn-h" cx="318" cy="180" r="2.56"/></g><g data-s="respond"><text class="lb sm" x="318" y="214" data-ms="Kipas">Fan</text></g><g data-s="respond again"><text class="lb sm" x="195" y="348" data-ms="Saluran penanaman">Growing channels</text></g><g class="co" data-s="receive check respond"><rect class="co-b" x="90" y="380" width="210" height="86" rx="11"/><text class="co-t ts" x="103" y="401" data-ms="Pengawal JPiOT">JPiOT controller</text><rect class="co-s" x="102" y="410" width="186" height="44" rx="4"/><text class="co-l ts" x="109" y="423.2">EC</text><rect class="co-tr" x="126" y="417.8" width="153" height="4.5" rx="2.2"/><rect class="co-bd" x="190.26" y="417.8" width="42.84" height="4.5" rx="2.2"/><circle class="co-m" cx="211.68" cy="420" r="3"/><text class="co-l ts" x="109" y="437.2">pH</text><rect class="co-tr" x="126" y="431.8" width="153" height="4.5" rx="2.2"/><rect class="co-bd" x="190.26" y="431.8" width="42.84" height="4.5" rx="2.2"/><circle class="co-m" cx="205.56" cy="434" r="3"/></g><g class="ct" data-s="respond"><rect class="ct-c" x="124" y="485" width="12" height="7" rx="2"/><rect class="ct-b" x="109" y="490" width="42" height="40" rx="6"/><rect class="ct-l" x="111.5" y="504.4" width="37" height="22.6" rx="4" style="--c:#D1822A"/><text class="ct-t" x="130" y="520.3">A</text></g><g data-s="respond"><g class="dp"><rect class="dp-b" x="119" y="543" width="22" height="22" rx="6"/><circle class="dp-h" cx="130" cy="554" r="6.6"/><circle class="dp-r" cx="130.0" cy="558.1" r="1.7"/><circle class="dp-r" cx="126.5" cy="552.0" r="1.7"/><circle class="dp-r" cx="133.5" cy="552.0" r="1.7"/></g></g><g class="pp thin" data-s="respond"><path class="pp-o" d="M130 566 L130 600"/><path class="pp-i" d="M130 566 L130 600" style="--c:#D1822A"/><path class="pp-f" d="M130 566 L130 600" data-f="respond"/></g><g class="ct" data-s="respond"><rect class="ct-c" x="179" y="485" width="12" height="7" rx="2"/><rect class="ct-b" x="164" y="490" width="42" height="40" rx="6"/><rect class="ct-l" x="166.5" y="504.4" width="37" height="22.6" rx="4" style="--c:#5362AE"/><text class="ct-t" x="185" y="520.3">B</text></g><g data-s="respond"><g class="dp"><rect class="dp-b" x="174" y="543" width="22" height="22" rx="6"/><circle class="dp-h" cx="185" cy="554" r="6.6"/><circle class="dp-r" cx="185.0" cy="558.1" r="1.7"/><circle class="dp-r" cx="181.5" cy="552.0" r="1.7"/><circle class="dp-r" cx="188.5" cy="552.0" r="1.7"/></g></g><g class="pp thin" data-s="respond"><path class="pp-o" d="M185 566 L185 600"/><path class="pp-i" d="M185 566 L185 600" style="--c:#5362AE"/><path class="pp-f" d="M185 566 L185 600" data-f="respond"/></g><g class="ct" data-s="respond"><rect class="ct-c" x="234" y="485" width="12" height="7" rx="2"/><rect class="ct-b" x="219" y="490" width="42" height="40" rx="6"/><rect class="ct-l" x="221.5" y="504.4" width="37" height="22.6" rx="4" style="--c:#2E9C94"/><text class="ct-t" x="240" y="520.3">pH+</text></g><g data-s="respond"><g class="dp"><rect class="dp-b" x="229" y="543" width="22" height="22" rx="6"/><circle class="dp-h" cx="240" cy="554" r="6.6"/><circle class="dp-r" cx="240.0" cy="558.1" r="1.7"/><circle class="dp-r" cx="236.5" cy="552.0" r="1.7"/><circle class="dp-r" cx="243.5" cy="552.0" r="1.7"/></g></g><g class="pp thin standby" data-s="respond"><path class="pp-o" d="M240 566 L240 600"/><path class="pp-i" d="M240 566 L240 600" style="--c:#2E9C94"/></g><g class="ct" data-s="respond"><rect class="ct-c" x="289" y="485" width="12" height="7" rx="2"/><rect class="ct-b" x="274" y="490" width="42" height="40" rx="6"/><rect class="ct-l" x="276.5" y="504.4" width="37" height="22.6" rx="4" style="--c:#B6507B"/><text class="ct-t" x="295" y="520.3">pH−</text></g><g data-s="respond"><g class="dp"><rect class="dp-b" x="284" y="543" width="22" height="22" rx="6"/><circle class="dp-h" cx="295" cy="554" r="6.6"/><circle class="dp-r" cx="295.0" cy="558.1" r="1.7"/><circle class="dp-r" cx="291.5" cy="552.0" r="1.7"/><circle class="dp-r" cx="298.5" cy="552.0" r="1.7"/></g></g><g class="pp thin standby" data-s="respond"><path class="pp-o" d="M295 566 L295 600"/><path class="pp-i" d="M295 566 L295 600" style="--c:#B6507B"/></g><g class="tk" data-s="read respond again"><clipPath id="hyclip2"><rect x="112.5" y="602.5" width="185" height="135" rx="8"/></clipPath><rect class="tk-b" x="110" y="600" width="190" height="140" rx="10"/><rect class="lq-s" x="110" y="645" width="190" height="95" clip-path="url(#hyclip2)"/><path class="tk-sf" d="M113 645 H297"/><path class="tk-r" d="M121 608 H289"/><path class="tk-lg" d="M125 740 v8 M285 740 v8"/></g><g data-s="read respond again"><text class="lb sm" x="205" y="762" data-ms="Takungan nutrien">Nutrient reservoir</text></g><g class="sn" data-s="read again"><path class="sn-r" d="M328 622 L280 622"/><rect class="sn-tp" x="278" y="619.25" width="12" height="5.5" rx="2"/><rect class="sn-t" x="328" y="611" width="40" height="21" rx="10.5"/><text class="sn-l" x="348" y="626.1">pH</text></g><g class="sn" data-s="read again"><path class="sn-r" d="M328 652 L280 652"/><rect class="sn-tp" x="278" y="649.25" width="12" height="5.5" rx="2"/><rect class="sn-t" x="328" y="641" width="40" height="21" rx="10.5"/><text class="sn-l" x="348" y="656.1">EC</text></g><g class="sn" data-s="read again"><path class="sn-r" d="M328 682 L280 682"/><rect class="sn-tp" x="278" y="679.25" width="12" height="5.5" rx="2"/><rect class="sn-t" x="328" y="671" width="40" height="21" rx="10.5"/><text class="sn-l" x="348" y="686.1">°C</text></g><g class="pp" data-s="respond"><path class="pp-o" d="M110 660 L24 660 L24 215"/><path class="pp-i" d="M110 660 L24 660 L24 215" style="--c:#2C7A5A"/><path class="pp-f" d="M110 660 L24 660 L24 215" data-f="respond"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(24 520) rotate(-90)" style="--c:#2C7A5A"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(24 300) rotate(-90)" style="--c:#2C7A5A"/><circle class="pu-b" cx="24" cy="560" r="16"/><path class="pu-a" d="M18.5 552 L32.5 560 L18.5 568 Z" transform="rotate(-90 24 560)"/></g><g class="pp thin" data-s="respond"><path class="pp-o" d="M24 215 L86 215"/><path class="pp-i" d="M24 215 L86 215" style="--c:#2C7A5A"/><path class="pp-f" d="M24 215 L86 215" data-f="respond"/></g><g class="pp thin" data-s="respond"><path class="pp-o" d="M24 258 L86 258"/><path class="pp-i" d="M24 258 L86 258" style="--c:#2C7A5A"/><path class="pp-f" d="M24 258 L86 258" data-f="respond"/></g><g class="pp thin" data-s="respond"><path class="pp-o" d="M24 301 L86 301"/><path class="pp-i" d="M24 301 L86 301" style="--c:#2C7A5A"/><path class="pp-f" d="M24 301 L86 301" data-f="respond"/></g><g data-s="respond"><text class="lb sm ts" x="46" y="592" data-ms="Pam edaran">Circulation pump</text></g><g class="pp thin" data-s="again"><path class="pp-o" d="M300 310 L344 310 L344 560 L250 560 L250 598"/><path class="pp-i" d="M300 310 L344 310 L344 560 L250 560 L250 598" style="--c:#2C7A5A"/><path class="pp-f" d="M300 310 L344 310 L344 560 L250 560 L250 598" data-f="again"/><path class="fa" d="M-4.6 -5 L5.4 0 L-4.6 5Z" transform="translate(344 460) rotate(90)" style="--c:#2C7A5A"/></g><g data-s="again"><text class="lb sm te" x="384" y="470"><tspan x="384" data-ms="Kembali ke">Return to</tspan><tspan x="384" dy="15" data-ms="takungan">the reservoir</tspan></text></g><g data-s="receive again"><path class="sg" d="M370 682 L370 440 L300 440" data-f="receive again"/><path class="sg" d="M368 622 L370 622"/><path class="sg" d="M368 652 L370 652"/><path class="sg" d="M281 24 L370 24 L370 60" data-f="receive again"/><circle class="jd" cx="370" cy="622" r="2.6"/><circle class="jd" cx="370" cy="652" r="2.6"/></g><g data-s="respond"><path class="cl" d="M130 466 L130 554 L295 554" data-f="respond"/><path class="cl" d="M90 455 L56 455 L56 560 L39 560" data-f="respond"/><path class="cl" d="M300 460 L356 460 L356 157 L300 157" data-f="respond"/><path class="cl" d="M356 180 L334 180" data-f="respond"/><circle class="jd cd" cx="356" cy="180" r="2.6"/></g></svg>
+          </div>
+        </figure>
+      </div>
+      <div class="hy-key">
+        <ul class="hy-legend" aria-label="Key" data-ms-label="Petunjuk">
+          <li><i style="--c:#2C7A5A"></i><span data-ms="Larutan nutrien">Nutrient solution</span></li>
+          <li><i style="--c:#D1822A"></i><span data-ms="Baja A">Fertiliser A</span></li>
+          <li><i style="--c:#5362AE"></i><span data-ms="Baja B">Fertiliser B</span></li>
+          <li><i class="two"></i><span data-ms="Pelarasan pH (naik / turun)">pH adjustment (up / down)</span></li>
+          <li><i class="dash" style="--c:#86B39A"></i><span data-ms="Bacaan ke pengawal">Reading to the controller</span></li>
+          <li><i class="dash" style="--c:#E0975E"></i><span data-ms="Arahan ke peralatan">Command to equipment</span></li>
+        </ul>
+        <p class="hy-schem" data-ms="Aliran sistem ilustrasi. Bukan lukisan pemasangan, dan bukan antara muka kawalan peralatan.">Illustrative system flow. Not an installation drawing, and not an equipment-control interface.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     05 / WHAT THE CONTROLLER CAN OPERATE
+     The drawing is a schematic; the photograph beside it is the real screen, exactly
+     as the supplied project document captured it.
+     ========================================================================== -->
+<section class="hy-sec hy-eq" id="equipment" aria-labelledby="eq-title">
+  <div class="hy-wrap">
+    <header class="hy-head split rise">
+      <div>
+        <p class="hy-k" data-ms="Peralatan">Equipment</p>
+        <h2 class="hy-h2" id="eq-title" data-ms="Apa yang boleh dikendalikan oleh pengawal.">What the controller can operate.</h2>
+      </div>
+      <p class="hy-lede" data-ms="Pilih satu bahagian pada lukisan. Yang boleh dikendalikan dan yang dibekalkan ialah dua senarai berbeza.">Choose a part of the drawing. What it can operate and what is supplied are two different lists.</p>
+    </header>
+    <div class="hy-eq-grid rise">
+      <div class="hy-eq-fig">
+        <div class="hy-eq-art"><div class="hy-eq-inner"><svg class="fl hy-eq-svg" viewBox="0 0 900 540" role="img" aria-labelledby="hy-eq-t hy-eq-d" focusable="false"><title id="hy-eq-t" data-ms="Susun atur peralatan: lukisan skema">Equipment layout: schematic drawing</title><desc id="hy-eq-d" data-ms="Lukisan pengawal JPiOT dengan skrin sentuh 7 inci, empat pam dos di sekelilingnya untuk baja A, baja B, pH naik dan pH turun, serta pam edaran, lampu tumbesaran LED dan kipas pengudaraan yang boleh dikendalikan olehnya.">A drawing of the JPiOT controller with its 7-inch touchscreen, the four dosing pumps around it for fertiliser A, fertiliser B, pH up and pH down, and the circulation pump, LED grow lighting and ventilation fan it can operate.</desc><g class="ld" data-s="led"><rect class="ld-b" x="250" y="34" width="400" height="13" rx="5"/><rect class="ld-g" x="255" y="38" width="390" height="5" rx="2.5"/><path class="ld-r" d="M268 48 v16" /><path class="ld-r" d="M320 48 v16" /><path class="ld-r" d="M372 48 v16" /><path class="ld-r" d="M424 48 v16" /><path class="ld-r" d="M476 48 v16" /><path class="ld-r" d="M528 48 v16" /><path class="ld-r" d="M580 48 v16" /><path class="ld-r" d="M632 48 v16" /></g><g data-s="led"><text class="lb sm" x="450" y="24" data-ms="Lampu tumbesaran LED">LED grow lighting</text></g><g class="eq" data-s="screen phup phdown fert"><rect class="eq-box" x="330" y="120" width="240" height="300" rx="14"/><rect class="eq-door" x="340" y="130" width="220" height="280" rx="10"/></g><g class="eq" data-s="screen"><rect class="eq-scr" x="362" y="150" width="176" height="126" rx="7"/><rect class="eq-scr-in" x="370" y="158" width="160" height="110" rx="4"/><path class="eq-scr-l" d="M382 180 H442 M382 196 H430 M382 212 H452 M382 228 H424"/><rect class="eq-scr-k" x="462" y="176" width="56" height="18" rx="4"/><rect class="eq-scr-k" x="462" y="202" width="56" height="18" rx="4"/><rect class="eq-scr-k" x="462" y="228" width="56" height="18" rx="4"/></g><g class="eq" data-s="screen phup phdown fert"><text class="eq-mark" x="450" y="320">JPiOT</text><text class="eq-sub" x="450" y="344" data-ms="Sistem Hidroponik">Hydroponic System</text></g><g class="eq" data-s="phup"><rect class="eq-pump" x="207" y="147" width="86" height="86" rx="10"/><circle class="dp-h" cx="250" cy="190" r="21"/><circle class="dp-r" cx="250.0" cy="202.0" r="4"/><circle class="dp-r" cx="239.6" cy="184.0" r="4"/><circle class="dp-r" cx="260.4" cy="184.0" r="4"/><path class="eq-tube" d="M207 190 H330"/><text class="lb sm" x="250" y="256" data-ms="pH naik">pH up</text></g><g class="eq" data-s="phdown"><rect class="eq-pump" x="607" y="147" width="86" height="86" rx="10"/><circle class="dp-h" cx="650" cy="190" r="21"/><circle class="dp-r" cx="650.0" cy="202.0" r="4"/><circle class="dp-r" cx="639.6" cy="184.0" r="4"/><circle class="dp-r" cx="660.4" cy="184.0" r="4"/><path class="eq-tube" d="M693 190 H570"/><text class="lb sm" x="650" y="256" data-ms="pH turun">pH down</text></g><g class="eq" data-s="fert"><rect class="eq-pump" x="207" y="277" width="86" height="86" rx="10"/><circle class="dp-h" cx="250" cy="320" r="21"/><circle class="dp-r" cx="250.0" cy="332.0" r="4"/><circle class="dp-r" cx="239.6" cy="314.0" r="4"/><circle class="dp-r" cx="260.4" cy="314.0" r="4"/><path class="eq-tube" d="M207 320 H330"/><text class="lb sm" x="250" y="386" data-ms="Baja A">Fertiliser A</text></g><g class="eq" data-s="fert"><rect class="eq-pump" x="607" y="277" width="86" height="86" rx="10"/><circle class="dp-h" cx="650" cy="320" r="21"/><circle class="dp-r" cx="650.0" cy="332.0" r="4"/><circle class="dp-r" cx="639.6" cy="314.0" r="4"/><circle class="dp-r" cx="660.4" cy="314.0" r="4"/><path class="eq-tube" d="M693 320 H570"/><text class="lb sm" x="650" y="386" data-ms="Baja B">Fertiliser B</text></g><g class="eq" data-s="pump"><path class="eq-pipe" d="M60 470 H360"/><circle class="pu-b" cx="153" cy="470" r="16"/><path class="pu-a" d="M147.5 462 L161.5 470 L147.5 478 Z" transform="rotate(0 153 470)"/><text class="lb sm" x="153" y="508" data-ms="Pam edaran">Circulation pump</text></g><g class="fn" data-s="fan"><circle class="fn-b" cx="796" cy="190" r="46"/><path class="fn-bl" d="M796 190 q 25.3 -9.2 37.72 -23 q -13.8 19.32 -37.72 23 Z" transform="rotate(0 796 190)"/><path class="fn-bl" d="M796 190 q 25.3 -9.2 37.72 -23 q -13.8 19.32 -37.72 23 Z" transform="rotate(120 796 190)"/><path class="fn-bl" d="M796 190 q 25.3 -9.2 37.72 -23 q -13.8 19.32 -37.72 23 Z" transform="rotate(240 796 190)"/><circle class="fn-h" cx="796" cy="190" r="7.36"/></g><g data-s="fan"><text class="lb sm" x="796" y="262" data-ms="Kipas / pengudaraan">Fan / ventilation</text></g></svg><button type="button" class="hy-hs" data-part="fert" style="left:27.78%;top:59.26%" aria-pressed="false"><span class="vh" data-ms="Pendosan baja, bahagian A dan B">Fertiliser dosing, parts A and B</span></button><button type="button" class="hy-hs" data-part="phup" style="left:27.78%;top:35.19%" aria-pressed="false"><span class="vh" data-ms="Pendosan pH naik">pH-up dosing</span></button><button type="button" class="hy-hs" data-part="phdown" style="left:72.22%;top:35.19%" aria-pressed="false"><span class="vh" data-ms="Pendosan pH turun">pH-down dosing</span></button><button type="button" class="hy-hs" data-part="pump" style="left:17.00%;top:87.04%" aria-pressed="false"><span class="vh" data-ms="Pam edaran">Circulation pump</span></button><button type="button" class="hy-hs" data-part="led" style="left:36.67%;top:7.41%" aria-pressed="false"><span class="vh" data-ms="Lampu tumbesaran LED">LED grow lighting</span></button><button type="button" class="hy-hs" data-part="fan" style="left:91.78%;top:29.63%" aria-pressed="false"><span class="vh" data-ms="Kipas / pengudaraan">Fan / ventilation</span></button><button type="button" class="hy-hs" data-part="screen" style="left:43.56%;top:47.78%" aria-pressed="false"><span class="vh" data-ms="Skrin sentuh 7 inci">7-inch touchscreen</span></button></div></div>
+        <p class="hy-schem dark" data-ms="Lukisan skema susun atur peralatan, bukan gambar produk.">Schematic drawing of the equipment layout, not a product photograph.</p>
+      </div>
+      <div class="hy-eq-detail" id="eq-detail">
+        <p class="hy-eq-hint" data-part="none" data-ms="Pilih satu bahagian untuk membacanya. Tujuh bahagian ditandakan pada lukisan.">Choose a part to read about it. Seven parts are marked on the drawing.</p>
+        <div class="hy-eq-item" data-part="fert" hidden>
+          <h3 data-ms="Pendosan baja, bahagian A dan B">Fertiliser dosing, parts A and B</h3>
+          <p data-ms="Dua pam dos, satu untuk bahagian A dan satu untuk bahagian B, supaya kedua-dua pekatan kekal berasingan sehingga sampai ke takungan. Helaian produk melabelkan kedua-dua pam sebagai A/B: itu dua saluran, bukan empat.">Two dosing pumps, one for part A and one for part B, so the two concentrates stay separate until they reach the reservoir. The product sheet labels both pumps A/B: that is two channels, not four.</p>
+        </div>
+        <div class="hy-eq-item" data-part="phup" hidden>
+          <h3 data-ms="Pendosan pH naik">pH-up dosing</h3>
+          <p data-ms="Menaikkan pH larutan apabila bacaan berada di bawah julat yang dikonfigurasi. pH naik dan pH turun ialah saluran alternatif: satu atau yang lain, mengikut bacaan.">Raises the solution&rsquo;s pH when the reading sits below the configured range. pH up and pH down are alternative channels: one or the other, as the reading calls for.</p>
+        </div>
+        <div class="hy-eq-item" data-part="phdown" hidden>
+          <h3 data-ms="Pendosan pH turun">pH-down dosing</h3>
+          <p data-ms="Menurunkan pH larutan apabila bacaan berada di atas julat yang dikonfigurasi. Ia tidak dijalankan serentak dengan pendosan pH naik.">Lowers the solution&rsquo;s pH when the reading sits above the configured range. It is not run at the same time as pH-up dosing.</p>
+        </div>
+        <div class="hy-eq-item" data-part="pump" hidden>
+          <h3 data-ms="Pam edaran">Circulation pump</h3>
+          <p data-ms="Menggerakkan larutan dari takungan melalui saluran penanaman mengikut jadual yang ditetapkan untuk tanaman. Jadual itu ditetapkan untuk ladang anda, bukan diambil daripada halaman ini.">Moves solution from the reservoir through the growing channels on the schedule set for the crop. That schedule is set for your farm, not taken from this page.</p>
+        </div>
+        <div class="hy-eq-item" data-part="led" hidden>
+          <h3 data-ms="Lampu tumbesaran LED">LED grow lighting</h3>
+          <p data-ms="Menghidupkan dan mematikan lampu tumbesaran yang dipasang pada waktu yang anda tetapkan. Jenis, bilangan dan kuasa lampu bergantung pada pemasangan anda.">Switches the grow lighting the installation has, on the hours you set. The type, number and power of the lights depend on your installation.</p>
+        </div>
+        <div class="hy-eq-item" data-part="fan" hidden>
+          <h3 data-ms="Kipas / pengudaraan">Fan / ventilation</h3>
+          <p data-ms="Menjalankan pengudaraan untuk menggerakkan udara melalui kawasan penanaman, yang mempengaruhi suhu dan kelembapan yang dibaca oleh sensor.">Runs ventilation to move air through the growing area, which feeds back into the temperature and humidity the sensors read.</p>
+        </div>
+        <div class="hy-eq-item" data-part="screen" hidden>
+          <h3 data-ms="Skrin sentuh 7 inci">7-inch touchscreen</h3>
+          <p data-ms="Skrin pada pengawal memaparkan bacaan semasa dan kawalan yang disediakan semasa sistem dipasang, jadi sesiapa yang berada di dalam bilik dapat melihat keadaan tanpa membuka telefon.">The screen on the controller shows the current readings and the controls the system was set up with, so anyone in the room can see conditions without opening a phone.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hy-eq-screen rise">
+      <figure>
+        <img src="assets/hy-screen-v1.webp" width="1080" height="731" loading="lazy" decoding="async"
+             alt="The JPiOT system screen from the project document, showing a diagram of the reservoir, dosing units, growing channels and the readings beside them"
+             data-ms-alt="Skrin sistem JPiOT daripada dokumen projek, memaparkan rajah takungan, unit dos, saluran penanaman dan bacaan di sebelahnya">
+        <figcaption data-ms="Skrin sistem, seperti yang dirakam dalam dokumen projek yang dibekalkan pada 7 Ogos 2024. Nilai pada skrin ialah bacaan tapak itu pada hari tersebut, bukan tetapan yang disyorkan.">The system screen, as captured in the supplied project document on 7 August 2024. The values on it are that site&rsquo;s readings that day, not recommended settings.</figcaption>
+      </figure>
+      <div class="hy-eq-notes">
+        <p><b data-ms="Boleh dikendalikan berbanding dibekalkan.">Operated versus supplied.</b> <span data-ms="Pam, lampu dan kipas yang sudah ada di ladang anda mungkin boleh disambungkan. Peralatan yang disertakan dalam sistem anda ialah senarai dalam sebut harga anda.">Pumps, lights and fans already on your farm may be able to connect. The equipment included in your system is the list in your quotation.</span></p>
+        <p><b data-ms="Spesifikasi elektrik.">Electrical specifications.</b> <span data-ms="Bilangan geganti, kadar elektrik, beban yang disokong dan penarafan kabinet tidak diterbitkan di sini. Mintalah spesifikasi bagi konfigurasi yang disebut harga kepada anda.">Relay counts, electrical ratings, supported loads and enclosure ratings are not published here. Ask for the specification of the configuration you are quoted.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     06 / INSTALLATIONS AND REPORTED RESULTS
+     Figures quoted exactly from the supplied project document (printed page 61), with
+     the fertiliser increase kept beside them. No customer name is attached: a later
+     page of the same document introduces a different installation.
+     ========================================================================== -->
+<section class="hy-sec hy-res" id="results" aria-labelledby="res-title">
+  <div class="hy-wrap">
+    <header class="hy-head split rise">
+      <div>
+        <p class="hy-k" data-ms="Di lapangan">In the field</p>
+        <h2 class="hy-h2" id="res-title" data-ms="Dari pemasangan ke penanaman harian.">From installation to daily growing.</h2>
+      </div>
+      <p class="hy-lede" data-ms="Gambar daripada dokumen projek yang dibekalkan, dan angka yang dilaporkan di dalamnya.">Photographs from the supplied project document, and the figures reported in it.</p>
+    </header>
+    <ol class="hy-story stag">
+      <li>
+        <figure>
+          <img src="assets/hy-dosing-v1.webp" width="840" height="630" loading="lazy" decoding="async"
+               alt="A dosing pump box labelled pH UP and pH DOWN mounted above a tank at an installation"
+               data-ms-alt="Kotak pam dos berlabel pH UP dan pH DOWN yang dipasang di atas tangki di sebuah pemasangan">
+          <figcaption><b data-ms="01 &middot; Pemasangan">01 &middot; Installation</b><span data-ms="Pendosan dipasang di tapak, dengan pam pH naik dan pH turun berlabel di atas tangki.">Dosing installed at the site, with labelled pH-up and pH-down pumps above the tank.</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="assets/hy-nethouse-v1.webp" width="707" height="887" loading="lazy" decoding="async"
+               alt="Rows of hydroponic growing channels inside a daylit protected structure"
+               data-ms-alt="Barisan saluran penanaman hidroponik di dalam struktur terlindung yang bercahaya siang">
+          <figcaption><b data-ms="02 &middot; Susunan penanaman">02 &middot; Growing setup</b><span data-ms="Saluran penanaman di bawah struktur terlindung bercahaya siang, bukan bilik tertutup dengan lampu LED sepenuhnya.">Growing channels under a daylit protected structure, not a fully enclosed LED room.</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="assets/hy-crop-rows-v1.webp" width="717" height="957" loading="lazy" decoding="async"
+               alt="Pak choi filling the growing channels, photographed close up"
+               data-ms-alt="Pak choi memenuhi saluran penanaman, dirakam dari dekat">
+          <figcaption><b data-ms="03 &middot; Tanaman">03 &middot; The crop</b><span data-ms="Pak choi di dalam saluran, dirakam dalam dokumen projek yang sama.">Pak choi in the channels, photographed in the same project document.</span></figcaption>
+        </figure>
+      </li>
+    </ol>
+
+    <div class="hy-table rise">
+      <h3 class="hy-h3" data-ms="Keputusan yang dilaporkan daripada dokumen projek yang dibekalkan">Reported results from the supplied project document</h3>
+      <table>
+        <caption class="vh" data-ms="Angka sebelum dan selepas seperti yang dilaporkan dalam dokumen projek">Before and after figures as reported in the project document</caption>
+        <thead><tr><th scope="col" data-ms="Ukuran">Measure</th><th scope="col" data-ms="Sebelum">Before</th><th scope="col" data-ms="Selepas">After</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-ms="Kitaran menuai">Harvest cycle</th>
+            <td><span class="hy-td-k" data-ms="Sebelum">Before</span>31 <span data-ms="hari">days</span></td>
+            <td><span class="hy-td-k" data-ms="Selepas">After</span>26 <span data-ms="hari">days</span></td></tr>
+          <tr><th scope="row" data-ms="Hasil setiap meja">Yield per table</th>
+            <td><span class="hy-td-k" data-ms="Sebelum">Before</span>58 kg</td>
+            <td><span class="hy-td-k" data-ms="Selepas">After</span>78 kg</td></tr>
+          <tr><th scope="row" data-ms="Jumlah merentas tujuh meja">Total across seven tables</th>
+            <td><span class="hy-td-k" data-ms="Sebelum">Before</span>406 kg</td>
+            <td><span class="hy-td-k" data-ms="Selepas">After</span>546 kg</td></tr>
+          <tr><th scope="row" data-ms="Penggunaan baja">Fertiliser use</th>
+            <td><span class="hy-td-k" data-ms="Sebelum">Before</span><span class="hy-dash" aria-hidden="true">&mdash;</span><span class="vh" data-ms="Tiada angka asas dilaporkan">No baseline figure reported</span></td>
+            <td><span class="hy-td-k" data-ms="Selepas">After</span><span data-ms="15% lebih banyak digunakan">15% more used</span></td></tr>
+        </tbody>
+      </table>
+      <p class="hy-calc-note"><b data-ms="Dikira daripada angka di atas:">Calculated from the figures above:</b> <span data-ms="kitaran 5 hari lebih pendek, 20 kg lebih setiap meja, dan 140 kg lebih merentas tujuh meja.">a 5-day shorter cycle, 20 kg more per table, and 140 kg more across seven tables.</span></p>
+    </div>
+    <div class="hy-res-notes rise">
+      <p data-ms="Dokumen itu juga menyifatkan tanaman selepas itu sebagai lebih segar, lebih seragam dan lebih besar, dengan kurang menguning, dan menyatakan bahawa 15% lebih baja digunakan dalam keadaan tersebut.">The document also describes the plants in the after condition as fresher, more uniform and larger, with less yellowing, and states that 15% more fertiliser was used in that condition.</p>
+      <p class="hy-fine" data-ms="Ini ialah keputusan yang dilaporkan dalam dokumen projek yang dibekalkan kepada kami, bagi satu operasi penanaman. Ia bukan ujian terkawal yang disahkan secara bebas dan bukan jaminan: hasil bergantung pada tanaman, keadaan penanaman, cara sistem dikendalikan dan cara ia dipasang.">These are results reported in the project document supplied to us, for one growing operation. They are not an independently validated controlled trial and not a guarantee: outcomes depend on the crop, the growing conditions, how the system is operated and how it is installed.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================================================
+     07 / FARM READINGS: above the Telegram section since October 2026
+     ========================================================================== -->
+<!-- ==========================================================================
+     FARM READINGS: "A living view of the farm". Pasted by the product pages'
+     assemblers from farm-live/section.html; edit it there and rebuild, never here.
+     The same section as #readings on product-agriculture.html, with the site's
+     own shell (.sec.alt, .wrap, .kicker, .h2, .lede) so it reads the same on every
+     page. assets/farm-live.js fills the board from api/farm-readings.php, the
+     readings the server's scheduled task collected (live since October 2026). The
+     endpoint is set here AND on product-agriculture.html; change both, then rebuild
+     the pages (farm-live/README.md).
+     ========================================================================== -->
+<section class="sec alt" id="readings" aria-labelledby="fl-title">
+  <div class="wrap">
+    <div class="fl-head rise">
+      <div class="kicker" data-ms="Apa yang dipantau">What it watches</div>
+      <h2 class="h2" id="fl-title" data-ms="Gambaran ladang yang&nbsp;hidup.">A living view of the&nbsp;farm.</h2>
+      <p class="lede" data-ms="Ikuti bacaan terkini daripada penderia ladang kami yang bersambung.">Follow the latest readings from our connected farm sensors.</p>
+    </div>
+    <div class="fl-board" data-farm-live data-endpoint="api/farm-readings.php">
+      <div class="fl-bar"></div>
+      <p class="fl-note"></p>
+      <p class="fl-msg" role="status" aria-live="polite"></p>
+      <div class="fl-grid">
+        <article class="fl-panel" data-group="npk" aria-busy="true"></article>
+        <article class="fl-panel" data-group="tanks" aria-busy="true"></article>
+        <article class="fl-panel" data-group="water" aria-busy="true"></article>
+        <article class="fl-panel" data-group="weather" aria-busy="true"></article>
+      </div>
+      <p class="fl-foot" data-ms="Nilai dipaparkan seperti yang dilaporkan oleh setiap penderia, kecuali berat: dipaparkan dalam kilogram, dengan bacaan di bawah sifar sebagai 0&nbsp;kg.">Values appear as each sensor reports them, except weight: shown in kilograms, with a reading below zero as 0&nbsp;kg.</p>
+      <noscript><p class="fl-foot">Readings need JavaScript to load.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     WEIGHT SCALE: the scale's reading on its own, under the farm readings,
+     since October 2026
+     ========================================================================== -->
+<!-- ==========================================================================
+     WEIGHT SCALE: the load-cell scale's newest reading, on its own, between the
+     farm readings and the Telegram section. Pasted by the product pages'
+     assemblers from farm-live/weight.html; product-agriculture.html carries the
+     same copy between its farm-weight markers (python farm-live/weight.py agri).
+     Edit it here, never in a page.
+     It has no endpoint of its own: assets/farm-weight.js paints from what the
+     readings board above received (assets/farm-live.js shares every paint), so
+     the two never disagree and going live is still the board's one change.
+     ========================================================================== -->
+<section class="fw" id="scale" aria-labelledby="fw-title" data-farm-weight>
+  <div class="fw-wrap">
+    <div class="fw-head rise">
+      <div>
+        <div class="kicker" data-ms="Penimbang berat">Weight scale</div>
+        <h2 class="fw-h2" id="fw-title" data-ms="Terus dari penimbang.">Straight from the&nbsp;scale.</h2>
+      </div>
+      <p class="fw-lede" data-ms="Bacaan terkini daripada penimbang di ladang di atas, dipaparkan tersendiri. Penimbang menimbang semua yang berada di atas platformnya sekali gus: dalam susunan penanaman, bekas, media, tanaman dan air yang ditakung media, jadi penyiraman menaikkan bacaan dan pengeringan menurunkannya.">The newest reading from the weighing scale on the farm above, on its own. A scale weighs everything on its platform together: in a growing setup, the container, medium, crop and the water the medium holds, so watering raises the reading and drying brings it down.</p>
+    </div>
+    <figure class="fw-stage" aria-busy="true">
+      <div class="fw-top">
+        <p class="fw-farm"><span data-ms="Ladang">Farm</span> <b class="fw-name"></b></p>
+        <p class="fw-st"><i aria-hidden="true"></i><b></b><span></span></p>
+      </div>
+      <div class="fw-scale">
+        <p class="fw-read" aria-hidden="true"><span class="fw-v">&mdash;</span><span class="fw-u"></span></p>
+        <svg class="fw-plat" viewBox="0 0 1000 236" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="fw-g-top" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#46532E"/>
+              <stop offset=".55" stop-color="#2E3A1C"/>
+              <stop offset="1" stop-color="#222B15"/>
+            </linearGradient>
+            <linearGradient id="fw-g-sheen" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#F5EFE5" stop-opacity="0"/>
+              <stop offset=".42" stop-color="#F5EFE5" stop-opacity=".07"/>
+              <stop offset=".5" stop-color="#F5EFE5" stop-opacity=".13"/>
+              <stop offset=".58" stop-color="#F5EFE5" stop-opacity=".07"/>
+              <stop offset="1" stop-color="#F5EFE5" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="fw-g-front" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1D2512"/>
+              <stop offset="1" stop-color="#11160A"/>
+            </linearGradient>
+            <filter id="fw-f-soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+            <filter id="fw-f-glow" x="-50%" y="-400%" width="200%" height="900%"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+          <ellipse class="fw-floor" cx="500" cy="214" rx="468" ry="16" filter="url(#fw-f-soft)"/>
+          <g class="fw-feet"><rect x="74" y="190" width="34" height="16" rx="4"/><rect x="892" y="190" width="34" height="16" rx="4"/></g>
+          <g class="fw-plate">
+            <path class="fw-face" d="M138 66H862Q872 66 879 74L956 160Q962 168 950 168H50Q38 168 44 160L121 74Q128 66 138 66Z" fill="url(#fw-g-top)"/>
+            <path d="M138 66H862Q872 66 879 74L956 160Q962 168 950 168H50Q38 168 44 160L121 74Q128 66 138 66Z" fill="url(#fw-g-sheen)"/>
+            <path class="fw-inset" d="M170 80H830L902 156H98Z"/>
+            <ellipse class="fw-contact" cx="500" cy="122" rx="250" ry="17" filter="url(#fw-f-soft)"/>
+            <ellipse class="fw-ripple" cx="500" cy="122" rx="330" ry="34"/>
+            <path class="fw-front" d="M44 168H956V186Q956 194 948 194H52Q44 194 44 186Z" fill="url(#fw-g-front)"/>
+            <path class="fw-lip" d="M46 168.5H954"/>
+            <rect class="fw-led-glow" x="420" y="178" width="160" height="6" rx="3" filter="url(#fw-f-glow)"/>
+            <rect class="fw-led" x="420" y="178" width="160" height="6" rx="3"/>
+          </g>
+        </svg>
+      </div>
+      <figcaption class="fw-meta">
+        <span class="fw-when"></span>
+        <span class="fw-note"></span>
+      </figcaption>
+      <p class="vh fw-sr"></p>
+      <noscript><p class="fw-ns">The reading needs JavaScript to load.</p></noscript>
+    </figure>
+    <div class="fw-foot">
+      <a class="fw-go" href="sol-monitoring.html#weight"><span data-ms="Cara pemantauan berat berfungsi">How weight monitoring works</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     08 / FARM PULSE TELEGRAM SECTION
+     The approved component from the shared kit in farm-pulse/: markup unchanged apart
+     from data-ms on its fixed editorial text, styles in assets/farm-pulse.css, script
+     in assets/farm-pulse.js. One instance.
+     ========================================================================== -->
+<section id="jp-farm-pulse" aria-labelledby="fp-title">
+ <div class="fp-layout">
+  <div class="fp-editorial">
+   <div class="fp-eyebrow" data-ms="JPiOT · Pemantauan Telegram">JPiOT · Telegram monitoring</div>
+   <h2 id="fp-title" data-ms="Ladang anda.&lt;br&gt;Data anda.&lt;br&gt;&lt;em&gt;Satu perbualan.&lt;/em&gt;">Your farm.<br>Your data.<br><em>One conversation.</em></h2>
+   <p class="fp-lead" data-ms="Semak keadaan yang penting, terus dari Telegram. Pilih satu sistem, buka satu penderia, dan lihat bacaan, status dan langkah seterusnya.">Check the conditions that matter, right from Telegram. Choose a system, open a sensor, and see its reading, status and next step.</p>
+   <button class="fp-primary" data-fp-action="start" data-ms="Terokai bot &lt;span aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;">Explore the bot <span aria-hidden="true">↗</span></button>
+   <p class="fp-caption" data-ms="Cuba demo interaktif. Tiada akaun Telegram diperlukan.">Try the interactive demo. No Telegram account needed.</p>
+   <ol class="fp-steps" aria-label="Bot navigation steps"><li data-ms="&lt;b&gt;01&lt;/b&gt;Pilih sistem"><b>01</b>Choose a system</li><li data-ms="&lt;b&gt;02&lt;/b&gt;Pilih penderia"><b>02</b>Select a sensor</li><li data-ms="&lt;b&gt;03&lt;/b&gt;Baca jawapan"><b>03</b>Read the response</li></ol>
+   <button class="fp-weight" data-fp-action="weight"><span class="fp-weight-icon" aria-hidden="true">⚖</span><span><strong data-ms="Pemantauan berat, disertakan.">Weight monitoring, included.</strong><small data-ms="Buka penderia berat untuk melihat bacaan terkininya dan masa ia diukur.">Open the weight sensor to see its latest reading and when it was measured.</small></span><span class="fp-arrow" aria-hidden="true">↗</span></button>
+  </div>
+  <div class="fp-shell" role="region" aria-label="Interactive Telegram bot demo">
+   <header class="fp-top"><span class="fp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 3 10c-1 .4-1 1 .1 1.4l4.6 1.4 1.8 5.7c.2.7.6.8 1.1.3l2.5-2.4 4.6 3.4c.8.6 1.5.3 1.7-.7L22 4.3c.2-1-.2-1.6-1-1.3ZM9 12l10-6-8.1 7.5-.4 3.5L9 12Z"/></svg></span><div><strong>JP Demo(MAHA 2026)</strong><small>Farm Pulse · bot preview</small></div><button class="fp-reset" data-fp-action="reset" aria-label="Reset bot demo">Reset</button></header>
+   <div class="fp-demo"><span id="fp-mode">Live farm data</span><span id="fp-date"></span></div>
+   <div class="fp-chat" id="fp-chat"></div>
+   <div class="fp-foot" id="fp-notice" role="status" aria-live="polite">Interactive preview · No messages are sent to Telegram.</div>
+  </div>
+ </div>
+ <div class="fp-bottom"><span data-ms="&lt;b&gt;7 sistem. 31 bacaan penderia.&lt;/b&gt; Satu tempat untuk menerokainya."><b>7 systems. 31 sensor readings.</b> One place to explore them.</span><span data-ms="Bacaan daripada ladang demo kami. Susun atur bot daripada tangkapan skrin yang dibekalkan.">Readings from our demo farm. Bot layout from supplied screenshots.</span></div>
+</section>
+<div class="hy-fpnote">
+  <p data-ms="Demo JPiOT yang dikongsi ini merangkumi ciri daripada konfigurasi pemantauan yang berbeza. Sensor dan integrasi untuk pemasangan hidroponik anda disahkan dalam sebut harga anda.">This shared JPiOT demo includes features across different monitoring configurations. Sensors and integrations for your hydroponic installation are confirmed in your quotation.</p>
+</div>
+
+<!-- ==========================================================================
+     09 / FROM INSTALLATIONS, AND THE QUESTIONS THAT FOLLOW
+     The photographs are the client's own, from installed sites. Each caption says
+     only what is in its frame; none of them is presented as a measured result.
+     ========================================================================== -->
+<section class="hy-sec hy-proof" id="proof" aria-labelledby="proof-title">
+  <div class="hy-wrap">
+    <header class="hy-head split rise">
+      <div>
+        <p class="hy-k" data-ms="Dari pemasangan">From installations</p>
+        <h2 class="hy-h2" id="proof-title" data-ms="Susunan sebenar, dirakam di tapak.">Real setups, photographed on site.</h2>
+      </div>
+      <p class="hy-lede" data-ms="Empat gambar daripada tapak yang telah dipasang. Setiap kapsyen hanya menyatakan apa yang kelihatan dalam gambar itu.">Four pictures from sites that have been installed. Each caption says only what is in its frame.</p>
+    </header>
+    <ul class="hy-proof-grid stag">
+      <li class="hy-proof-a">
+        <figure>
+          <img src="assets/hy-rack-v1.webp" width="1000" height="1000" loading="lazy" decoding="async"
+               alt="Three tiers of lettuce in white channels under LED bars, with feed pipes along the rack"
+               data-ms-alt="Tiga tingkat salad dalam saluran putih di bawah lampu LED, dengan paip suapan di sepanjang rak">
+          <figcaption><b data-ms="Bilik dalaman">Indoor room</b><span data-ms="Salad dalam saluran di bawah lampu LED, dengan paip suapan di sepanjang rak.">Lettuce in channels under LED bars, with feed pipes running along the rack.</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="assets/hy-proof-sensor-v1.webp" width="643" height="857" loading="lazy" decoding="async"
+               alt="Young pak choi seedlings in white NFT channels, with a JPiOT sensor unit resting on the channel beside an orange conduit"
+               data-ms-alt="Anak pak choi dalam saluran NFT putih, dengan unit penderia JPiOT di atas saluran bersebelahan konduit oren">
+          <figcaption><b data-ms="Penderia di saluran">Sensor at the channel</b><span data-ms="Anak benih dalam saluran NFT, dengan unit penderia JPiOT berlabel di atas saluran.">Seedlings in NFT channels, with a labelled JPiOT sensor unit on the channel.</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="assets/hy-proof-house-v1.webp" width="717" height="957" loading="lazy" decoding="async"
+               alt="Rows of pak choi in channels filling a net house, with a fan on the far wall and daylight through the roof"
+               data-ms-alt="Barisan pak choi dalam saluran memenuhi rumah jaring, dengan kipas di dinding hujung dan cahaya siang melalui bumbung">
+          <figcaption><b data-ms="Di bawah rumah jaring">Under a net house</b><span data-ms="Pak choi memenuhi saluran di bawah bumbung rumah jaring yang bercahaya siang.">Pak choi filling the channels under a daylit net-house roof.</span></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="assets/hy-proof-harvest-v1.webp" width="1000" height="1000" loading="lazy" decoding="async"
+               alt="A member of the JP Global team holding two bagged heads of lettuce in an indoor growing room"
+               data-ms-alt="Seorang ahli pasukan JP Global memegang dua beg salad di dalam bilik penanaman dalaman">
+          <figcaption><b data-ms="Hari menuai">Harvest day</b><span data-ms="Salad yang dibungkus di dalam bilik penanaman dalaman yang sama.">Lettuce bagged inside the same kind of indoor growing room.</span></figcaption>
+        </figure>
+      </li>
+    </ul>
+    <p class="hy-fine rise" data-ms="Gambar daripada tapak yang dibekalkan oleh JP Global. Ia menunjukkan susunan penanaman, bukan hasil yang diukur; angka yang dilaporkan berada di bahagian keputusan di atas.">Photographs from sites, supplied by JP Global. They show growing setups, not measured outcomes; the reported figures are in the results section above.</p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     OTHER JPiOT SYSTEMS: written by systems-nav/systems.py, shared by all seven
+     product pages. Edit it there and rebuild; never here. The large card is the
+     next system in the series (wrapping round), the list the other five.
+     ========================================================================== -->
+<section class="xs" id="related" aria-labelledby="rel-title">
+  <div class="xs-wrap">
+    <header class="xs-head rise">
+      <p class="xs-k" data-ms="Sistem berkaitan">Related systems</p>
+      <h2 class="xs-h" id="rel-title" data-ms="Sistem JPiOT lain">Other JPiOT systems</h2>
+    </header>
+    <div class="xs-grid">
+      <div class="xs-feat rise">
+        <a class="xs-next" href="sol-garden.html" data-sys="garden">
+          <span class="xs-art"><img src="assets/xs-garden-v1.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></span>
+          <span class="xs-tx">
+            <span class="xs-nk" data-ms="Sistem seterusnya">Next system</span>
+            <b class="xs-nm" data-ms="Laman Kebun Agro IoT">Agro-IoT Garden Site</b>
+            <small class="xs-nw" data-ms="Kebun menegak solar">Solar vertical garden</small>
+          </span>
+          <span class="xs-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+      <ul class="xs-list stag">
+        <li><a href="sol-aquaculture.html" data-sys="aquaculture"><img src="assets/xs-aquaculture-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Akuakultur &amp; Ladang Ikan">Aquaculture &amp; Fish Farm</b><small data-ms="Kolam dan sangkar">Ponds and cages</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-poultry.html" data-sys="poultry"><img src="assets/xs-poultry-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Sistem Ternakan Ayam">Poultry System</b><small data-ms="Iklim reban dan berat ayam">House climate and bird weight</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-mushroom.html" data-sys="mushroom"><img src="assets/xs-mushroom-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Penanaman Cendawan">Mushroom Cultivation</b><small data-ms="Bilik iklim terkawal">Climate-controlled room</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-monitoring.html" data-sys="monitoring"><img src="assets/xs-monitoring-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Sistem Pemantauan Pintar">Smart Monitoring System</b><small data-ms="Stesen tanah dan cuaca">Soil and weather station</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-fertigation.html" data-sys="fertigation"><img src="assets/xs-fertigation-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Sistem Fertigasi">Fertigation System</b><small data-ms="Tangki campuran atau injektor">Mixing tank or injector</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+    <a class="xs-all" href="product-agriculture.html#systems"><span data-ms="Lihat semua sistem">See every system</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     10 / ENQUIRE
+     No form backend exists, so nothing is "submitted": the answers become a WhatsApp
+     message the visitor reads and sends themselves.
+     ========================================================================== -->
+<section class="hy-sec hy-enq" id="enquire" aria-labelledby="enq-title">
+  <div class="hy-wrap">
+    <div class="hy-enq-card rise">
+      <div>
+        <p class="hy-k" data-ms="Pertanyaan">Enquire</p>
+        <h2 class="hy-h2" id="enq-title" data-ms="Mari rancang sistem mengikut susunan penanaman anda.">Let&rsquo;s plan the system around your growing setup.</h2>
+        <p class="hy-lede" data-ms="Ceritakan tentang ladang anda. Jawapan anda dimasukkan ke dalam mesej WhatsApp yang boleh anda semak sebelum menghantar.">Tell us about your farm. Your answers go into a WhatsApp message you can check before sending.</p>
+        <p class="hy-enq-call"><span data-ms="Lebih suka menelefon?">Prefer to call?</span><a href="tel:+60102110447">+60 10-211 0447</a></p>
+      </div>
+      <form class="hy-form" id="enq-form" action="https://wa.me/60102110447" method="get" target="_blank" novalidate>
+        <div class="hy-field"><label for="enq-loc" data-ms="Lokasi">Location</label>
+          <input id="enq-loc" name="location" type="text" autocomplete="address-level2" placeholder="Town or district, state" data-ms-ph="Bandar atau daerah, negeri"></div>
+        <div class="hy-field"><label for="enq-crop" data-ms="Tanaman">Crop</label>
+          <input id="enq-crop" name="crop" type="text" autocomplete="off" placeholder="For example pak choi, lettuce" data-ms-ph="Contohnya pak choi, salad"></div>
+        <div class="hy-field"><label for="enq-method" data-ms="Kaedah penanaman">Growing method</label>
+          <select id="enq-method" name="method">
+            <option value="" data-ms="Pilih satu">Choose one</option>
+            <option value="nft" data-ms="Saluran NFT">NFT channels</option>
+            <option value="dwc" data-ms="Kultur air dalam (DWC)">Deep water culture</option>
+            <option value="substrate" data-ms="Media tanaman (kokopit, perlit)">Substrate (cocopeat, perlite)</option>
+            <option value="mixed" data-ms="Campuran">Mixed</option>
+            <option value="other" data-ms="Lain-lain">Other</option>
+          </select></div>
+        <div class="hy-field"><label for="enq-area" data-ms="Kawasan penanaman atau bilangan meja">Growing area or number of tables</label>
+          <input id="enq-area" name="area" type="text" autocomplete="off" placeholder="For example 7 tables" data-ms-ph="Contohnya 7 meja"></div>
+        <div class="hy-field"><label for="enq-kit" data-ms="Pam, lampu dan pengudaraan sedia ada">Existing pumps, lights and ventilation</label>
+          <input id="enq-kit" name="kit" type="text" autocomplete="off" placeholder="For example one pump, no lights, two fans" data-ms-ph="Contohnya satu pam, tiada lampu, dua kipas"></div>
+        <div class="hy-field"><label for="enq-water" data-ms="Sumber air">Water source</label>
+          <input id="enq-water" name="water" type="text" autocomplete="off" placeholder="For example mains supply and a tank" data-ms-ph="Contohnya bekalan paip dan satu tangki"></div>
+        <div class="hy-field full"><label for="enq-stage" data-ms="Pemasangan baharu atau naik taraf?">New installation or retrofit?</label>
+          <select id="enq-stage" name="stage">
+            <option value="" data-ms="Belum pasti">Not sure yet</option>
+            <option value="new" data-ms="Pemasangan baharu">New installation</option>
+            <option value="retrofit" data-ms="Naik taraf susunan sedia ada">Retrofit to an existing setup</option>
+          </select></div>
+        <div class="hy-form-act">
+          <a class="btn btn-1" id="enq-wa" href="https://wa.me/60102110447?text=Hi%20JP%20Global%2C%20I%20would%20like%20to%20discuss%20the%20Hydroponic%20System%20for%20my%20farm." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-ms="Bincang ladang saya di WhatsApp">Discuss my farm on WhatsApp</span></a>
+          <a class="btn hy-btn-line" id="enq-book" href="https://wa.me/60102110447?text=Hi%20JP%20Global%2C%20I%20would%20like%20to%20book%20a%20site%20assessment%20for%20the%20Hydroponic%20System." target="_blank" rel="noopener"><span data-ms="Tempah penilaian tapak">Book a site assessment</span></a>
+        </div>
+        <p class="hy-form-note" data-ms="Membuka WhatsApp dengan jawapan anda diisi. Tiada apa dihantar sehingga anda tekan hantar di WhatsApp.">Opens WhatsApp with your answers filled in. Nothing is sent until you press send in WhatsApp.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<a class="hy-float" id="hy-float" href="#enquire" aria-label="Enquire about the Hydroponic System" data-ms-label="Tanya tentang Sistem Hidroponik"><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-ms="Tanya">Enquire</span></a>
+<footer>
+  <div class="frow">
+    <div>
+      <img class="logo" src="assets/jpglobal-logo-v2.webp" alt="JP Global Engineering" width="400" height="193">
+      <p data-ms="JP Global Engineering (M) Sdn Bhd ialah syarikat kejuruteraan dan teknologi Malaysia. JPIoT ialah sistem pertanian pintar kami, dipasang di seluruh negara sejak 2019.">JP Global Engineering (M) Sdn Bhd is a Malaysian engineering and technology company. JPIoT is our smart agriculture system, installed across the country since 2019.</p>
+      <div class="fmeta">
+        <div data-ms="No. Pendaftaran Syarikat 202201008270 (1472949-P)">Company Registration No. 202201008270 (1472949-P)</div>
+        <div>Unit 81, Jalan Bukit Jelutong 1, Taman Bukit Jelutong, 71700 Mantin, Negeri Sembilan, Malaysia</div>
+        <div data-ms="Waktu pejabat: Isnin hingga Jumaat, 8.30 pagi hingga 5.30 petang">Office hours: Monday to Friday, 8.30am to 5.30pm</div>
+      </div>
+    </div>
+    <div>
+      <div class="fnav">
+        <div class="fhd" data-ms="Halaman">Pages</div>
+        <a href="index.html" data-ms="Utama">Home</a>
+        <a href="jpiot.html" data-ms="JPIoT">JPIoT</a>
+        <a href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+        <a href="services.html" data-ms="Perkhidmatan">Services</a>
+        <a href="about.html" data-ms="Tentang">About</a>
+        <a href="contact.html" data-ms="Hubungi">Contact</a>
+        <div class="fhd" data-ms="Hubungi">Get in touch</div>
+        <div class="fphones">
+          <a href="tel:+60102110447">010-211 0447</a><span>/</span><a href="tel:+60123375117">012-337 5117</a>
+        </div>
+        <a href="https://wa.me/60102110447" rel="noopener" data-ms="WhatsApp, dijawab 24/7">WhatsApp, answered 24/7</a>
+        <a href="mailto:jp_globalengineering@yahoo.com">jp_globalengineering@yahoo.com</a>
+        <div class="fhd" data-ms="Ikuti kami">Follow us</div>
+        <div class="fsocial">
+          <a href="https://www.facebook.com/jpglobalengineering/" target="_blank" rel="noopener noreferrer" title="Facebook: JP Global Engineering"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.4 21v-7.6H16l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.8v3h2.6V21z"/></svg><span class="vh" data-ms="JP Global Engineering di Facebook">JP Global Engineering on Facebook</span></a>
+          <a href="https://www.instagram.com/jpglobalengineering/" target="_blank" rel="noopener noreferrer" title="Instagram: @jpglobalengineering"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.7" y="3.7" width="16.6" height="16.6" rx="4.7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor"/></svg><span class="vh" data-ms="JP Global Engineering di Instagram">JP Global Engineering on Instagram</span></a>
+          <a href="https://www.linkedin.com/in/ts-jegan-perumal-39840b3b/" target="_blank" rel="noopener noreferrer" title="LinkedIn: Ts. Jegan Perumal, founder"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.7 9.3H8V20H4.7zM6.35 4a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10 9.3h3.2v1.5c.5-.9 1.6-1.8 3.3-1.8 3.4 0 4 2.2 4 5.1V20h-3.3v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/></svg><span class="vh" data-ms="Pengasas kami, Ts. Jegan Perumal, di LinkedIn">Our founder, Ts. Jegan Perumal, on LinkedIn</span></a>
+          <a href="https://www.tiktok.com/@jeganperumal511" target="_blank" rel="noopener noreferrer" title="TikTok: @jeganperumal511"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 3h-3.2v12.2a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.4a5.95 5.95 0 1 0 5.1 5.9V9.1a7.6 7.6 0 0 0 4.4 1.4V7.3A4.4 4.4 0 0 1 16.6 3z"/></svg><span class="vh" data-ms="Pengasas kami, Ts. Jegan Perumal, di TikTok (@jeganperumal511)">Our founder, Ts. Jegan Perumal, on TikTok (@jeganperumal511)</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <div>&copy; <span id="yr">2026</span> JP Global Engineering (M) Sdn Bhd</div>
+    <div>Powered by MATTIV</div>
+  </div>
+</footer>
+<script src="assets/site.js?v=m4"></script>
+<script src="assets/farm-live.js?v=4"></script>
+<script src="assets/farm-weight.js?v=1"></script>
+<script src="assets/farm-pulse.js?v=3"></script>
+<script src="assets/farm-pulse-live.js?v=1"></script>
+<script src="assets/hy.js?v=2"></script>
+</body>
+</html>

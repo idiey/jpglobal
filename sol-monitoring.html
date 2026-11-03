@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Monitoring System (Soil and Weather Station) | JP Global Engineering</title>
+<meta name="description" content="A solar-powered soil and weather station with an included load-cell weight sensor. Soil, weather and weight readings in one connected view, carried over LoRa to a remote dashboard.">
+<meta name="theme-color" content="#0B241E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JP Global Engineering">
+<meta property="og:title" content="Smart Monitoring System (Soil and Weather Station) | JP Global Engineering">
+<meta property="og:description" content="Soil, weather and weight in one connected view. A solar-powered monitoring station with an included load-cell weight sensor.">
+<!-- og tags carry the live absolute URL, required for link previews -->
+<meta property="og:image" content="https://jpglobal.com.my/assets/og-cover.jpg">
+<meta property="og:url" content="https://jpglobal.com.my/sol-monitoring.html">
+<link rel="canonical" href="https://jpglobal.com.my/sol-monitoring.html">
+<link rel="icon" href="assets/icon-32-v2.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/sms-hero-v1.webp" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/sms-hero-m-v1.webp" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<!-- one glyph: the capital J, from a face whose J sits on the baseline (see site.css --display) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..600&amp;text=J&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css?v=m7">
+<link rel="stylesheet" href="assets/farm-pulse.css?v=2">
+<link rel="stylesheet" href="assets/farm-live.css?v=3">
+<link rel="stylesheet" href="assets/farm-weight.css?v=1">
+<link rel="stylesheet" href="assets/systems-nav.css?v=1">
+<link rel="stylesheet" href="assets/sms.css?v=3">
+</head>
+<body class="sms">
+<!-- Illustration and icon sprite for sol-monitoring.html. Everything here is drawn,
+     not photographed, and the page labels it so ("Illustrative setup", "Schematic
+     layout"). Kept out of display:none on purpose: gradients inside a hidden SVG do
+     not render when the symbols are used elsewhere. -->
+<svg class="sms-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <linearGradient id="smsPlat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a635f"/><stop offset="1" stop-color="#2c3230"/></linearGradient>
+    <linearGradient id="smsPlate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b8581"/><stop offset=".5" stop-color="#4a524f"/><stop offset="1" stop-color="#30363a"/></linearGradient>
+    <linearGradient id="smsBag" x1="0" x2="1"><stop offset="0" stop-color="#0c0f0e"/><stop offset=".15" stop-color="#222826"/><stop offset=".3" stop-color="#3d4542"/><stop offset=".47" stop-color="#242a28"/><stop offset=".8" stop-color="#141817"/><stop offset="1" stop-color="#090b0a"/></linearGradient>
+    <radialGradient id="smsMediumShade" cx=".46" cy=".38" r=".72"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>
+    <linearGradient id="smsLeafA" x1="0" x2="1"><stop offset="0" stop-color="#2a6040"/><stop offset="1" stop-color="#5c9f67"/></linearGradient>
+    <linearGradient id="smsLeafB" x1="0" x2="1"><stop offset="0" stop-color="#3a7a4d"/><stop offset="1" stop-color="#86bf7c"/></linearGradient>
+    <linearGradient id="smsCells" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d4a86"/><stop offset=".55" stop-color="#1b2d58"/><stop offset="1" stop-color="#14203f"/></linearGradient>
+    <linearGradient id="smsBox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a63c9"/><stop offset=".6" stop-color="#1b46a0"/><stop offset="1" stop-color="#14337a"/></linearGradient>
+    <linearGradient id="smsWhite" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#eef0ec"/><stop offset="1" stop-color="#cfd5d0"/></linearGradient>
+    <linearGradient id="smsPole" x1="0" x2="1"><stop offset="0" stop-color="#3a403d"/><stop offset=".4" stop-color="#5f6863"/><stop offset="1" stop-color="#262b29"/></linearGradient>
+    <linearGradient id="smsSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e5238"/><stop offset=".45" stop-color="#553e2a"/><stop offset="1" stop-color="#3a2a1d"/></linearGradient>
+    <linearGradient id="smsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4ECE7"/><stop offset="1" stop-color="#F8F5EC"/></linearGradient>
+    <linearGradient id="smsChartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BCD5C5" stop-opacity=".26"/><stop offset="1" stop-color="#BCD5C5" stop-opacity="0"/></linearGradient>
+    <path id="smsLeaf" d="M0 0C12-15 42-21 72-3C48 12 15 12 0 0Z"/>
+    <path id="smsRib" d="M4 0C24-5 46-7 68-3" fill="none"/>
+    <path id="smsDrop" d="M0 0C2.6 3.4 4.2 5.8 4.2 8A4.2 4.2 0 0 1-4.2 8C-4.2 5.8-2.6 3.4 0 0Z"/>
+
+    <!-- ===================== the pot on its weighing platform ===================== -->
+    <symbol id="sms-pot" viewBox="0 0 400 440">
+      <path d="M48 356L200 394V409L48 371Z" fill="#232a2b"/>
+      <path d="M200 394L352 356V371L200 409Z" fill="#15191a"/>
+      <path d="M48 356L200 318L352 356L200 394Z" fill="url(#smsPlat)"/>
+      <path d="M68 356L200 323L332 356L200 389Z" fill="url(#smsPlate)" stroke="#1d2224" stroke-width="1.4"/>
+      <path d="M68 356L200 389L332 356" fill="none" stroke="#a7b0ac" stroke-width="1" stroke-opacity=".5"/>
+      <path d="M48 356L200 394L352 356" fill="none" stroke="#8e9894" stroke-width="1.3" stroke-opacity=".6"/>
+      <ellipse cx="60" cy="372.5" rx="7" ry="2.6" fill="#0b0e0e"/>
+      <ellipse cx="200" cy="410.5" rx="8" ry="2.8" fill="#0b0e0e"/>
+      <ellipse cx="340" cy="372.5" rx="7" ry="2.6" fill="#0b0e0e"/>
+      <path d="M318 369C344 377 366 394 390 430" fill="none" stroke="#0f1212" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M318 369C344 377 366 394 390 430" fill="none" stroke="#5c6662" stroke-width="1" stroke-opacity=".6" transform="translate(-1 -1.2)"/>
+      <rect x="311" y="363" width="13" height="8.5" rx="2" fill="#2b3133" transform="rotate(-15 317 367)"/>
+      <ellipse cx="204" cy="356" rx="94" ry="22" fill="#0b0e0d" opacity=".5"/>
+      <path d="M104 196C101 262 110 322 117 352A83 21 0 0 0 283 352C290 322 299 262 296 196Z" fill="url(#smsBag)"/>
+      <g fill="none" stroke="#56605c" stroke-linecap="round" stroke-opacity=".42" stroke-width="1.6">
+        <path d="M146 224C143 262 148 304 146 366"/><path d="M241 226C245 262 239 306 243 370"/>
+        <path d="M122 234C130 248 128 262 124 276"/><path d="M271 238C266 252 270 268 276 282"/>
+        <path d="M188 232C192 280 186 330 190 372" stroke-opacity=".22"/>
+      </g>
+      <path d="M117 352A83 21 0 0 0 283 352" fill="none" stroke="#3b4441" stroke-width="1.4" stroke-opacity=".7"/>
+      <ellipse cx="200" cy="196" rx="96" ry="28" fill="#090b0a"/>
+      <ellipse cx="200" cy="205" rx="89" ry="23" style="fill:var(--sms-medium,#7b5b3e)"/>
+      <ellipse cx="200" cy="205" rx="89" ry="23" fill="url(#smsMediumShade)"/>
+      <g fill="#4a3322" opacity=".55"><circle cx="150" cy="203" r="1.6"/><circle cx="172" cy="214" r="1.3"/><circle cx="231" cy="198" r="1.5"/><circle cx="258" cy="212" r="1.2"/><circle cx="206" cy="219" r="1.4"/><circle cx="130" cy="209" r="1.1"/><circle cx="274" cy="202" r="1.3"/><circle cx="188" cy="194" r="1.1"/><circle cx="244" cy="220" r="1"/></g>
+      <g fill="#b89572" opacity=".35"><circle cx="160" cy="209" r="1.2"/><circle cx="220" cy="207" r="1.1"/><circle cx="264" cy="207" r="1"/><circle cx="140" cy="201" r="1"/><circle cx="198" cy="212" r="1"/></g>
+      <ellipse cx="200" cy="196" rx="96" ry="28" fill="none" stroke="#2c3431" stroke-width="6.5"/>
+      <path d="M105 201A96 28 0 0 0 295 201" fill="none" stroke="#66716c" stroke-width="2" stroke-opacity=".75"/>
+      <g fill="none" stroke="#3d6a39" stroke-linecap="round">
+        <path d="M200 208C198 172 204 142 199 112C196 90 198 74 196 58" stroke-width="5"/>
+        <path d="M199 154C186 142 174 132 162 124" stroke-width="3.2"/><path d="M200 134C214 122 226 110 238 102" stroke-width="3.2"/>
+        <path d="M198 102C190 96 180 89 172 84" stroke-width="2.6"/><path d="M199 110C204 102 209 95 214 90" stroke-width="2.6"/>
+      </g>
+      <g stroke="#cfe6bf" stroke-opacity=".45" stroke-width="1.1">
+        <g transform="translate(199 182) rotate(152) scale(.78)"><use href="#smsLeaf" fill="url(#smsLeafA)" stroke="none"/><use href="#smsRib"/></g>
+        <g transform="translate(201 174) rotate(22) scale(.84)"><use href="#smsLeaf" fill="url(#smsLeafA)" stroke="none"/><use href="#smsRib"/></g>
+        <g transform="translate(163 126) rotate(198) scale(.96)"><use href="#smsLeaf" fill="url(#smsLeafB)" stroke="none"/><use href="#smsRib"/></g>
+        <g transform="translate(166 131) rotate(146) scale(.72)"><use href="#smsLeaf" fill="url(#smsLeafA)" stroke="none"/><use href="#smsRib"/></g>
+        <g transform="translate(237 103) rotate(-18) scale(.98)"><use href="#smsLeaf" fill="url(#smsLeafB)" stroke="none"/><use href="#smsRib"/></g>
+        <g transform="translate(233 108) rotate(34) scale(.74)"><use href="#smsLeaf" fill="url(#smsLeafA)" stroke="none"/><use href="#smsRib"/></g>
+        <g transform="translate(173 85) rotate(212) scale(.8)"><use href="#smsLeaf" fill="url(#smsLeafB)" stroke="none"/><use href="#smsRib"/></g>
+        <g transform="translate(213 91) rotate(-38) scale(.74)"><use href="#smsLeaf" fill="url(#smsLeafB)" stroke="none"/><use href="#smsRib"/></g>
+        <g transform="translate(196 60) rotate(-104) scale(.7)"><use href="#smsLeaf" fill="url(#smsLeafB)" stroke="none"/><use href="#smsRib"/></g>
+        <g transform="translate(198 63) rotate(-58) scale(.66)"><use href="#smsLeaf" fill="url(#smsLeafA)" stroke="none"/><use href="#smsRib"/></g>
+      </g>
+      <path d="M0 134C46 131 92 150 127 171C137 177 143 183 148 191" fill="none" stroke="#131615" stroke-width="4" stroke-linecap="round"/>
+      <path d="M0 134C46 131 92 150 127 171C137 177 143 183 148 191" fill="none" stroke="#5a6460" stroke-width="1" stroke-opacity=".55" transform="translate(0 -1.3)"/>
+      <path d="M146 188L152 215L157 188Z" fill="#1d2120"/>
+      <rect x="141" y="181" width="19" height="8" rx="2.6" fill="#2a2f2d"/>
+    </symbol>
+
+    <!-- ===================== weather mast ===================== -->
+    <symbol id="sms-mast" viewBox="0 0 200 560">
+      <rect x="95" y="36" width="10" height="512" rx="2" fill="url(#smsWhite)" stroke="#b8c0ba" stroke-width="1"/>
+      <rect x="80" y="544" width="40" height="8" rx="2" fill="#aab2ac"/>
+      <path d="M88 36A12 12 0 0 1 112 36Z" fill="#eef1ee" stroke="#aeb7b1"/>
+      <rect x="92" y="36" width="16" height="6" fill="#dfe3df"/>
+      <rect x="16" y="66" width="168" height="7" rx="3" fill="url(#smsWhite)" stroke="#b8c0ba"/>
+      <rect x="23" y="44" width="5" height="24" fill="#d6dbd6" stroke="#aab3ad"/>
+      <path d="M25.5 44L7 40M25.5 44L44 40M25.5 44V33" stroke="#9aa39c" stroke-width="1.4"/>
+      <g fill="#f7f8f5" stroke="#9aa39c" stroke-width="1.1"><circle cx="6" cy="40" r="6"/><circle cx="45" cy="40" r="6"/><circle cx="25.5" cy="31" r="5"/></g>
+      <g fill="#c3cac4"><path d="M6 34A6 6 0 0 0 6 46Z"/><path d="M45 34A6 6 0 0 1 45 46Z"/></g>
+      <circle cx="25.5" cy="44" r="3.6" fill="#e9ece8" stroke="#9aa39c"/>
+      <rect x="171" y="46" width="5" height="22" fill="#d6dbd6" stroke="#aab3ad"/>
+      <path d="M150 46H198" stroke="#8e978f" stroke-width="3" stroke-linecap="round"/>
+      <path d="M144 46L156 39V53Z" fill="#8e978f"/>
+      <path d="M186 36L200 40V52L186 56Z" fill="#f2f4f0" stroke="#9aa39c"/>
+      <rect x="40" y="150" width="58" height="5" rx="2" fill="#dde1dc"/>
+      <g fill="url(#smsWhite)" stroke="#b3bbb5" stroke-width="1"><ellipse cx="40" cy="146" rx="19" ry="4.5"/><ellipse cx="40" cy="155" rx="19" ry="4.5"/><ellipse cx="40" cy="164" rx="19" ry="4.5"/><ellipse cx="40" cy="173" rx="19" ry="4.5"/><ellipse cx="40" cy="182" rx="19" ry="4.5"/><ellipse cx="40" cy="191" rx="18" ry="4"/></g>
+      <rect x="102" y="262" width="54" height="5" rx="2" fill="#dde1dc"/>
+      <path d="M140 232H176L172 246H144Z" fill="#f1f3ef" stroke="#aab3ad"/>
+      <rect x="143" y="246" width="30" height="42" rx="3" fill="url(#smsWhite)" stroke="#aab3ad"/>
+      <ellipse cx="158" cy="232" rx="18" ry="4" fill="#cfd5d0" stroke="#aab3ad"/>
+    </symbol>
+
+    <!-- ===================== soil probe ===================== -->
+    <symbol id="sms-probe" viewBox="0 0 80 190">
+      <g stroke="#c7ccc9" stroke-width="3" stroke-linecap="round"><path d="M22 96V180"/><path d="M31 96V184"/><path d="M40 96V186"/><path d="M49 96V184"/><path d="M58 96V180"/></g>
+      <rect x="12" y="46" width="56" height="52" rx="6" fill="#1a1e1d"/>
+      <rect x="18" y="54" width="44" height="26" rx="3" fill="#1f9fb4" opacity=".9"/>
+      <rect x="33" y="30" width="14" height="18" rx="3" fill="#1a1e1d"/>
+      <path d="M40 30C40 16 44 8 56 2" fill="none" stroke="#111413" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- ===================== line icons (24px, drawn in currentColor) ===================== -->
+    <symbol id="i-solar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h12.5l2.6 8.5H5.1Z"/><path d="M3.8 8.2h12.6M7.2 4l1.8 8.5M11.1 4l2.2 8.5"/><path d="M10.6 12.5v6M7.5 18.5h6.2"/><rect x="16.6" y="15.2" width="5" height="5.3" rx=".9"/><path d="M18.4 15.2v-1M19.8 15.2v-1"/></symbol>
+    <symbol id="i-lora" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="1.7"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8M5.5 5.5a9.2 9.2 0 0 0 0 13M18.5 5.5a9.2 9.2 0 0 1 0 13"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4M6.2 12.5l3.2-3.2 2.6 2.1 5.4-5.2"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17.5h19l-1.6 3H4.1Z"/><path d="M7.4 17.5 6.6 10h10.8l-.8 7.5"/><path d="M12 10V6.3"/><path d="M12 6.8C10.6 4.9 8.5 4.8 7.3 5.3c1 1.4 2.9 2.2 4.7 1.5ZM12 6.3c1.3-2 3.4-2.2 4.7-1.7-1 1.4-2.9 2.3-4.7 1.7Z"/></symbol>
+    <symbol id="i-probe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="3" width="9" height="7" rx="1.6"/><path d="M9.5 10v10.5M12 10v11.5M14.5 10v10.5M12 3V1.3"/><path d="M2.5 13.5h4M17.5 13.5h4" stroke-dasharray="1.6 1.8"/></symbol>
+    <symbol id="i-cloudsun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19.5h9.6a3.8 3.8 0 0 0 .4-7.58A5.4 5.4 0 0 0 7.6 13a3.3 3.3 0 0 0 .4 6.5Z"/><path d="M6.4 9.3A3.4 3.4 0 0 1 12.6 7M9.2 2.5v1.3M3.6 7.9h1.3M4.9 4l.9.9M13.5 4l-.9.9"/></symbol>
+    <symbol id="i-logger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.2"/><rect x="8.5" y="7.5" width="7" height="7" rx="1"/><path d="M10.5 5.3v2.2M13.5 5.3v2.2M10.5 14.5v2.2M13.5 14.5v2.2M6.3 10h2.2M6.3 12.5h2.2M15.5 10h2.2M15.5 12.5h2.2"/></symbol>
+    <symbol id="i-gateway" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 13V7.5M17 13V7.5"/><path d="M4.7 5.4a3.2 3.2 0 0 1 4.6 0M14.7 5.4a3.2 3.2 0 0 1 4.6 0"/><path d="M7 16.5h.01M10.5 16.5h.01M14 16.5h3.5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19.5h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.6 11.3 4.1 4.1 0 0 0 7 19.5Z"/><path d="M9.2 15.8l2.1-2.1 2 1.5 2.8-2.9"/></symbol>
+    <symbol id="i-grower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3.3 20.5c.6-3.5 2.9-5.8 5.7-5.8 1.4 0 2.6.5 3.6 1.3"/><rect x="14.4" y="10" width="6.6" height="11" rx="1.5"/><path d="M16.8 18.6h1.8"/></symbol>
+    <symbol id="i-valve" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15.5h5.5M16.5 15.5H22"/><rect x="7.5" y="12" width="9" height="7" rx="1.5"/><path d="M12 12V8.2"/><path d="M8.6 6.3h6.8"/><path d="M12 21.2v.3"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.3c3.1 3.9 5.6 7.1 5.6 10.1a5.6 5.6 0 0 1-11.2 0c0-3 2.5-6.2 5.6-10.1Z"/><path d="M9.3 14a2.8 2.8 0 0 0 2.2 2.6"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16.5h18"/><path d="M6.5 7.5l3.8 5.2 3-2.3 6.2 6.3"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M10 20V5M15 20v-7M20 20V8M2.5 20.5h19"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5v-5.2a6 6 0 0 1 12 0v5.2l1.6 2.2H4.4Z"/><path d="M10 21a2.1 2.1 0 0 0 4 0"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5C4.5 11 9.8 5.4 19.8 4.3 18.6 13.9 13 19.5 4.5 19.5Z"/><path d="M4.5 19.5c3.2-4.4 6.4-7.6 10.5-10.3"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 12h18M12 3.5v17"/></symbol>
+    <symbol id="i-tower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9.5 8 21.5M12 9.5l4 12M9.3 17.5h5.4"/><circle cx="12" cy="7.5" r="1.6"/><path d="M8.3 4a5.2 5.2 0 0 0 0 7M15.7 4a5.2 5.2 0 0 1 0 7"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 8l-9 4.5L3 8Z"/><path d="M3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.8 9.4v10.1h12.4V9.4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.2H10.2L5.6 19.8v-4.1H4Z"/><path d="M8 9.8h8M8 12.6h5"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.28-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.18.2-.35.23-.65.08-.3-.15-1.25-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.6.14-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51H7.9c-.2 0-.52.07-.8.37-.27.3-1.03 1.02-1.03 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.09.54 4.14 1.58 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.44c6.55 0 11.89-5.33 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h2.9l1.5 3.7-1.9 1.2a11.6 11.6 0 0 0 5 5l1.2-1.9 3.7 1.5v2.9a1.7 1.7 0 0 1-1.9 1.7A15.8 15.8 0 0 1 4.5 5.4 1.7 1.7 0 0 1 6.2 3.5Z"/></symbol>
+  </defs>
+</svg>
+<div class="env" aria-hidden="true"></div>
+<a class="skip" href="#main" data-ms="Terus ke kandungan">Skip to content</a>
+<nav class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="JP Global Engineering, home">
+    <img src="assets/jpglobal-logo-v2.webp" alt="JP Global Engineering" width="400" height="193">
+  </a>
+  <div class="pages">
+    <a class="pg" href="index.html" data-ms="Utama">Home</a>
+    <a class="pg" href="jpiot.html" aria-current="page" data-mega="jpiot" aria-expanded="false" aria-controls="mega-jpiot" data-ms="JPIoT">JPIoT<span class="car" aria-hidden="true"></span></a>
+    <a class="pg" href="services.html" data-mega="services" aria-expanded="false" aria-controls="mega-services" data-ms="Perkhidmatan">Services<span class="car" aria-hidden="true"></span></a>
+    <a class="pg" href="about.html" data-ms="Tentang">About</a>
+    <a class="pg" href="contact.html" data-ms="Hubungi">Contact</a>
+  </div>
+  <div class="acts">
+    <button class="langbtn" id="lang" type="button" aria-label="Switch language">
+      <b id="langnow">EN</b><span>/</span><span id="langnext">BM</span>
+    </button>
+    <a class="navcta" href="contact.html" data-ms="Hubungi kami">Talk to us</a>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</nav>
+<div class="mega" id="mega-jpiot">
+  <div class="megawrap">
+    <div class="megacards">
+      <a class="mcard" href="product-agriculture.html">
+        <span class="art"><img src="assets/card-jpiot.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Sistem Pertanian Pintar">Smart Agriculture System</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="product-soil.html">
+        <span class="art"><img src="assets/card-soil.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Penguji Tanah Pintar 7 dalam 1">Smart 7-in-1 Soil Tester</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="product-pest.html">
+        <span class="art"><img src="assets/card-pest.jpg" alt="" width="800" height="600" loading="lazy"></span>
+        <span class="nm" data-ms="Pengesanan Perosak AI">AI Pest Detection</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+    </div>
+    <div class="megaside">
+      <div class="hd" data-ms="Sistem itu">The system</div>
+      <a href="product-agriculture.html#how" data-ms="Cara ia berfungsi">How it works</a>
+      <a href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+      <a href="jpiot.html" data-ms="Peta liputan">Coverage maps</a>
+      <a href="contact.html" data-ms="Tempah lawatan tapak">Book a site visit</a>
+    </div>
+  </div>
+</div>
+<div class="mega" id="mega-services">
+  <div class="megawrap">
+    <div class="megacards">
+      <a class="mcard" href="service-solar.html">
+        <span class="art"><img src="assets/sv-tile-solar.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Tenaga Solar dan Boleh Baharu">Solar and Renewable Energy</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-electrical.html">
+        <span class="art"><img src="assets/sv-tile-electrical.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Elektrik dan Kejuruteraan">Electrical and Engineering</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-greenhouse.html">
+        <span class="art"><img src="assets/sv-tile-greenhouse.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Pemasangan Rumah Hijau">Greenhouse Installation</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+      <a class="mcard" href="service-training.html">
+        <span class="art"><img src="assets/sv-tile-training.jpg" alt="" width="900" height="675" loading="lazy"></span>
+        <span class="nm" data-ms="Latihan dan Ceramah">Training and Talks</span>
+        <span class="go" data-ms="Lihat">Learn</span>
+      </a>
+    </div>
+    <div class="megaside">
+      <div class="hd" data-ms="Juga daripada kami">Also from us</div>
+      <a href="services.html" data-ms="Semua perkhidmatan">All services</a>
+      <a href="about.html#recognition" data-ms="Pengiktirafan dan rakan">Recognition and partners</a>
+      <a href="contact.html" data-ms="Minta sebut harga">Ask for a quotation</a>
+    </div>
+  </div>
+</div>
+<div class="megaveil" id="megaveil"></div>
+<div class="sheet" id="sheet">
+  <div class="grp"><a class="top" href="index.html"><span>01</span><em style="font-style:normal" data-ms="Utama">Home</em></a>
+  </div>
+  <div class="grp"><a class="top" href="jpiot.html"><span>02</span><em style="font-style:normal" data-ms="JPIoT">JPIoT</em></a>
+    <div class="subs">
+      <a href="product-agriculture.html" data-ms="Sistem Pertanian Pintar">Smart Agriculture System</a>
+      <a href="product-soil.html" data-ms="Penguji Tanah Pintar 7 dalam 1">Smart 7-in-1 Soil Tester</a>
+      <a href="product-pest.html" data-ms="Pengesanan Perosak AI">AI Pest Detection</a>
+      <a class="deep" href="product-agriculture.html#how" data-ms="Cara ia berfungsi">How it works</a>
+      <a class="deep" href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+      <a class="deep" href="jpiot.html" data-ms="Peta liputan">Coverage maps</a>
+      <a class="deep" href="contact.html" data-ms="Tempah lawatan tapak">Book a site visit</a>
+    </div>
+  </div>
+  <div class="grp"><a class="top" href="services.html"><span>03</span><em style="font-style:normal" data-ms="Perkhidmatan">Services</em></a>
+    <div class="subs">
+      <a href="service-solar.html" data-ms="Tenaga Solar dan Boleh Baharu">Solar and Renewable Energy</a>
+      <a href="service-electrical.html" data-ms="Elektrik dan Kejuruteraan">Electrical and Engineering</a>
+      <a href="service-greenhouse.html" data-ms="Pemasangan Rumah Hijau">Greenhouse Installation</a>
+      <a href="service-training.html" data-ms="Latihan dan Ceramah">Training and Talks</a>
+      <a class="deep" href="services.html" data-ms="Semua perkhidmatan">All services</a>
+      <a class="deep" href="about.html#recognition" data-ms="Pengiktirafan dan rakan">Recognition and partners</a>
+      <a class="deep" href="contact.html" data-ms="Minta sebut harga">Ask for a quotation</a>
+
+
+
+
+
+    </div>
+  </div>
+  <div class="grp"><a class="top" href="about.html"><span>04</span><em style="font-style:normal" data-ms="Tentang">About</em></a>
+  </div>
+  <div class="grp"><a class="top" href="contact.html"><span>05</span><em style="font-style:normal" data-ms="Hubungi">Contact</em></a>
+  </div>
+</div>
+<main id="main" tabindex="-1">
+
+<!-- ==========================================================================
+     01 / HERO
+     The picture is the site's existing station visualisation (blue enclosure,
+     after Poster 1), so it carries a "Product visualisation" note. The pot on
+     the platform is drawn, and says so. Swap in the generated hero by changing
+     the two <source> files and the <img> (see monitoring-page/README.md).
+     ========================================================================== -->
+<section class="sms-hero" id="hero" aria-labelledby="sms-title">
+  <picture class="sms-hero-media">
+    <source media="(max-width: 760px)" srcset="assets/sms-hero-m-v1.webp" type="image/webp">
+    <source srcset="assets/sms-hero-v1.webp" type="image/webp">
+    <img src="assets/sol-monitoring.jpg" width="1600" height="1000" fetchpriority="high" decoding="async"
+         alt="Product visualisation of a JPiOT monitoring station in a crop field: a blue enclosure and a solar panel on a pole, weather instruments above them and soil probes in the ground"
+         data-ms-alt="Visualisasi produk stesen pemantauan JPiOT di ladang tanaman: kotak biru dan panel solar pada tiang, instrumen cuaca di atasnya dan prob tanah di dalam tanah">
+  </picture>
+  <p class="sms-hero-note" data-ms="Visualisasi produk">Product visualisation</p>
+  <div class="sms-hero-in">
+    <div class="sms-hero-copy">
+      <p class="sms-eyebrow" data-ms="JPiOT / Sistem Pemantauan Pintar">JPiOT / Smart Monitoring System</p>
+      <h1 class="sms-h1" id="sms-title" data-ms="Tanah. Cuaca. Berat.<span>Satu paparan bersambung.</span>">Soil. Weather. Weight.<span>One connected view.</span></h1>
+      <p class="sms-hero-lede" data-ms="Himpunkan bacaan tanah, cuaca setempat dan perubahan berat untuk menyokong keputusan pengairan dan pengurusan tanaman yang lebih bermaklumat.">Bring soil readings, local weather and weight changes together to support more informed irrigation and crop-management decisions.</p>
+      <p class="sms-badge"><svg aria-hidden="true"><use href="#i-scale"/></svg><span data-ms="Penderia berat disertakan">Weight sensor included</span></p>
+      <div class="sms-cta">
+        <a class="btn btn-1" href="contact.html" data-ms="Tempah penilaian tapak">Book a site assessment</a>
+        <a class="btn sms-btn-ghost" href="#overview" data-ms="Terokai sistem">Explore the system</a>
+      </div>
+      <figure class="sms-hero-inset">
+        <svg viewBox="0 0 400 440" aria-hidden="true"><use href="#sms-pot"/></svg>
+        <figcaption>
+          <b data-ms="Platform timbang sel beban">Load-cell weighing platform</b>
+          <span class="sms-tag" data-ms="Susunan ilustrasi">Illustrative setup</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="sms-strip">
+  <ul aria-label="At a glance" data-ms-label="Sepintas lalu">
+    <li><svg aria-hidden="true"><use href="#i-solar"/></svg><span data-ms="Kuasa solar + bateri">Solar power + battery</span></li>
+    <li><svg aria-hidden="true"><use href="#i-lora"/></svg><span data-ms="Sambungan LoRa">LoRa connectivity</span></li>
+    <li><svg aria-hidden="true"><use href="#i-dash"/></svg><span data-ms="Papan pemuka jarak jauh">Remote dashboard</span></li>
+    <li class="is-inc"><svg aria-hidden="true"><use href="#i-scale"/></svg><span data-ms="Penderia berat disertakan">Included weight sensor</span></li>
+  </ul>
+</div>
+
+<!-- ==========================================================================
+     02 / THREE COMPLEMENTARY SIGNALS
+     ========================================================================== -->
+<section class="sms-sec sms-ov" id="overview" aria-labelledby="ov-title">
+  <div class="sms-wrap">
+    <header class="sms-head split rise">
+      <div>
+        <p class="sms-k" data-ms="Tiga isyarat yang saling melengkapi">Three complementary signals</p>
+        <h2 class="sms-h2" id="ov-title" data-ms="Setiap isyarat menerangkan yang lain.">Each signal explains the others.</h2>
+      </div>
+      <p class="sms-lede" data-ms="Angka kelembapan lebih bermakna di sebelah hujan yang mengubahnya, dan perubahan berat lebih bermakna di sebelah kedua-duanya. Stesen ini menghimpunkan ketiga-tiganya dalam satu paparan supaya boleh dibaca bersama.">A moisture figure means more beside the rain that changed it, and a weight change means more beside both. The station brings all three into one view, so they can be read together.</p>
+    </header>
+
+    <ol class="sms-sig">
+      <li class="sms-sig-row rise" data-sig="soil">
+        <div class="sms-sig-id">
+          <figure class="sms-vig sms-vig-soil" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <rect width="200" height="200" fill="url(#smsSoil)"/>
+              <rect width="200" height="60" fill="#EAE3D2"/>
+              <g fill="#5d4330" opacity=".55"><circle cx="30" cy="96" r="2"/><circle cx="170" cy="120" r="2.4"/><circle cx="96" cy="170" r="2"/><circle cx="60" cy="150" r="1.6"/><circle cx="182" cy="176" r="1.8"/><circle cx="18" cy="182" r="2.2"/></g>
+              <g fill="none" stroke="#EADBC0" stroke-opacity=".6" stroke-linecap="round">
+                <path d="M62 62C60 80 66 96 60 118C56 134 60 150 54 170" stroke-width="2.2"/>
+                <path d="M61 78C48 88 40 100 26 108M62 92C76 102 86 110 92 128M60 116C46 126 40 140 34 156M58 134C68 142 72 156 80 166" stroke-width="1.4"/>
+                <path d="M26 108C20 114 16 124 12 130M92 128C96 138 104 144 108 156M34 156C30 164 28 172 22 178" stroke-width="1"/>
+              </g>
+              <g fill="#9ED0EA" opacity=".5"><circle cx="44" cy="96" r="2.4"/><circle cx="80" cy="112" r="2"/><circle cx="118" cy="98" r="2.2"/><circle cx="104" cy="140" r="1.8"/><circle cx="150" cy="150" r="2.2"/></g>
+              <path d="M0 60H200" stroke="#56703F" stroke-width="3"/>
+              <g stroke="#6E8B4B" stroke-width="2" stroke-linecap="round"><path d="M10 60l-3-9M14 60l1-11M20 60l4-8M170 60l-3-8M176 60l1-10M184 60l4-7M100 60l-2-7M104 60l2-8"/></g>
+              <path d="M62 60C61 48 63 40 62 30" stroke="#3d6a39" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <g transform="translate(62 44) rotate(200) scale(.42)"><use href="#smsLeaf" fill="url(#smsLeafA)"/></g>
+              <g transform="translate(62 38) rotate(-20) scale(.46)"><use href="#smsLeaf" fill="url(#smsLeafB)"/></g>
+              <g transform="translate(62 31) rotate(-100) scale(.34)"><use href="#smsLeaf" fill="url(#smsLeafB)"/></g>
+              <use href="#sms-probe" x="111" y="6" width="58" height="138"/>
+            </svg>
+          </figure>
+          <div>
+            <span class="sms-sig-n">01</span>
+            <h3 class="sms-sig-name" data-ms="Tanah">Soil</h3>
+            <p class="sms-sig-where" data-ms="Di zon akar">In the root zone</p>
+          </div>
+        </div>
+        <div class="sms-sig-col">
+          <h4 class="sms-mini" data-ms="Apa yang diukur">What it measures</h4>
+          <p data-ms="Kelembapan, suhu, pH (keasidan), kekonduksian elektrik (EC, petunjuk garam dan nutrien terlarut), nitrogen, fosforus dan kalium.">Moisture, temperature, pH (acidity), electrical conductivity (EC, a guide to dissolved salts and nutrients), nitrogen, phosphorus and potassium.</p>
+        </div>
+        <div class="sms-sig-col">
+          <h4 class="sms-mini" data-ms="Apa yang membantu anda fahami">What it helps you understand</h4>
+          <p data-ms="Keadaan tempat akar tumbuh: sama ada zon akar basah atau semakin kering, panas atau sejuk, dan bagaimana keasidan, tahap garam dan nutrien utamanya berubah dari semasa ke semasa.">What the roots are growing in: whether the root zone is wet or drying, warm or cool, and how its acidity, salt level and main nutrients change over time.</p>
+        </div>
+      </li>
+
+      <li class="sms-sig-row rise" data-sig="weather">
+        <div class="sms-sig-id">
+          <figure class="sms-vig sms-vig-weather" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <rect width="200" height="200" fill="url(#smsSky)"/>
+              <g fill="#fff" opacity=".85"><ellipse cx="150" cy="150" rx="34" ry="11"/><ellipse cx="168" cy="141" rx="20" ry="12"/><ellipse cx="36" cy="182" rx="30" ry="9"/></g>
+              <use href="#sms-mast" x="12" y="14" width="176" height="493"/>
+            </svg>
+          </figure>
+          <div>
+            <span class="sms-sig-n">02</span>
+            <h3 class="sms-sig-name" data-ms="Cuaca">Weather</h3>
+            <p class="sms-sig-where" data-ms="Di atas tanaman">Above the crop</p>
+          </div>
+        </div>
+        <div class="sms-sig-col">
+          <h4 class="sms-mini" data-ms="Apa yang diukur">What it measures</h4>
+          <p data-ms="Kelajuan dan arah angin, suhu udara, kelembapan udara, hujan, cahaya, tekanan udara, karbon dioksida (CO&#8322;) dan ozon.">Wind speed and direction, air temperature, humidity, rainfall, light, air pressure, carbon dioxide (CO&#8322;) and ozone.</p>
+          <p class="sms-fine" data-ms="Tekanan udara dan ozon bergantung pada instrumen yang dipasang pada stesen anda.">Air pressure and ozone depend on the instruments fitted to your station.</p>
+        </div>
+        <div class="sms-sig-col">
+          <h4 class="sms-mini" data-ms="Apa yang membantu anda fahami">What it helps you understand</h4>
+          <p data-ms="Sama ada hujan sudah pun menyiram, dan betapa panas, terang, kering dan berangin hari itu: keadaan yang menentukan secepat mana tanah dan tanaman kehilangan air.">Whether rain has already done the watering, and how hot, bright, dry and windy the day is: the conditions that decide how fast soil and plants lose water.</p>
+        </div>
+      </li>
+
+      <li class="sms-sig-row rise" data-sig="weight">
+        <div class="sms-sig-id">
+          <figure class="sms-vig sms-vig-weight" aria-hidden="true">
+            <svg viewBox="0 0 200 200"><use href="#sms-pot" x="4" y="-4" width="192" height="211"/></svg>
+          </figure>
+          <div>
+            <span class="sms-sig-n">03</span>
+            <h3 class="sms-sig-name" data-ms="Berat">Weight</h3>
+            <p class="sms-sig-where"><span data-ms="Di atas platform">On the platform</span><span class="sms-inc-tag" data-ms="Disertakan">Included</span></p>
+          </div>
+        </div>
+        <div class="sms-sig-col">
+          <h4 class="sms-mini" data-ms="Apa yang diukur">What it measures</h4>
+          <p data-ms="Jumlah beban di atas platform sel beban: bekas, media tanaman, pokok dan air bersama-sama.">The total load on a load-cell platform: the container, growing medium, plant and water together.</p>
+        </div>
+        <div class="sms-sig-col">
+          <h4 class="sms-mini" data-ms="Apa yang membantu anda fahami">What it helps you understand</h4>
+          <p data-ms="Berapa banyak berat yang bertambah pada pasu atau polibeg yang ditimbang apabila disiram, dan secepat mana ia kering antara siraman.">How much a weighed pot or grow bag gains when it is watered, and how quickly it dries between waterings.</p>
+          <a href="#weight" data-ms="Lihat cara penderia berat berfungsi">See how the weight sensor works</a>
+        </div>
+      </li>
+    </ol>
+    <a class="sms-sig-end rise" href="#readings"><i aria-hidden="true"></i><span data-ms="Satu paparan bersambung bagi ladang">One connected view of the farm</span></a>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     03 / THE INCLUDED WEIGHT SENSOR
+     An illustrative day, with the client's example figures. The drawing and the
+     chart both follow the three buttons; nothing here is live.
+     ========================================================================== -->
+<section class="sms-sec sms-w" id="weight" data-cine data-cine-flat aria-labelledby="w-title">
+  <div class="sms-wrap">
+    <header class="sms-head split sms-w-head rise">
+      <div>
+      <p class="sms-badge sms-badge-dark"><svg aria-hidden="true"><use href="#i-scale"/></svg><span data-ms="Penderia berat sel beban disertakan">Included load-cell weight sensor</span></p>
+      <h2 class="sms-h2" id="w-title" data-ms="Satu lagi cara memahami perubahan air.">Another way to understand water changes.</h2>
+      </div>
+      <p class="sms-lede" data-ms="Platform timbang di bawah pasu atau polibeg merekod perubahan pada jumlah beban. Apabila dilihat bersama waktu pengairan, kelembapan tanah dan cuaca, trendnya membantu anda memahami corak penyiraman dan pengeringan.">A weighing platform beneath a pot or grow bag records changes in the combined load. Viewed alongside irrigation events, soil moisture and weather, the trend helps you understand watering and drying patterns.</p>
+    </header>
+
+    <div class="sms-w-grid">
+      <figure class="sms-w-vis rise" id="w-vis" data-state="before">
+        <div class="sms-w-art">
+          <svg viewBox="-10 -14 420 468" role="img" aria-labelledby="w-vis-t">
+            <title id="w-vis-t" data-ms="Ilustrasi: polibeg dengan pokok muda di atas platform timbang sel beban, dengan paip titis masuk ke dalamnya.">Illustration: a grow bag with a young plant standing on a load-cell weighing platform, with a drip line into the bag.</title>
+            <use href="#sms-pot"/>
+          </svg>
+          <!-- water in, water out, water up: small layers over the drawing, so they
+               animate without repainting it (positions are in drawing units, em) -->
+          <div class="sms-fx" aria-hidden="true">
+            <i class="fx-sun"><svg viewBox="-26 -26 52 52"><circle r="17" fill="#F2C46A"/><path d="M0-28v-8M0 28v8M-28 0h-8M28 0h8M-20-20l-5-5M20 20l5 5M-20 20l-5 5M20-20l5-5" stroke="#F2C46A" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></svg></i>
+            <i class="fx-drop d1"></i><i class="fx-drop d2"></i><i class="fx-drop d3"></i>
+            <i class="fx-drain d1"></i><i class="fx-drain d2"></i>
+            <i class="fx-vap v1"><svg viewBox="-7 -44 14 46"><path d="M0 0c-7-8 5-14-1-22s5-13 0-20"/></svg></i>
+            <i class="fx-vap v2"><svg viewBox="-7 -44 14 46"><path d="M0 0c-7-8 5-14-1-22s5-13 0-20"/></svg></i>
+            <i class="fx-vap v3"><svg viewBox="-7 -44 14 46"><path d="M0 0c-7-8 5-14-1-22s5-13 0-20"/></svg></i>
+            <i class="fx-vap v4"><svg viewBox="-7 -44 14 46"><path d="M0 0c-7-8 5-14-1-22s5-13 0-20"/></svg></i>
+            <i class="fx-vap v5"><svg viewBox="-7 -44 14 46"><path d="M0 0c-7-8 5-14-1-22s5-13 0-20"/></svg></i>
+          </div>
+        </div>
+        <div class="sms-w-read" id="w-read" aria-hidden="true">
+          <span data-ms="Beban diukur">Measured load</span>
+          <b class="sms-fade" id="w-read-v">4.28 kg</b>
+          <i class="sms-fade" id="w-read-t">08:00</i>
+        </div>
+        <figcaption><span class="sms-tag" data-ms="Susunan ilustrasi">Illustrative setup</span></figcaption>
+      </figure>
+
+      <div class="sms-w-demo rise">
+        <div class="sms-tabs" role="tablist" aria-label="Moments in the example day" data-ms-label="Detik dalam hari contoh" id="w-tabs">
+          <button type="button" role="tab" id="wt-before" aria-controls="w-panel" aria-selected="true" data-state="before" data-ms="Sebelum disiram">Before watering</button>
+          <button type="button" role="tab" id="wt-after" aria-controls="w-panel" aria-selected="false" tabindex="-1" data-state="after" data-ms="Selepas disiram">After watering</button>
+          <button type="button" role="tab" id="wt-later" aria-controls="w-panel" aria-selected="false" tabindex="-1" data-state="later" data-ms="Kemudian hari itu">Later in the day</button>
+        </div>
+
+        <figure class="sms-chart" id="w-chart" data-state="before" aria-labelledby="w-chart-t">
+          <div class="sms-chart-hd">
+            <p class="sms-chart-t" id="w-chart-t" data-ms="Beban diukur sepanjang satu hari contoh">Measured load through one example day</p>
+            <p class="sms-chart-leg" aria-hidden="true"><span><i></i><span data-ms="Jumlah beban diukur">Total measured load</span></span><span><i class="ev"></i><span data-ms="Pengairan">Irrigation</span></span></p>
+          </div>
+          <div class="sms-plot-wrap" aria-hidden="true">
+            <span class="sms-yunit">kg</span>
+            <div class="sms-yax"><span style="top:0%">4.8</span><span style="top:16.667%">4.7</span><span style="top:33.333%">4.6</span><span style="top:50%">4.5</span><span style="top:66.667%">4.4</span><span style="top:83.333%">4.3</span><span style="top:100%">4.2</span></div>
+            <div class="sms-plot">
+              <svg viewBox="0 0 1000 500" preserveAspectRatio="none">
+                <g class="grid"><path d="M0 83.33H1000M0 166.67H1000M0 250H1000M0 333.33H1000M0 416.67H1000M166.67 0V500M333.33 0V500M500 0V500M666.67 0V500M833.33 0V500"/></g>
+                <rect class="ev-irr" x="83.33" y="0" width="41.67" height="500"/>
+                <rect class="ev-drain" x="125" y="0" width="41.67" height="500"/>
+                <path class="area" d="M83.3 433.3L125 100L166.7 200L583.3 266.7L916.7 366.7V500H83.3Z"/>
+                <path class="ln" d="M83.3 433.3L125 100L166.7 200L583.3 266.7L916.7 366.7"/>
+                <path class="seg seg-before" d="M0 433.3H83.3V500" stroke-dasharray="6 6"/>
+                <path class="seg seg-after" d="M83.3 433.3L125 100L166.7 200"/>
+                <path class="seg seg-later" d="M166.7 200L583.3 266.7L916.7 366.7"/>
+              </svg>
+              <span class="sms-ev" style="left:8.333%;top:-26px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c3.3 4.2 6 7.6 6 10.8a6 6 0 0 1-12 0c0-3.2 2.7-6.6 6-10.8Z"/></svg><span data-ms="Pengairan 08:00">Irrigation 08:00</span></span>
+              <span class="sms-ev sms-ev-drain" style="left:12.5%"><span data-ms="Saliran">Drainage</span></span>
+              <span class="sms-pt p-800" style="--x:8.333%;--y:86.667%"></span>
+              <span class="sms-pt p-830" style="--x:12.5%;--y:20%"></span>
+              <span class="sms-pt p-900" style="--x:16.667%;--y:40%"></span>
+              <span class="sms-pt p-1400" style="--x:58.333%;--y:53.333%"></span>
+              <span class="sms-pt p-1800" style="--x:91.667%;--y:73.333%"></span>
+              <span class="sms-pl pl-800 l-r" style="--x:8.333%;--y:86.667%"><b>4.28 kg</b><small>08:00</small></span>
+              <span class="sms-pl pl-830 l-ur" style="--x:12.5%;--y:20%"><b>4.68 kg</b><small>08:30</small></span>
+              <span class="sms-pl pl-900 l-dr" style="--x:16.667%;--y:40%"><b>4.56 kg</b><small>09:00</small></span>
+              <span class="sms-pl pl-1400 l-u" style="--x:58.333%;--y:53.333%"><b>4.48 kg</b><small>14:00</small></span>
+              <span class="sms-pl pl-1800 l-dl" style="--x:91.667%;--y:73.333%"><b>4.36 kg</b><small>18:00</small></span>
+            </div>
+            <div class="sms-xax"><span style="left:0%">07:00</span><span style="left:16.667%">09:00</span><span style="left:33.333%">11:00</span><span style="left:50%">13:00</span><span style="left:66.667%">15:00</span><span style="left:83.333%">17:00</span><span style="left:100%">19:00</span><b class="sms-xunit" data-ms="Masa">Time</b></div>
+          </div>
+          <div class="vh"><table>
+            <caption data-ms="Data contoh: beban diukur sepanjang satu hari">Example data: measured load through one day</caption>
+            <thead><tr><th scope="col" data-ms="Masa">Time</th><th scope="col" data-ms="Beban diukur">Measured load</th><th scope="col" data-ms="Peristiwa">Event</th></tr></thead>
+            <tbody>
+              <tr><td>08:00</td><td>4.28 kg</td><td data-ms="Sebelum pengairan">Before irrigation</td></tr>
+              <tr><td>08:30</td><td>4.68 kg</td><td data-ms="Selepas pengairan">Following irrigation</td></tr>
+              <tr><td>09:00</td><td>4.56 kg</td><td data-ms="Selepas sedikit saliran">After some drainage</td></tr>
+              <tr><td>14:00</td><td>4.48 kg</td><td></td></tr>
+              <tr><td>18:00</td><td>4.36 kg</td><td></td></tr>
+            </tbody>
+          </table></div>
+        </figure>
+
+        <div class="sms-w-panel" id="w-panel" role="tabpanel" aria-labelledby="wt-before" tabindex="0">
+          <div class="sms-w-state" data-state="before">
+            <h3 data-ms="08:00 &middot; 4.28 kg &middot; sebelum disiram">08:00 &middot; 4.28 kg &middot; before watering</h3>
+            <p data-ms="Titik permulaan. Sebelum pengairan, platform menampung bekas, media tanaman, pokok dan air yang masih ditakung media dari sebelumnya.">The starting point. Before irrigation, the platform carries the container, growing medium, plant and whatever water the medium still holds from earlier.</p>
+          </div>
+          <div class="sms-w-state" data-state="after">
+            <h3 data-ms="08:30 &middot; 4.68 kg, kemudian 4.56 kg pada 09:00">08:30 &middot; 4.68 kg, then 4.56 kg at 09:00</h3>
+            <p data-ms="Pengairan menambah kira-kira 0.40 kg. Itu air yang masuk ke dalam media, bukan pertumbuhan pokok. Dalam setengah jam berikutnya beban turun semula 0.12 kg apabila air berlebihan mengalir keluar.">Irrigation adds about 0.40 kg. That is water entering the medium, not plant growth. Over the next half hour the load falls back by 0.12 kg as excess water drains out.</p>
+          </div>
+          <div class="sms-w-state" data-state="later">
+            <h3 data-ms="14:00 &middot; 4.48 kg, 18:00 &middot; 4.36 kg">14:00 &middot; 4.48 kg, 18:00 &middot; 4.36 kg</h3>
+            <p data-ms="Sepanjang hari beban terus turun, sebanyak 0.20 kg antara 09:00 dan 18:00, apabila air menyejat dari media dan keluar melalui daun. Dibaca bersama suhu, kelembapan udara dan kelembapan tanah, kecerunan ini menunjukkan secepat mana pasu menjadi kering.">Through the day the load keeps falling, by 0.20 kg between 09:00 and 18:00, as water evaporates from the medium and leaves through the plant&rsquo;s leaves. Read against temperature, humidity and soil moisture, the slope shows how quickly the pot is drying.</p>
+          </div>
+        </div>
+        <p class="sms-demo-note" data-ms="Demonstrasi ilustrasi dengan data contoh. Bukan bacaan langsung atau antara muka kawalan.">Illustrative demonstration with example data. Not a live reading or a control interface.</p>
+      </div>
+    </div>
+
+    <div class="sms-w-more">
+      <div class="sms-w-adv rise">
+        <h3 data-ms="Apa yang trend ini bantu anda lakukan">What the trend helps you do</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-drop"/></svg><span data-ms="Lihat perubahan berat yang berkaitan dengan penyiraman.">See weight changes associated with watering.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-trend"/></svg><span data-ms="Perhatikan corak pengeringan antara waktu pengairan.">Observe drying patterns between irrigation events.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-compare"/></svg><span data-ms="Bandingkan berat, kelembapan dan cuaca semasa menyemak jadual pengairan atau fertigasi.">Compare weight, moisture and weather when reviewing irrigation or fertigation schedules.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-bell"/></svg><span data-ms="Kenal pasti perubahan luar biasa yang perlu diperiksa, jika amaran telah dikonfigurasi.">Identify unusual changes that deserve inspection, where alerts are configured.</span></li>
+        </ul>
+      </div>
+      <details class="sms-what rise">
+        <summary><span data-ms="Apa sebenarnya yang ditimbang oleh penderia ini?">What does the sensor actually weigh?</span><i class="sms-pm" aria-hidden="true"></i></summary>
+        <div class="sms-a">
+          <p data-ms="&lt;b&gt;Semua yang ditampung oleh platform:&lt;/b&gt; bekas, media tanaman, pokok dan air yang ditakung. Ia mengukur jumlah beban itu, bukan pokok secara berasingan."><b>Everything the platform supports:</b> the container, the growing medium, the plant and the water they hold. It measures that total load, not the plant on its own.</p>
+          <p data-ms="&lt;b&gt;Tara&lt;/b&gt; membuang beban rujukan, seperti bekas kosong, daripada bacaan. Ia tidak mengasingkan biojisim pokok secara automatik."><b>Taring</b> removes a reference load, such as the empty container, from the reading. It does not isolate plant biomass automatically.</p>
+          <p data-ms="Jadi, kenaikan selepas disiram ialah air, bukan pertumbuhan. Penurunan boleh berpunca daripada penyejatan, transpirasi (air keluar melalui daun) dan saliran. Hujan, penuaian, pengendalian pasu dan perubahan pada susunan juga mengubah bacaan.">So a rise after watering is water, not growth. A fall can come from evaporation, from transpiration (water leaving through the leaves) and from drainage. Rain, harvesting, handling the pot and changes to the setup also change the reading.</p>
+          <p data-ms="Platform menunjukkan apa yang berubah, bukan sebabnya. Ia tidak mengukur penyerapan nutrien, pengambilan oleh akar, pertumbuhan biojisim atau hasil.">The platform shows what changed, not why. It does not measure nutrient absorption, root uptake, biomass growth or yield.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     04 / FARM READINGS: in place of "Dashboard and phone" since October 2026
+     ========================================================================== -->
+<!-- ==========================================================================
+     FARM READINGS: "A living view of the farm". Pasted by the product pages'
+     assemblers from farm-live/section.html; edit it there and rebuild, never here.
+     The same section as #readings on product-agriculture.html, with the site's
+     own shell (.sec.alt, .wrap, .kicker, .h2, .lede) so it reads the same on every
+     page. assets/farm-live.js fills the board from api/farm-readings.php, the
+     readings the server's scheduled task collected (live since October 2026). The
+     endpoint is set here AND on product-agriculture.html; change both, then rebuild
+     the pages (farm-live/README.md).
+     ========================================================================== -->
+<section class="sec alt" id="readings" aria-labelledby="fl-title">
+  <div class="wrap">
+    <div class="fl-head rise">
+      <div class="kicker" data-ms="Apa yang dipantau">What it watches</div>
+      <h2 class="h2" id="fl-title" data-ms="Gambaran ladang yang&nbsp;hidup.">A living view of the&nbsp;farm.</h2>
+      <p class="lede" data-ms="Ikuti bacaan terkini daripada penderia ladang kami yang bersambung.">Follow the latest readings from our connected farm sensors.</p>
+    </div>
+    <div class="fl-board" data-farm-live data-endpoint="api/farm-readings.php">
+      <div class="fl-bar"></div>
+      <p class="fl-note"></p>
+      <p class="fl-msg" role="status" aria-live="polite"></p>
+      <div class="fl-grid">
+        <article class="fl-panel" data-group="npk" aria-busy="true"></article>
+        <article class="fl-panel" data-group="tanks" aria-busy="true"></article>
+        <article class="fl-panel" data-group="water" aria-busy="true"></article>
+        <article class="fl-panel" data-group="weather" aria-busy="true"></article>
+      </div>
+      <p class="fl-foot" data-ms="Nilai dipaparkan seperti yang dilaporkan oleh setiap penderia, kecuali berat: dipaparkan dalam kilogram, dengan bacaan di bawah sifar sebagai 0&nbsp;kg.">Values appear as each sensor reports them, except weight: shown in kilograms, with a reading below zero as 0&nbsp;kg.</p>
+      <noscript><p class="fl-foot">Readings need JavaScript to load.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     WEIGHT SCALE: the scale's reading on its own, under the farm readings,
+     since October 2026
+     ========================================================================== -->
+<!-- ==========================================================================
+     WEIGHT SCALE: the load-cell scale's newest reading, on its own, between the
+     farm readings and the Telegram section. Pasted by the product pages'
+     assemblers from farm-live/weight.html; product-agriculture.html carries the
+     same copy between its farm-weight markers (python farm-live/weight.py agri).
+     Edit it here, never in a page.
+     It has no endpoint of its own: assets/farm-weight.js paints from what the
+     readings board above received (assets/farm-live.js shares every paint), so
+     the two never disagree and going live is still the board's one change.
+     ========================================================================== -->
+<section class="fw" id="scale" aria-labelledby="fw-title" data-farm-weight>
+  <div class="fw-wrap">
+    <div class="fw-head rise">
+      <div>
+        <div class="kicker" data-ms="Penimbang berat">Weight scale</div>
+        <h2 class="fw-h2" id="fw-title" data-ms="Terus dari penimbang.">Straight from the&nbsp;scale.</h2>
+      </div>
+      <p class="fw-lede" data-ms="Bacaan terkini daripada penimbang di ladang di atas, dipaparkan tersendiri. Penimbang menimbang semua yang berada di atas platformnya sekali gus: dalam susunan penanaman, bekas, media, tanaman dan air yang ditakung media, jadi penyiraman menaikkan bacaan dan pengeringan menurunkannya.">The newest reading from the weighing scale on the farm above, on its own. A scale weighs everything on its platform together: in a growing setup, the container, medium, crop and the water the medium holds, so watering raises the reading and drying brings it down.</p>
+    </div>
+    <figure class="fw-stage" aria-busy="true">
+      <div class="fw-top">
+        <p class="fw-farm"><span data-ms="Ladang">Farm</span> <b class="fw-name"></b></p>
+        <p class="fw-st"><i aria-hidden="true"></i><b></b><span></span></p>
+      </div>
+      <div class="fw-scale">
+        <p class="fw-read" aria-hidden="true"><span class="fw-v">&mdash;</span><span class="fw-u"></span></p>
+        <svg class="fw-plat" viewBox="0 0 1000 236" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="fw-g-top" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#46532E"/>
+              <stop offset=".55" stop-color="#2E3A1C"/>
+              <stop offset="1" stop-color="#222B15"/>
+            </linearGradient>
+            <linearGradient id="fw-g-sheen" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#F5EFE5" stop-opacity="0"/>
+              <stop offset=".42" stop-color="#F5EFE5" stop-opacity=".07"/>
+              <stop offset=".5" stop-color="#F5EFE5" stop-opacity=".13"/>
+              <stop offset=".58" stop-color="#F5EFE5" stop-opacity=".07"/>
+              <stop offset="1" stop-color="#F5EFE5" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="fw-g-front" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1D2512"/>
+              <stop offset="1" stop-color="#11160A"/>
+            </linearGradient>
+            <filter id="fw-f-soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+            <filter id="fw-f-glow" x="-50%" y="-400%" width="200%" height="900%"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+          <ellipse class="fw-floor" cx="500" cy="214" rx="468" ry="16" filter="url(#fw-f-soft)"/>
+          <g class="fw-feet"><rect x="74" y="190" width="34" height="16" rx="4"/><rect x="892" y="190" width="34" height="16" rx="4"/></g>
+          <g class="fw-plate">
+            <path class="fw-face" d="M138 66H862Q872 66 879 74L956 160Q962 168 950 168H50Q38 168 44 160L121 74Q128 66 138 66Z" fill="url(#fw-g-top)"/>
+            <path d="M138 66H862Q872 66 879 74L956 160Q962 168 950 168H50Q38 168 44 160L121 74Q128 66 138 66Z" fill="url(#fw-g-sheen)"/>
+            <path class="fw-inset" d="M170 80H830L902 156H98Z"/>
+            <ellipse class="fw-contact" cx="500" cy="122" rx="250" ry="17" filter="url(#fw-f-soft)"/>
+            <ellipse class="fw-ripple" cx="500" cy="122" rx="330" ry="34"/>
+            <path class="fw-front" d="M44 168H956V186Q956 194 948 194H52Q44 194 44 186Z" fill="url(#fw-g-front)"/>
+            <path class="fw-lip" d="M46 168.5H954"/>
+            <rect class="fw-led-glow" x="420" y="178" width="160" height="6" rx="3" filter="url(#fw-f-glow)"/>
+            <rect class="fw-led" x="420" y="178" width="160" height="6" rx="3"/>
+          </g>
+        </svg>
+      </div>
+      <figcaption class="fw-meta">
+        <span class="fw-when"></span>
+        <span class="fw-note"></span>
+      </figcaption>
+      <p class="vh fw-sr"></p>
+      <noscript><p class="fw-ns">The reading needs JavaScript to load.</p></noscript>
+    </figure>
+    <div class="fw-foot">
+      <a class="fw-go" href="sol-monitoring.html#weight"><span data-ms="Cara pemantauan berat berfungsi">How weight monitoring works</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     04A / FARM PULSE TELEGRAM SECTION
+     The approved component, supplied as telegram-farm-pulse.html. Its markup is
+     copied unchanged apart from data-ms attributes on the fixed editorial text
+     (none inside the chat); its styles are assets/farm-pulse.css and its script
+     assets/farm-pulse.js, both copied unchanged. One instance, initialised once.
+     ========================================================================== -->
+<section id="jp-farm-pulse" aria-labelledby="fp-title">
+ <div class="fp-layout">
+  <div class="fp-editorial">
+   <div class="fp-eyebrow" data-ms="JPiOT · Pemantauan Telegram">JPiOT · Telegram monitoring</div>
+   <h2 id="fp-title" data-ms="Ladang anda.&lt;br&gt;Data anda.&lt;br&gt;&lt;em&gt;Satu perbualan.&lt;/em&gt;">Your farm.<br>Your data.<br><em>One conversation.</em></h2>
+   <p class="fp-lead" data-ms="Semak keadaan yang penting, terus dari Telegram. Pilih satu sistem, buka satu penderia, dan lihat bacaan, status dan langkah seterusnya.">Check the conditions that matter, right from Telegram. Choose a system, open a sensor, and see its reading, status and next step.</p>
+   <button class="fp-primary" data-fp-action="start" data-ms="Terokai bot &lt;span aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;">Explore the bot <span aria-hidden="true">↗</span></button>
+   <p class="fp-caption" data-ms="Cuba demo interaktif. Tiada akaun Telegram diperlukan.">Try the interactive demo. No Telegram account needed.</p>
+   <ol class="fp-steps" aria-label="Bot navigation steps"><li data-ms="&lt;b&gt;01&lt;/b&gt;Pilih sistem"><b>01</b>Choose a system</li><li data-ms="&lt;b&gt;02&lt;/b&gt;Pilih penderia"><b>02</b>Select a sensor</li><li data-ms="&lt;b&gt;03&lt;/b&gt;Baca jawapan"><b>03</b>Read the response</li></ol>
+   <button class="fp-weight" data-fp-action="weight"><span class="fp-weight-icon" aria-hidden="true">⚖</span><span><strong data-ms="Pemantauan berat, disertakan.">Weight monitoring, included.</strong><small data-ms="Buka penderia berat untuk melihat bacaan terkininya dan masa ia diukur.">Open the weight sensor to see its latest reading and when it was measured.</small></span><span class="fp-arrow" aria-hidden="true">↗</span></button>
+  </div>
+  <div class="fp-shell" role="region" aria-label="Interactive Telegram bot demo">
+   <header class="fp-top"><span class="fp-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 3 10c-1 .4-1 1 .1 1.4l4.6 1.4 1.8 5.7c.2.7.6.8 1.1.3l2.5-2.4 4.6 3.4c.8.6 1.5.3 1.7-.7L22 4.3c.2-1-.2-1.6-1-1.3ZM9 12l10-6-8.1 7.5-.4 3.5L9 12Z"/></svg></span><div><strong>JP Demo(MAHA 2026)</strong><small>Farm Pulse · bot preview</small></div><button class="fp-reset" data-fp-action="reset" aria-label="Reset bot demo">Reset</button></header>
+   <div class="fp-demo"><span id="fp-mode">Live farm data</span><span id="fp-date"></span></div>
+   <div class="fp-chat" id="fp-chat"></div>
+   <div class="fp-foot" id="fp-notice" role="status" aria-live="polite">Interactive preview · No messages are sent to Telegram.</div>
+  </div>
+ </div>
+ <div class="fp-bottom"><span data-ms="&lt;b&gt;7 sistem. 31 bacaan penderia.&lt;/b&gt; Satu tempat untuk menerokainya."><b>7 systems. 31 sensor readings.</b> One place to explore them.</span><span data-ms="Bacaan daripada ladang demo kami. Susun atur bot daripada tangkapan skrin yang dibekalkan.">Readings from our demo farm. Bot layout from supplied screenshots.</span></div>
+</section>
+<div class="sms-fpnote">
+  <p data-ms="Tentang demo ini: ia memaparkan menu bot sebuah ladang demonstrasi, dengan bacaan terkini ladang itu. Ia bukan senarai kandungan setiap Sistem Pemantauan Pintar. Bot anda memaparkan sistem dan penderia yang dipasang dan dikonfigurasi di ladang anda, dan setiap bacaan membawa cap masanya sendiri.">About this demo: it shows one demonstration farm&rsquo;s bot menus, with that farm&rsquo;s latest readings. It is not a list of what every Smart Monitoring System includes. Your bot shows the systems and sensors installed and configured on your farm, and each reading carries its own timestamp.</p>
+</div>
+
+<!-- ==========================================================================
+     05 / HOW THE SYSTEM CONNECTS
+     ========================================================================== -->
+<section class="sms-sec sms-cx" id="connect" data-cine data-cine-flat aria-labelledby="cx-title">
+  <div class="sms-wrap">
+    <header class="sms-head split rise">
+      <div>
+        <p class="sms-k" data-ms="Bagaimana sistem bersambung">How the system connects</p>
+        <h2 class="sms-h2" id="cx-title" data-ms="Dari ladang ke skrin anda.">From the field to your screen.</h2>
+      </div>
+      <p class="sms-lede" data-ms="Bacaan bergerak secara berperingkat, dari penderia di ladang ke papan pemuka yang anda semak. Kawalan pengairan ialah langkah berasingan yang pilihan.">Readings travel in stages, from the sensors in the field to the dashboard you check. Control of irrigation is a separate, optional step.</p>
+    </header>
+    <p class="sms-cx-grp rise" data-ms="Pemantauan">Monitoring</p>
+    <ol class="sms-cx-flow stag">
+      <li class="sms-cx-node"><span class="sms-cx-ico"><svg aria-hidden="true"><use href="#i-probe"/></svg></span><span class="sms-cx-n">01</span>
+        <h3 data-ms="Penderia tanah, cuaca dan berat">Soil, weather and weight sensors</h3>
+        <p data-ms="Membaca zon akar, udara di atas tanaman dan pasu yang ditimbang.">Read the root zone, the air above the crop and the weighed pot.</p><i class="pulse" aria-hidden="true"></i></li>
+      <li class="sms-cx-node"><span class="sms-cx-ico"><svg aria-hidden="true"><use href="#i-logger"/></svg></span><span class="sms-cx-n">02</span>
+        <h3 data-ms="Pengawal ladang dan perekod data">Field controller and data logger</h3>
+        <p data-ms="Mengumpul bacaan di stesen, dikuasakan oleh panel solar dan baterinya.">Collects the readings at the station, powered by its solar panel and battery.</p><i class="pulse" aria-hidden="true"></i></li>
+      <li class="sms-cx-node is-link"><span class="sms-cx-ico"><svg aria-hidden="true"><use href="#i-lora"/></svg></span><span class="sms-cx-n">03</span>
+        <h3 data-ms="Pautan ladang LoRa">LoRa field link</h3>
+        <p data-ms="Radio jarak jauh berkuasa rendah yang membawa bacaan merentasi ladang.">Long-range, low-power radio that carries readings across the farm.</p><i class="pulse" aria-hidden="true"></i></li>
+      <li class="sms-cx-node"><span class="sms-cx-ico"><svg aria-hidden="true"><use href="#i-gateway"/></svg></span><span class="sms-cx-n">04</span>
+        <h3 data-ms="Get laluan atau sambungan internet yang dikonfigurasi">Gateway or configured internet connection</h3>
+        <p data-ms="Menerima pautan radio dan menghantar bacaan ke internet. LoRa sahaja tidak menyediakan akses internet.">Receives the radio link and forwards readings to the internet. LoRa alone does not provide internet access.</p><i class="pulse" aria-hidden="true"></i></li>
+      <li class="sms-cx-node"><span class="sms-cx-ico"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><span class="sms-cx-n">05</span>
+        <h3 data-ms="Papan pemuka awan">Cloud dashboard</h3>
+        <p data-ms="Menyimpan bacaan dan memaparkannya di komputer atau telefon.">Keeps the readings and shows them on a computer or phone.</p><i class="pulse" aria-hidden="true"></i></li>
+      <li class="sms-cx-node"><span class="sms-cx-ico"><svg aria-hidden="true"><use href="#i-grower"/></svg></span><span class="sms-cx-n">06</span>
+        <h3 data-ms="Penanam menyemak bacaan">Grower reviews readings</h3>
+        <p data-ms="Anda membanding, memutuskan dan bertindak: bila hendak mengairi, apa yang perlu diperiksa.">You compare, decide and act: when to irrigate, what to inspect.</p></li>
+    </ol>
+    <div class="sms-cx-opt rise">
+      <p class="sms-cx-grp" data-ms="Pilihan, berasingan daripada pemantauan">Optional, separate from monitoring</p>
+      <div class="sms-cx-node"><span class="sms-cx-ico"><svg aria-hidden="true"><use href="#i-valve"/></svg></span>
+        <div><span class="sms-cx-n">07</span>
+        <h3 data-ms="Integrasi kawalan pilihan">Optional control integration</h3>
+        <p data-ms="Kawalan pengairan atau fertigasi, dengan pengawal, injap atau pam yang sesuai serta konfigurasi.">Irrigation or fertigation control, with suitable controllers, valves or pumps and configuration.</p></div></div>
+    </div>
+    <div class="sms-cx-notes">
+      <div class="rise">
+        <h3 data-ms="Tentang jarak 5 km">About the 5 km range</h3>
+        <p data-ms="Pautan LoRa mencapai sehingga 5 km dalam keadaan luar bandar terbuka yang sesuai. Bentuk muka bumi, pokok, bangunan dan ketinggian antena boleh memendekkannya, jadi liputan sebenar disemak untuk tapak anda.">The LoRa link reaches up to 5 km in suitable open rural conditions. Terrain, trees, buildings and antenna height can all shorten it, so actual coverage is checked for your site.</p>
+      </div>
+      <div class="rise">
+        <h3 data-ms="Pemantauan bukan automasi">Monitoring is not automation</h3>
+        <p data-ms="Sistem pemantauan melaporkan bacaan. Membuka injap atau menghidupkan pam memerlukan pengawal, penggerak dan konfigurasi yang sesuai. Tiada apa yang mengubah pengairan anda secara automatik melainkan ia telah disediakan dan disahkan untuk tapak anda.">The monitoring system reports readings. Opening a valve or starting a pump needs suitable controllers, actuators and configuration. Nothing changes your irrigation automatically unless that has been set up and confirmed for your site.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     06 / WHAT IS INCLUDED
+     A schematic, not a product photograph: parts are drawn after Poster 1 and
+     placed for legibility. Each number is a button; its detail shows beside it.
+     ========================================================================== -->
+<section class="sms-sec sms-inc" id="included" aria-labelledby="inc-title">
+  <div class="sms-wrap">
+    <header class="sms-head split rise">
+      <div>
+        <p class="sms-k" data-ms="Apa yang disertakan">What is included</p>
+        <h2 class="sms-h2" id="inc-title" data-ms="Setiap bahagian stesen, dan fungsinya.">Every part of the station, and what it does.</h2>
+      </div>
+      <p class="sms-lede" data-ms="Enam bahagian fizikal, termasuk platform timbang. Di bawahnya: apa yang anda akses, dan apa yang bergantung pada konfigurasi tapak anda.">Six physical parts, the weighing platform among them. Below them: what you get access to, and what depends on how your site is configured.</p>
+    </header>
+    <div class="sms-inc-grid">
+      <figure class="sms-inc-fig rise" id="inc-fig" data-active="solar">
+        <div class="sms-inc-art">
+        <svg viewBox="0 0 640 680" role="img" aria-labelledby="inc-svg-t">
+          <title id="inc-svg-t" data-ms="Susun atur skematik stesen: panel solar dan kotak kawalan pada satu tiang dengan antena LoRa, tiang cuaca berasingan, prob tanah di dalam tanah dan pasu di atas platform timbang, semuanya berkabel ke kotak kawalan.">Schematic layout of the station: a solar panel and control enclosure on one pole with a LoRa antenna, a separate weather mast, a soil probe in the ground and a pot on a weighing platform, all cabled to the enclosure.</title>
+          <rect width="640" height="560" fill="url(#smsSky)"/>
+          <g stroke="#1F5A47" stroke-opacity=".07" stroke-width="1"><path d="M0 80H640M0 160H640M0 240H640M0 320H640M0 400H640M0 480H640M80 0V556M160 0V556M240 0V556M320 0V556M400 0V556M480 0V556M560 0V556"/></g>
+          <path d="M0 528C110 518 220 524 330 516S540 522 640 512V560H0Z" fill="#D9E4D2"/>
+          <rect y="556" width="640" height="124" fill="url(#smsSoil)"/>
+          <g fill="#4a3624" opacity=".6"><circle cx="40" cy="600" r="2.4"/><circle cx="120" cy="640" r="2"/><circle cx="330" cy="610" r="2.2"/><circle cx="420" cy="650" r="2.6"/><circle cx="520" cy="598" r="2"/><circle cx="600" cy="640" r="2.4"/><circle cx="270" cy="664" r="1.8"/></g>
+          <path d="M0 556H640" stroke="#56703F" stroke-width="3"/>
+          <g stroke="#6E8B4B" stroke-width="2" stroke-linecap="round"><path d="M14 556l-3-9M19 556l1-11M25 556l4-8M262 556l-3-8M268 556l1-10M430 556l-2-8M436 556l2-9M600 556l-3-9M606 556l1-11M612 556l4-8"/></g>
+
+          <!-- cables, kept neutral: they belong to every part -->
+          <g fill="none" stroke="#1d2321" stroke-width="3" stroke-linecap="round" opacity=".75">
+            <path d="M302 409C300 440 292 470 272 486C258 497 246 500 235 502"/>
+            <path d="M244 566C270 568 312 566 324 552L328 420C328 413 332 409 340 409"/>
+            <path d="M378 409C382 470 396 540 432 552L528 552"/>
+          </g>
+
+          <!-- 5 weather instruments -->
+          <g class="sms-part part-weather"><use href="#sms-mast" x="440" y="4" width="200" height="560"/></g>
+          <!-- station pole -->
+          <g transform="translate(230 4)">
+            <rect x="104" y="30" width="12" height="514" rx="2" fill="url(#smsPole)"/>
+            <rect x="86" y="544" width="48" height="8" rx="2" fill="#2a2f2d"/>
+            <path d="M110 118V96M104 110l22-10" stroke="#4a524e" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <!-- 1 solar panel -->
+          <g class="sms-part part-solar" transform="translate(230 4)">
+            <g transform="rotate(-14 110 70)">
+              <rect x="20" y="30" width="180" height="96" rx="4" fill="#c8ced0"/>
+              <rect x="25" y="35" width="170" height="86" rx="2" fill="url(#smsCells)"/>
+              <g stroke="#7f98cc" stroke-opacity=".45" stroke-width="1"><path d="M25 56.5H195M25 78H195M25 99.5H195"/><path d="M46.3 35V121M67.5 35V121M88.8 35V121M110 35V121M131.3 35V121M152.5 35V121M173.8 35V121"/></g>
+              <path d="M27 37h53l-36 82H27Z" fill="#fff" opacity=".07"/>
+            </g>
+          </g>
+          <!-- 2 controller and data logger -->
+          <g class="sms-part part-logger" transform="translate(230 4)">
+            <rect x="44" y="236" width="132" height="160" rx="7" fill="url(#smsBox)"/>
+            <rect x="44" y="236" width="132" height="160" rx="7" fill="none" stroke="#0f2a66" stroke-width="2"/>
+            <g fill="none" stroke="#8fb1f0" stroke-opacity=".28" stroke-width="1.2"><path d="M54 380h26l12-12h28M160 250v26l-12 12v24M58 252h16l12 12M130 384l12-12h24"/><circle cx="120" cy="368" r="2.5"/><circle cx="148" cy="312" r="2.5"/><circle cx="86" cy="264" r="2.5"/></g>
+            <image href="assets/jpiot-mark.png" x="62" y="288" width="96" height="46" preserveAspectRatio="xMidYMid meet"/>
+            <rect x="171" y="276" width="5" height="22" rx="2" fill="#0f2a66"/><rect x="171" y="336" width="5" height="22" rx="2" fill="#0f2a66"/>
+            <g fill="#1a1d1c"><rect x="66" y="396" width="12" height="9" rx="2"/><rect x="104" y="396" width="12" height="9" rx="2"/><rect x="142" y="396" width="12" height="9" rx="2"/></g>
+          </g>
+          <!-- 3 LoRa antenna -->
+          <g class="sms-part part-lora" transform="translate(230 4)">
+            <ellipse cx="66" cy="233" rx="14" ry="4.5" fill="#141716"/>
+            <rect x="63.5" y="160" width="5" height="74" rx="2.5" fill="#1b1f1e"/>
+            <circle cx="66" cy="160" r="4" fill="#1b1f1e"/>
+            <g fill="none" stroke="#2D6E57" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M52 150a20 20 0 0 1 28 0M46 142a29 29 0 0 1 40 0"/></g>
+          </g>
+          <!-- 4 soil probe -->
+          <g class="sms-part part-probe"><use href="#sms-probe" x="190" y="500" width="64" height="152"/></g>
+          <!-- 6 weighing platform -->
+          <g class="sms-part part-weight"><use href="#sms-pot" x="30" y="329" width="220" height="242"/></g>
+        </svg>
+        <button type="button" class="sms-hs" data-part="solar" style="--x:53.1%;--y:12.4%" aria-pressed="true" aria-controls="inc-panel"><span class="dot" aria-hidden="true">1</span><span class="lbl" data-ms="Panel solar dan bateri">Solar panel and battery</span></button>
+        <button type="button" class="sms-hs" data-part="logger" style="--x:53.1%;--y:53.8%" aria-pressed="false" aria-controls="inc-panel"><span class="dot" aria-hidden="true">2</span><span class="lbl" data-ms="Pengawal dan perekod data">Controller and data logger</span></button>
+        <button type="button" class="sms-hs lbl-left" data-part="lora" style="--x:45.6%;--y:26.8%" aria-pressed="false" aria-controls="inc-panel"><span class="dot" aria-hidden="true">3</span><span class="lbl" data-ms="Komunikasi LoRa">LoRa communications</span></button>
+        <button type="button" class="sms-hs" data-part="probe" style="--x:34.7%;--y:90.2%" aria-pressed="false" aria-controls="inc-panel"><span class="dot" aria-hidden="true">4</span><span class="lbl" data-ms="Prob tanah">Soil probe</span></button>
+        <button type="button" class="sms-hs lbl-left" data-part="weather" style="--x:84.4%;--y:19.4%" aria-pressed="false" aria-controls="inc-panel"><span class="dot" aria-hidden="true">5</span><span class="lbl" data-ms="Instrumen cuaca">Weather instruments</span></button>
+        <button type="button" class="sms-hs" data-part="weight" style="--x:21.9%;--y:68.5%" aria-pressed="false" aria-controls="inc-panel"><span class="dot" aria-hidden="true">6</span><span class="lbl" data-ms="Platform penderia berat &middot; Disertakan">Weight-sensor platform &middot; Included</span></button>
+        </div>
+        <figcaption data-ms="Susun atur skematik. Pemasangan dan kedudukan ditetapkan untuk setiap tapak.">Schematic layout. Mounting and positions are set for each site.</figcaption>
+      </figure>
+
+      <div class="sms-inc-panel rise" id="inc-panel" aria-live="polite">
+        <article class="sms-inc-item" data-part="solar">
+          <p class="sms-inc-cat"><b>1 / 6</b><span data-ms="Peralatan fizikal">Physical equipment</span></p>
+          <h3 data-ms="Panel solar dan bateri">Solar panel and battery</h3>
+          <p data-ms="Panel mengecas bateri di dalam kotak, jadi stesen menjana kuasanya sendiri di ladang tanpa bekalan elektrik utama. Bateri membolehkannya terus berfungsi semasa cuaca mendung dan waktu malam selagi ada cas.">The panel charges a battery inside the enclosure, so the station powers itself in the field without a mains supply. The battery keeps it working through cloudy spells and the night while it holds charge.</p>
+        </article>
+        <article class="sms-inc-item" data-part="logger">
+          <p class="sms-inc-cat"><b>2 / 6</b><span data-ms="Peralatan fizikal">Physical equipment</span></p>
+          <h3 data-ms="Pengawal dan perekod data">Controller and data logger</h3>
+          <p data-ms="Kotak kalis cuaca menempatkan pengawal solar, modul LoRa, perekod data dan bateri. Ia mengumpul bacaan setiap penderia dan menghantarnya.">The weatherproof enclosure holds the solar controller, LoRa module, data logger and battery. It gathers every sensor&rsquo;s readings and passes them on.</p>
+        </article>
+        <article class="sms-inc-item" data-part="lora">
+          <p class="sms-inc-cat"><b>3 / 6</b><span data-ms="Peralatan fizikal">Physical equipment</span></p>
+          <h3 data-ms="Komunikasi LoRa">LoRa communications</h3>
+          <p data-ms="Radio dan antena LoRa menghantar bacaan merentasi ladang ke get laluan: jarak jauh dan kuasa rendah.">A LoRa radio and antenna send the readings across the farm to a gateway: long range, low power.</p>
+          <p class="sms-fine" data-ms="Sehingga 5 km dalam keadaan luar bandar terbuka yang sesuai; liputan sebenar bergantung pada tapak.">Up to 5 km in suitable open rural conditions; actual coverage depends on the site.</p>
+        </article>
+        <article class="sms-inc-item" data-part="probe">
+          <p class="sms-inc-cat"><b>4 / 6</b><span data-ms="Peralatan fizikal">Physical equipment</span></p>
+          <h3 data-ms="Prob tanah">Soil probe</h3>
+          <p data-ms="Dipasang di zon akar. Membaca kelembapan, suhu, pH, kekonduksian elektrik, nitrogen, fosforus dan kalium.">Set in the root zone. Reads moisture, temperature, pH, electrical conductivity, nitrogen, phosphorus and potassium.</p>
+        </article>
+        <article class="sms-inc-item" data-part="weather">
+          <p class="sms-inc-cat"><b>5 / 6</b><span data-ms="Peralatan fizikal">Physical equipment</span></p>
+          <h3 data-ms="Instrumen cuaca">Weather instruments</h3>
+          <p data-ms="Dipasang di atas tanaman: kelajuan dan arah angin, suhu udara, kelembapan udara, hujan, cahaya dan CO&#8322;.">Mounted above the crop: wind speed and direction, air temperature, humidity, rainfall, light and CO&#8322;.</p>
+          <p class="sms-fine" data-ms="Tekanan udara dan ozon bergantung pada instrumen yang dipasang.">Air pressure and ozone depend on the instruments fitted.</p>
+        </article>
+        <article class="sms-inc-item" data-part="weight">
+          <p class="sms-inc-cat"><b>6 / 6</b><span data-ms="Peralatan fizikal">Physical equipment</span><span class="sms-inc-tag" data-ms="Disertakan">Included</span></p>
+          <h3 data-ms="Platform penderia berat">Weight-sensor platform</h3>
+          <p data-ms="Platform sel beban di bawah pasu atau polibeg. Ia merekod jumlah beban bekas, media tanaman, pokok dan air, jadi penyiraman dan pengeringan kelihatan sebagai perubahan berat.">A load-cell platform under a pot or grow bag. It records the total load of container, growing medium, plant and water, so watering and drying show up as changes in weight.</p>
+        </article>
+        <p class="sms-inc-hint" data-ms="Pilih nombor pada lukisan untuk melihat fungsi setiap bahagian.">Select a number on the drawing to see what each part does.</p>
+      </div>
+    </div>
+
+    <div class="sms-inc-more">
+      <div class="sms-inc-box rise">
+        <h3><span class="sms-inc-ic"><svg aria-hidden="true"><use href="#i-dash"/></svg></span><span data-ms="Akses perisian">Software access</span></h3>
+        <p data-ms="Cara anda melihat bacaan.">How you see the readings.</p>
+        <span class="sms-inc-chip" data-ms="Dengan setiap stesen">With every station</span>
+        <ul>
+          <li data-ms="Papan pemuka awan, di komputer atau telefon.">Cloud dashboard, on a computer or phone.</li>
+          <li data-ms="Bacaan melalui bot Telegram Farm Pulse, untuk sensor yang dipasang.">Readings through the Farm Pulse Telegram bot, for the sensors installed.</li>
+          <li data-ms="Tanya kami tentang pemasangan, sokongan dan sebarang terma langganan sebelum membuat tempahan.">Ask us about installation, support and any subscription terms before you order.</li>
+        </ul>
+      </div>
+      <div class="sms-inc-box cfg rise">
+        <h3><span class="sms-inc-ic"><svg aria-hidden="true"><use href="#i-sliders"/></svg></span><span data-ms="Bergantung pada konfigurasi anda">Depends on your configuration</span></h3>
+        <p data-ms="Dipersetujui semasa penilaian tapak.">Agreed during the site assessment.</p>
+        <span class="sms-inc-chip" data-ms="Setiap ladang berbeza">Farm by farm</span>
+        <ul>
+          <li data-ms="Instrumen tekanan udara dan ozon.">Air pressure and ozone instruments.</li>
+          <li data-ms="Get laluan dan sambungan internet.">Gateway and internet connection.</li>
+          <li data-ms="Amaran, dan siapa yang menerimanya.">Alerts, and who receives them.</li>
+          <li data-ms="Zon dan penderia tambahan.">Additional zones and sensors.</li>
+          <li data-ms="Kawalan pengairan atau fertigasi.">Irrigation or fertigation control.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     07 / PRACTICAL APPLICATIONS
+     The client's own farm photographs, captioned only with what is in frame.
+     They illustrate a setting, not an installation of this system.
+     ========================================================================== -->
+<section class="sms-sec sms-uses" id="applications" aria-labelledby="app-title">
+  <div class="sms-wrap">
+    <header class="sms-head split rise">
+      <div>
+        <p class="sms-k" data-ms="Di mana ia sesuai">Where it fits</p>
+        <h2 class="sms-h2" id="app-title" data-ms="Tiga suasana, tiga cara membacanya.">Three settings, three ways to read it.</h2>
+      </div>
+      <p class="sms-lede" data-ms="Stesen yang sama menyokong keputusan yang berbeza, bergantung pada cara anda bercucuk tanam.">The same station supports different decisions, depending on how you grow.</p>
+    </header>
+    <div class="sms-app-grid">
+      <article class="sms-use sms-use-a rise">
+        <figure>
+          <img src="assets/sms-app-field-v1.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Maize growing in open ground under a cloudy sky, with a drip line along the row" data-ms-alt="Jagung tumbuh di tanah terbuka di bawah langit berawan, dengan paip titis di sepanjang barisan">
+          <figcaption data-ms="Jagung di tanah terbuka, dengan paip titis di sepanjang barisan">Maize in open ground, with a drip line along the row</figcaption>
+        </figure>
+        <div class="sms-use-tx">
+          <p class="sms-use-sig"><span data-ms="Cuaca">Weather</span><span data-ms="Tanah">Soil</span></p>
+          <h3 data-ms="Ladang terbuka">Outdoor farms</h3>
+          <p data-ms="&lt;b&gt;Gabungkan konteks cuaca dan zon akar.&lt;/b&gt; Lihat sama ada hujan sampai ke akar sebelum pengairan seterusnya, dan bagaimana panas serta angin mengeringkan tanah."><b>Combine weather and root-zone context.</b> See whether rain reached the roots before the next irrigation, and how heat and wind dry the soil.</p>
+        </div>
+      </article>
+      <article class="sms-use sms-use-b rise">
+        <figure>
+          <img src="assets/sms-app-growbags-v2.webp" width="1464" height="1856" loading="lazy" decoding="async" alt="A white grow bag standing on a weighing platform between the other bags in the row, its plant tied to an overhead wire" data-ms-alt="Polibeg putih berdiri di atas platform penimbang di antara polibeg lain dalam barisan, pokoknya diikat pada dawai di atas">
+          <figcaption data-ms="Polibeg di atas platform penimbang, di tengah barisan">A grow bag on a weighing platform, in the middle of the row</figcaption>
+        </figure>
+        <div class="sms-use-tx">
+          <p class="sms-use-sig"><span data-ms="Berat">Weight</span><span data-ms="Tanah">Soil</span></p>
+          <h3 data-ms="Polibeg, tanaman pasu dan rumah hijau">Grow bags, potted crops and greenhouses</h3>
+          <p data-ms="&lt;b&gt;Perhatikan perubahan berat bersama penyiraman dan kelembapan.&lt;/b&gt; Pasu yang ditimbang menunjukkan berapa banyak setiap pengairan menambah dan secepat mana media kering."><b>Observe weight changes alongside watering and moisture.</b> The weighed pot shows how much each irrigation adds and how quickly the medium dries.</p>
+        </div>
+      </article>
+      <article class="sms-use sms-use-c rise">
+        <figure>
+          <img src="assets/sms-app-zones-v1.webp" width="1080" height="810" loading="lazy" decoding="async" alt="Beds of grow bags under a rain shelter, with a bay number painted on the wall behind them" data-ms-alt="Batas polibeg di bawah pelindung hujan, dengan nombor petak dicat pada dinding di belakangnya">
+          <figcaption data-ms="Batas polibeg di bawah pelindung hujan, dengan nombor petak di dinding">Beds of grow bags under a rain shelter, with a bay number on the wall</figcaption>
+        </figure>
+        <div class="sms-use-tx">
+          <p class="sms-use-sig"><span data-ms="Mengikut zon">By zone</span></p>
+          <h3 data-ms="Beberapa zon tanaman">Multiple growing zones</h3>
+          <p data-ms="&lt;b&gt;Susun dan bandingkan ukuran jika konfigurasi menyokongnya,&lt;/b&gt; supaya satu batas boleh dibaca berbanding batas lain."><b>Organise and compare measurements where the configuration supports it,</b> so one bed can be read against another.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     08 / INSTALLATION JOURNEY
+     Timings, visits and after-sales terms are not stated: they are for the
+     business to confirm (see the handover list).
+     ========================================================================== -->
+<section class="sms-sec sms-ins" id="install" aria-labelledby="ins-title">
+  <div class="sms-wrap">
+    <header class="sms-head split rise">
+      <div>
+        <p class="sms-k" data-ms="Perjalanan pemasangan">Installation journey</p>
+        <h2 class="sms-h2" id="ins-title" data-ms="Empat langkah, dari lawatan pertama hingga bacaan harian.">Four steps, from first visit to daily readings.</h2>
+      </div>
+      <p class="sms-lede" data-ms="Setiap tapak berbeza, jadi konfigurasi dipersetujui bersama anda selepas penilaian.">Every site is different, so the configuration is agreed with you after the assessment.</p>
+    </header>
+    <ol class="sms-steps stag">
+      <li class="sms-step"><span class="no">01</span>
+        <h3 data-ms="Nilai tapak">Assess the site</h3>
+        <p data-ms="Kami meneliti tanaman, susun atur, tempat stesen dan platform timbang patut diletakkan, dan bagaimana pautan radio akan sampai.">We look at the crop, the layout, where the station and weighing platform should stand, and how the radio link will reach.</p></li>
+      <li class="sms-step"><span class="no">02</span>
+        <h3 data-ms="Konfigurasi dan pasang">Configure and install</h3>
+        <p data-ms="Stesen, penderia dan komunikasi disediakan mengikut tapak itu.">The station, sensors and communications are set up to suit that site.</p></li>
+      <li class="sms-step"><span class="no">03</span>
+        <h3 data-ms="Kalibrasi dan tunjuk cara">Calibrate and demonstrate</h3>
+        <p data-ms="Bacaan disemak, platform timbang ditetapkan pada beban rujukannya, dan anda ditunjukkan papan pemuka.">Readings are checked, the weighing platform is set to its reference load, and you are shown the dashboard.</p></li>
+      <li class="sms-step"><span class="no">04</span>
+        <h3 data-ms="Pantau dan semak">Monitor and review</h3>
+        <p data-ms="Anda mengikuti bacaan dan menyemaknya bersama rekod pengairan dan tanaman anda.">You follow the readings and review them alongside your irrigation and crop records.</p></li>
+    </ol>
+    <div class="sms-shape rise">
+      <h3 data-ms="Apa yang menentukan konfigurasi anda">What shapes your configuration</h3>
+      <dl>
+        <div><dt><svg aria-hidden="true"><use href="#i-leaf"/></svg><span data-ms="Tanaman">Crop</span></dt>
+          <dd data-ms="Kedalaman akar dan keperluan airnya menentukan tempat prob diletakkan dan bacaan mana yang paling penting.">Its root depth and water needs guide where the probe goes and which readings matter most.</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-grid"/></svg><span data-ms="Susun atur ladang">Farm layout</span></dt>
+          <dd data-ms="Batas, zon dan jarak menentukan kedudukan stesen dan bilangan titik ukuran yang munasabah.">Beds, zones and distances decide where the station stands and how many measuring points make sense.</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-tower"/></svg><span data-ms="Liputan radio">Radio coverage</span></dt>
+          <dd data-ms="Bentuk muka bumi, pokok dan bangunan menentukan ketinggian antena dan kedudukan get laluan.">Terrain, trees and buildings decide the antenna height and where the gateway goes.</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#i-scale"/></svg><span data-ms="Susunan timbang">Weighing setup</span></dt>
+          <dd data-ms="Bekas, media tanaman dan sokongan menentukan cara platform diletakkan dan ditara.">The container, growing medium and support decide how the platform is placed and tared.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     OTHER JPiOT SYSTEMS: written by systems-nav/systems.py, shared by all seven
+     product pages. Edit it there and rebuild; never here. The large card is the
+     next system in the series (wrapping round), the list the other five.
+     ========================================================================== -->
+<section class="xs" id="related" aria-labelledby="rel-title">
+  <div class="xs-wrap">
+    <header class="xs-head rise">
+      <p class="xs-k" data-ms="Sistem berkaitan">Related systems</p>
+      <h2 class="xs-h" id="rel-title" data-ms="Sistem JPiOT lain">Other JPiOT systems</h2>
+    </header>
+    <div class="xs-grid">
+      <div class="xs-feat rise">
+        <a class="xs-next" href="sol-fertigation.html" data-sys="fertigation">
+          <span class="xs-art"><img src="assets/xs-fertigation-v1.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></span>
+          <span class="xs-tx">
+            <span class="xs-nk" data-ms="Sistem seterusnya">Next system</span>
+            <b class="xs-nm" data-ms="Sistem Fertigasi">Fertigation System</b>
+            <small class="xs-nw" data-ms="Tangki campuran atau injektor">Mixing tank or injector</small>
+          </span>
+          <span class="xs-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+      <ul class="xs-list stag">
+        <li><a href="sol-hydroponic.html" data-sys="hydroponic"><img src="assets/xs-hydroponic-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Sistem Hidroponik">Hydroponic System</b><small data-ms="Ladang dalaman">Indoor farm</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-garden.html" data-sys="garden"><img src="assets/xs-garden-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Laman Kebun Agro IoT">Agro-IoT Garden Site</b><small data-ms="Kebun menegak solar">Solar vertical garden</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-aquaculture.html" data-sys="aquaculture"><img src="assets/xs-aquaculture-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Akuakultur &amp; Ladang Ikan">Aquaculture &amp; Fish Farm</b><small data-ms="Kolam dan sangkar">Ponds and cages</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-poultry.html" data-sys="poultry"><img src="assets/xs-poultry-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Sistem Ternakan Ayam">Poultry System</b><small data-ms="Iklim reban dan berat ayam">House climate and bird weight</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="sol-mushroom.html" data-sys="mushroom"><img src="assets/xs-mushroom-t-v1.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><span><b data-ms="Penanaman Cendawan">Mushroom Cultivation</b><small data-ms="Bilik iklim terkawal">Climate-controlled room</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+    <a class="xs-all" href="product-agriculture.html#systems"><span data-ms="Lihat semua sistem">See every system</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     10 / ENQUIRE
+     No form backend exists, so nothing is submitted: the four answers become a
+     WhatsApp message the visitor reads, and sends, themselves.
+     ========================================================================== -->
+<section class="sms-sec sms-enq" id="enquire" aria-labelledby="enq-title">
+  <div class="sms-wrap">
+    <div class="sms-enq-card rise">
+      <div>
+        <p class="sms-k" data-ms="Pertanyaan">Enquire</p>
+        <h2 class="sms-h2" id="enq-title" data-ms="Mari padankan sistem dengan ladang anda.">Let&rsquo;s match the system to your farm.</h2>
+        <p class="sms-lede" data-ms="Ceritakan tentang ladang anda. Jawapan anda dimasukkan ke dalam mesej WhatsApp yang boleh anda semak sebelum menghantar.">Tell us about your farm. Your answers go into a WhatsApp message you can check before sending.</p>
+        <p class="sms-enq-call"><span data-ms="Lebih suka menelefon?">Prefer to call?</span><a href="tel:+60102110447">+60 10-211 0447</a></p>
+      </div>
+      <form class="sms-form" id="enq-form" action="https://wa.me/60102110447" method="get" target="_blank" novalidate>
+        <div class="sms-field"><label for="enq-loc" data-ms="Lokasi">Location</label>
+          <input id="enq-loc" name="location" type="text" autocomplete="address-level2" placeholder="Town or district, state" data-ms-ph="Bandar atau daerah, negeri"></div>
+        <div class="sms-field"><label for="enq-crop" data-ms="Tanaman">Crop</label>
+          <input id="enq-crop" name="crop" type="text" autocomplete="off" placeholder="For example chilli, melon, durian" data-ms-ph="Contohnya cili, tembikai, durian"></div>
+        <div class="sms-field"><label for="enq-size" data-ms="Anggaran saiz ladang">Approximate farm size</label>
+          <input id="enq-size" name="size" type="text" autocomplete="off" placeholder="For example 2 acres" data-ms-ph="Contohnya 2 ekar"></div>
+        <div class="sms-field"><label for="enq-method" data-ms="Kaedah penanaman">Growing method</label>
+          <select id="enq-method" name="method">
+            <option value="" data-ms="Pilih satu">Choose one</option>
+            <option value="open" data-ms="Ladang terbuka">Open field</option>
+            <option value="bags" data-ms="Polibeg atau pasu">Grow bags or pots</option>
+            <option value="house" data-ms="Rumah hijau atau pelindung hujan">Greenhouse or rain shelter</option>
+            <option value="mixed" data-ms="Campuran">Mixed</option>
+            <option value="other" data-ms="Lain-lain">Other</option>
+          </select></div>
+        <div class="sms-form-act">
+          <a class="btn btn-1" id="enq-wa" href="https://wa.me/60102110447?text=Hi%20JP%20Global%2C%20I%20would%20like%20to%20discuss%20the%20Smart%20Monitoring%20System%20for%20my%20farm." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-ms="Bincang ladang saya di WhatsApp">Discuss my farm on WhatsApp</span></a>
+          <a class="btn sms-btn-line" id="enq-book" href="https://wa.me/60102110447?text=Hi%20JP%20Global%2C%20I%20would%20like%20to%20book%20a%20site%20assessment%20for%20the%20Smart%20Monitoring%20System." target="_blank" rel="noopener"><span data-ms="Tempah penilaian tapak">Book a site assessment</span></a>
+        </div>
+        <p class="sms-form-note" data-ms="Membuka WhatsApp dengan jawapan anda diisi. Tiada apa dihantar sehingga anda tekan hantar di WhatsApp.">Opens WhatsApp with your answers filled in. Nothing is sent until you press send in WhatsApp.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="frow">
+    <div>
+      <img class="logo" src="assets/jpglobal-logo-v2.webp" alt="JP Global Engineering" width="400" height="193">
+      <p data-ms="JP Global Engineering (M) Sdn Bhd ialah syarikat kejuruteraan dan teknologi Malaysia. JPIoT ialah sistem pertanian pintar kami, dipasang di seluruh negara sejak 2019.">JP Global Engineering (M) Sdn Bhd is a Malaysian engineering and technology company. JPIoT is our smart agriculture system, installed across the country since 2019.</p>
+      <div class="fmeta">
+        <div data-ms="No. Pendaftaran Syarikat 202201008270 (1472949-P)">Company Registration No. 202201008270 (1472949-P)</div>
+        <div>Unit 81, Jalan Bukit Jelutong 1, Taman Bukit Jelutong, 71700 Mantin, Negeri Sembilan, Malaysia</div>
+        <div data-ms="Waktu pejabat: Isnin hingga Jumaat, 8.30 pagi hingga 5.30 petang">Office hours: Monday to Friday, 8.30am to 5.30pm</div>
+      </div>
+    </div>
+    <div>
+      <div class="fnav">
+        <div class="fhd" data-ms="Halaman">Pages</div>
+        <a href="index.html" data-ms="Utama">Home</a>
+        <a href="jpiot.html" data-ms="JPIoT">JPIoT</a>
+        <a href="case-studies.html" data-ms="Kajian kes">Case studies</a>
+        <a href="services.html" data-ms="Perkhidmatan">Services</a>
+        <a href="about.html" data-ms="Tentang">About</a>
+        <a href="contact.html" data-ms="Hubungi">Contact</a>
+        <div class="fhd" data-ms="Hubungi">Get in touch</div>
+        <div class="fphones">
+          <a href="tel:+60102110447">010-211 0447</a><span>/</span><a href="tel:+60123375117">012-337 5117</a>
+        </div>
+        <a href="https://wa.me/60102110447" rel="noopener" data-ms="WhatsApp, dijawab 24/7">WhatsApp, answered 24/7</a>
+        <a href="mailto:jp_globalengineering@yahoo.com">jp_globalengineering@yahoo.com</a>
+        <div class="fhd" data-ms="Ikuti kami">Follow us</div>
+        <div class="fsocial">
+          <a href="https://www.facebook.com/jpglobalengineering/" target="_blank" rel="noopener noreferrer" title="Facebook: JP Global Engineering"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.4 21v-7.6H16l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.8v3h2.6V21z"/></svg><span class="vh" data-ms="JP Global Engineering di Facebook">JP Global Engineering on Facebook</span></a>
+          <a href="https://www.instagram.com/jpglobalengineering/" target="_blank" rel="noopener noreferrer" title="Instagram: @jpglobalengineering"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.7" y="3.7" width="16.6" height="16.6" rx="4.7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor"/></svg><span class="vh" data-ms="JP Global Engineering di Instagram">JP Global Engineering on Instagram</span></a>
+          <a href="https://www.linkedin.com/in/ts-jegan-perumal-39840b3b/" target="_blank" rel="noopener noreferrer" title="LinkedIn: Ts. Jegan Perumal, founder"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.7 9.3H8V20H4.7zM6.35 4a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10 9.3h3.2v1.5c.5-.9 1.6-1.8 3.3-1.8 3.4 0 4 2.2 4 5.1V20h-3.3v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/></svg><span class="vh" data-ms="Pengasas kami, Ts. Jegan Perumal, di LinkedIn">Our founder, Ts. Jegan Perumal, on LinkedIn</span></a>
+          <a href="https://www.tiktok.com/@jeganperumal511" target="_blank" rel="noopener noreferrer" title="TikTok: @jeganperumal511"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 3h-3.2v12.2a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.4a5.95 5.95 0 1 0 5.1 5.9V9.1a7.6 7.6 0 0 0 4.4 1.4V7.3A4.4 4.4 0 0 1 16.6 3z"/></svg><span class="vh" data-ms="Pengasas kami, Ts. Jegan Perumal, di TikTok (@jeganperumal511)">Our founder, Ts. Jegan Perumal, on TikTok (@jeganperumal511)</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <div>&copy; <span id="yr">2026</span> JP Global Engineering (M) Sdn Bhd</div>
+    <div>Powered by MATTIV</div>
+  </div>
+</footer>
+<script src="assets/site.js?v=m4"></script>
+<script src="assets/farm-live.js?v=4"></script>
+<script src="assets/farm-weight.js?v=1"></script>
+<script src="assets/farm-pulse.js?v=3"></script>
+<script src="assets/farm-pulse-live.js?v=1"></script>
+<script src="assets/sms.js?v=3"></script>
+</body>
+</html>
